@@ -10,3 +10,6 @@ SkillOps extracts source-linked instructions from `SKILL.md` with Google LangExt
 | Yan et al. (2026), **One Skill Too Many: How Co-Installed Skills Conflict in Coding Agents** | The paper provides context for assessing conflicts at runtime. SkillOps compares instructions statically, so whether a co-installed skill displaces or interferes with another skill during execution remains an open evaluation question. [arXiv](https://arxiv.org/abs/2610.11647) |
 | Zhu et al. (2026), **Latent Reuse in Agent Skills: Multi-modal Clone Detection at Ecosystem Scale** (SkillReuse) | The paper provides a comparison point for the UW-MSR27 clone-screening experiment. The experiment uses MinHash and locality-sensitive hashing on full files and bodies, then checks Jaccard similarity and shorter-text coverage. [arXiv](https://arxiv.org/abs/2603.22447) · [Archived PDF](2603.22447v2.pdf) |
 
+
+Very important paper:
+https://arxiv.org/abs/2604.24026
