@@ -30,6 +30,13 @@
 8. Manually evaluate a sample of extracted instructions and redundancy detection results.
 
 
+### **Ad 1. Repository selection**
+
+- Target repositories with at least two skills supporting their own project. Exclude skill catalogs and non-operational examples; retain identical skills and impose no star threshold or upper skill-count limit.
+- After a 20–30-repository pilot, fix eligibility rules and sample sizes. Randomly draw candidates within skill-count strata (2–5, 6–15, 16–50, >50); inspect README and directory structure without using redundancy scores, and analyze all eligible sampled repositories.
+- Record dataset/repository versions, the random seed, sampling probabilities and exclusion reasons. Estimate redundancy per repository and use sampling weights when combining strata.
+
+
 # **PL - Wersja polska**
 
 ### **Główne pytanie badawcze**
@@ -60,3 +67,9 @@
 6. Obliczenie podobieństwa semantycznego name + description i sprawdzenie jego korelacji z redundancją instrukcji.
 7. Ocena redundancji funkcjonalnej na reprezentatywnej próbce par skilli i zbadanie jej związku z redundancją instrukcji.
 8. Ręczna ocena próbki wyodrębnionych instrukcji oraz wyników wykrywania redundancji.
+
+### **Ad 1. Dobór repozytoriów**
+
+- Badamy repozytoria z co najmniej dwoma skillami wspierającymi własny projekt. Wykluczamy katalogi skilli i przykłady nieprzeznaczone do pracy nad projektem; zachowujemy identyczne skille i nie stosujemy progów liczby gwiazdek ani górnego limitu liczby skilli.
+- Po pilotażu 20–30 repozytoriów ustalamy kryteria kwalifikacji i liczebności prób. Losujemy kandydatów w warstwach według liczby skilli (2–5, 6–15, 16–50, >50); sprawdzamy README i strukturę katalogów bez znajomości wyników redundancji, a następnie analizujemy wszystkie kwalifikujące się repozytoria z próby.
+- Zapisujemy wersje danych i repozytoriów, ziarno losowania, prawdopodobieństwa doboru oraz powody wyłączeń. Redundancję szacujemy osobno dla każdego repozytorium, a przy łączeniu warstw uwzględniamy wagi doboru.
