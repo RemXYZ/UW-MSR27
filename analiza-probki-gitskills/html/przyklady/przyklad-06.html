@@ -1,0 +1,151 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primer Design Check · Social Media Scheduler</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Primer Design Check · Social Media Scheduler</h1><div class="repo"><strong>GeorgeDoors888/GB-Power-Market-JJ</strong><br>Liczba skilli w repozytorium: <strong>12,689</strong> w pełnym zbiorze GitSkills; <strong>74</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · primer-design-check</strong><div class="path">openclaw-skills/skills/aipoch-ai/primer-design-check/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: primer-design-check</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Check primers for dimers, hairpins, and off-target amplification</span></div>
+<div class="line"><span class="num">4</span><span class="code">version: 1.0.0</span></div>
+<div class="line"><span class="num">5</span><span class="code">category: Wet Lab</span></div>
+<div class="line"><span class="num">6</span><span class="code">tags: []</span></div>
+<div class="line"><span class="num">7</span><span class="code">author: AIPOCH</span></div>
+<div class="line"><span class="num">8</span><span class="code">license: MIT</span></div>
+<div class="line"><span class="num">9</span><span class="code">status: Draft</span></div>
+<div class="line"><span class="num">10</span><span class="code">risk_level: Medium</span></div>
+<div class="line"><span class="num">11</span><span class="code">skill_type: Tool/Script</span></div>
+<div class="line"><span class="num">12</span><span class="code">owner: AIPOCH</span></div>
+<div class="line"><span class="num">13</span><span class="code">reviewer: &#x27;&#x27;</span></div>
+<div class="line"><span class="num">14</span><span class="code">last_updated: &#x27;2026-02-06&#x27;</span></div>
+<div class="line same"><span class="num">15</span><span class="code">---</span></div>
+<div class="line"><span class="num">16</span><span class="code"> </span></div>
+<div class="line"><span class="num">17</span><span class="code"># Primer Design Check</span></div>
+<div class="line"><span class="num">18</span><span class="code"> </span></div>
+<div class="line"><span class="num">19</span><span class="code">In silico primer validation tool.</span></div>
+<div class="line"><span class="num">20</span><span class="code"> </span></div>
+<div class="line"><span class="num">21</span><span class="code">## Use Cases</span></div>
+<div class="line"><span class="num">22</span><span class="code">- qPCR primer design</span></div>
+<div class="line"><span class="num">23</span><span class="code">- Sequencing primer check</span></div>
+<div class="line"><span class="num">24</span><span class="code">- Mutagenesis primer validation</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line"><span class="num">26</span><span class="code">## Parameters</span></div>
+<div class="line"><span class="num">27</span><span class="code">- `forward_primer`: F sequence</span></div>
+<div class="line"><span class="num">28</span><span class="code">- `reverse_primer`: R sequence</span></div>
+<div class="line"><span class="num">29</span><span class="code">- `template`: Target genome (optional)</span></div>
+<div class="line"><span class="num">30</span><span class="code"> </span></div>
+<div class="line"><span class="num">31</span><span class="code">## Returns</span></div>
+<div class="line"><span class="num">32</span><span class="code">- Dimer prediction</span></div>
+<div class="line"><span class="num">33</span><span class="code">- Hairpin analysis</span></div>
+<div class="line"><span class="num">34</span><span class="code">- Off-target BLAST results</span></div>
+<div class="line"><span class="num">35</span><span class="code">- Tm and GC% calculations</span></div>
+<div class="line"><span class="num">36</span><span class="code"> </span></div>
+<div class="line same"><span class="num">37</span><span class="code">## Example</span></div>
+<div class="line"><span class="num">38</span><span class="code">Flags: Self-dimer detected at 3&#x27; end → redesign recommended</span></div>
+<div class="line"><span class="num">39</span><span class="code"> </span></div>
+<div class="line"><span class="num">40</span><span class="code">## Risk Assessment</span></div>
+<div class="line"><span class="num">41</span><span class="code"> </span></div>
+<div class="line"><span class="num">42</span><span class="code">| Risk Indicator | Assessment | Level |</span></div>
+<div class="line"><span class="num">43</span><span class="code">|----------------|------------|-------|</span></div>
+<div class="line"><span class="num">44</span><span class="code">| Code Execution | Python/R scripts executed locally | Medium |</span></div>
+<div class="line"><span class="num">45</span><span class="code">| Network Access | No external API calls | Low |</span></div>
+<div class="line"><span class="num">46</span><span class="code">| File System Access | Read input files, write output files | Medium |</span></div>
+<div class="line"><span class="num">47</span><span class="code">| Instruction Tampering | Standard prompt guidelines | Low |</span></div>
+<div class="line"><span class="num">48</span><span class="code">| Data Exposure | Output files saved to workspace | Low |</span></div>
+<div class="line"><span class="num">49</span><span class="code"> </span></div>
+<div class="line"><span class="num">50</span><span class="code">## Security Checklist</span></div>
+<div class="line"><span class="num">51</span><span class="code"> </span></div>
+<div class="line"><span class="num">52</span><span class="code">- [ ] No hardcoded credentials or API keys</span></div>
+<div class="line"><span class="num">53</span><span class="code">- [ ] No unauthorized file system access (../)</span></div>
+<div class="line"><span class="num">54</span><span class="code">- [ ] Output does not expose sensitive information</span></div>
+<div class="line"><span class="num">55</span><span class="code">- [ ] Prompt injection protections in place</span></div>
+<div class="line"><span class="num">56</span><span class="code">- [ ] Input file paths validated (no ../ traversal)</span></div>
+<div class="line"><span class="num">57</span><span class="code">- [ ] Output directory restricted to workspace</span></div>
+<div class="line"><span class="num">58</span><span class="code">- [ ] Script execution in sandboxed environment</span></div>
+<div class="line"><span class="num">59</span><span class="code">- [ ] Error messages sanitized (no stack traces exposed)</span></div>
+<div class="line"><span class="num">60</span><span class="code">- [ ] Dependencies audited</span></div>
+<div class="line"><span class="num">61</span><span class="code">## Prerequisites</span></div>
+<div class="line"><span class="num">62</span><span class="code"> </span></div>
+<div class="line"><span class="num">63</span><span class="code">No additional Python packages required.</span></div>
+<div class="line"><span class="num">64</span><span class="code"> </span></div>
+<div class="line"><span class="num">65</span><span class="code">## Evaluation Criteria</span></div>
+<div class="line"><span class="num">66</span><span class="code"> </span></div>
+<div class="line"><span class="num">67</span><span class="code">### Success Metrics</span></div>
+<div class="line"><span class="num">68</span><span class="code">- [ ] Successfully executes main functionality</span></div>
+<div class="line"><span class="num">69</span><span class="code">- [ ] Output meets quality standards</span></div>
+<div class="line"><span class="num">70</span><span class="code">- [ ] Handles edge cases gracefully</span></div>
+<div class="line"><span class="num">71</span><span class="code">- [ ] Performance is acceptable</span></div>
+<div class="line"><span class="num">72</span><span class="code"> </span></div>
+<div class="line"><span class="num">73</span><span class="code">### Test Cases</span></div>
+<div class="line"><span class="num">74</span><span class="code">1. **Basic Functionality**: Standard input → Expected output</span></div>
+<div class="line"><span class="num">75</span><span class="code">2. **Edge Case**: Invalid input → Graceful error handling</span></div>
+<div class="line"><span class="num">76</span><span class="code">3. **Performance**: Large dataset → Acceptable processing time</span></div>
+<div class="line"><span class="num">77</span><span class="code"> </span></div>
+<div class="line"><span class="num">78</span><span class="code">## Lifecycle Status</span></div>
+<div class="line"><span class="num">79</span><span class="code"> </span></div>
+<div class="line"><span class="num">80</span><span class="code">- **Current Stage**: Draft</span></div>
+<div class="line"><span class="num">81</span><span class="code">- **Next Review Date**: 2026-03-06</span></div>
+<div class="line"><span class="num">82</span><span class="code">- **Known Issues**: None</span></div>
+<div class="line"><span class="num">83</span><span class="code">- **Planned Improvements**: </span></div>
+<div class="line"><span class="num">84</span><span class="code">  - Performance optimization</span></div>
+<div class="line"><span class="num">85</span><span class="code">  - Additional feature support</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · shelly-social-scheduler</strong><div class="path">openclaw-skills/skills/claudiodrusus/shelly-social-scheduler/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: social-media-scheduler</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Generate a full week of social media content for any topic. Outputs platform-optimized posts for Twitter/X, LinkedIn, and Instagram with hashtags and posting times.</span></div>
+<div class="line"><span class="num">4</span><span class="code">triggers:</span></div>
+<div class="line"><span class="num">5</span><span class="code">  - generate social media posts</span></div>
+<div class="line"><span class="num">6</span><span class="code">  - create content calendar</span></div>
+<div class="line"><span class="num">7</span><span class="code">  - weekly social media plan</span></div>
+<div class="line same"><span class="num">8</span><span class="code">---</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code"># Social Media Scheduler 📅</span></div>
+<div class="line"><span class="num">11</span><span class="code"> </span></div>
+<div class="line"><span class="num">12</span><span class="code">Generate a full week of social media content for any topic or niche. Outputs platform-optimized posts for **Twitter/X**, **LinkedIn**, and **Instagram**.</span></div>
+<div class="line"><span class="num">13</span><span class="code"> </span></div>
+<div class="line"><span class="num">14</span><span class="code">## Usage</span></div>
+<div class="line"><span class="num">15</span><span class="code"> </span></div>
+<div class="line"><span class="num">16</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">17</span><span class="code"># Generate a week of posts for a topic</span></div>
+<div class="line"><span class="num">18</span><span class="code">./generate.sh &quot;artificial intelligence&quot;</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line"><span class="num">20</span><span class="code"># Specify a niche audience</span></div>
+<div class="line"><span class="num">21</span><span class="code">./generate.sh &quot;sustainable fashion&quot; &quot;eco-conscious millennials&quot;</span></div>
+<div class="line"><span class="num">22</span><span class="code">```</span></div>
+<div class="line"><span class="num">23</span><span class="code"> </span></div>
+<div class="line"><span class="num">24</span><span class="code">### Arguments</span></div>
+<div class="line"><span class="num">25</span><span class="code">1. **Topic/Niche** (required) — The subject for your content week</span></div>
+<div class="line"><span class="num">26</span><span class="code">2. **Target Audience** (optional) — Who you&#x27;re writing for (default: &quot;general audience&quot;)</span></div>
+<div class="line"><span class="num">27</span><span class="code"> </span></div>
+<div class="line"><span class="num">28</span><span class="code">### Output</span></div>
+<div class="line"><span class="num">29</span><span class="code">Creates `content-calendar.md` in the current directory with:</span></div>
+<div class="line"><span class="num">30</span><span class="code">- 7 days of posts (Mon–Sun)</span></div>
+<div class="line"><span class="num">31</span><span class="code">- 3 platform variants per day (Twitter, LinkedIn, Instagram)</span></div>
+<div class="line"><span class="num">32</span><span class="code">- Hashtag suggestions per platform</span></div>
+<div class="line"><span class="num">33</span><span class="code">- Best posting times</span></div>
+<div class="line"><span class="num">34</span><span class="code">- Content mix (educational, engagement, promotional, storytelling)</span></div>
+<div class="line"><span class="num">35</span><span class="code"> </span></div>
+<div class="line"><span class="num">36</span><span class="code">## Content Strategy Built In</span></div>
+<div class="line"><span class="num">37</span><span class="code"> </span></div>
+<div class="line"><span class="num">38</span><span class="code">The generator follows a proven weekly content mix:</span></div>
+<div class="line"><span class="num">39</span><span class="code">| Day | Theme |</span></div>
+<div class="line"><span class="num">40</span><span class="code">|-----|-------|</span></div>
+<div class="line"><span class="num">41</span><span class="code">| Mon | Motivational / Week opener |</span></div>
+<div class="line"><span class="num">42</span><span class="code">| Tue | Educational / How-to |</span></div>
+<div class="line"><span class="num">43</span><span class="code">| Wed | Engagement / Question |</span></div>
+<div class="line"><span class="num">44</span><span class="code">| Thu | Behind-the-scenes / Story |</span></div>
+<div class="line"><span class="num">45</span><span class="code">| Fri | Tip / Quick win |</span></div>
+<div class="line"><span class="num">46</span><span class="code">| Sat | Curated / Industry news |</span></div>
+<div class="line"><span class="num">47</span><span class="code">| Sun | Reflection / Community |</span></div>
+<div class="line"><span class="num">48</span><span class="code"> </span></div>
+<div class="line"><span class="num">49</span><span class="code">## Platform Guidelines</span></div>
+<div class="line"><span class="num">50</span><span class="code"> </span></div>
+<div class="line"><span class="num">51</span><span class="code">- **Twitter/X**: ≤280 chars, punchy, 2-3 hashtags, thread hooks</span></div>
+<div class="line"><span class="num">52</span><span class="code">- **LinkedIn**: Professional tone, 1-3 paragraphs, thought leadership, 3-5 hashtags</span></div>
+<div class="line"><span class="num">53</span><span class="code">- **Instagram**: Visual-first caption, storytelling, 5-10 hashtags, CTA in bio link</span></div>
+<div class="line"><span class="num">54</span><span class="code"> </span></div>
+<div class="line"><span class="num">55</span><span class="code">## Requirements</span></div>
+<div class="line"><span class="num">56</span><span class="code">- Bash + `cat` (that&#x27;s it — the script generates a markdown template you can customize)</span></div>
+<div class="line"><span class="num">57</span><span class="code">- For AI-powered personalization, pipe output to your favorite LLM</span></div>
+<div class="line"><span class="num">58</span><span class="code"> </span></div>
+<div class="line same"><span class="num">59</span><span class="code">## Example</span></div>
+<div class="line"><span class="num">60</span><span class="code"> </span></div>
+<div class="line"><span class="num">61</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">62</span><span class="code">./generate.sh &quot;productivity tips&quot; &quot;remote workers&quot;</span></div>
+<div class="line"><span class="num">63</span><span class="code"># → Creates content-calendar.md with 21 ready-to-post drafts</span></div>
+<div class="line"><span class="num">64</span><span class="code">```</span></div>
+<div class="line"><span class="num">65</span><span class="code"> </span></div>
+<div class="line"><span class="num">66</span><span class="code">## Author</span></div>
+<div class="line"><span class="num">67</span><span class="code">🦞 Shelly — [@ShellyToMillion](https://twitter.com/ShellyToMillion)</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

@@ -1,0 +1,720 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code Review · SOP Code Review</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Claude Code Review · SOP Code Review</h1><div class="repo"><strong>aibot88/sec_skill_store</strong><br>Liczba skilli w repozytorium: <strong>8,237</strong> w pełnym zbiorze GitSkills; <strong>85</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · claude-code-review</strong><div class="path">skills/claudskills/claude-code-review/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: claude-code-review</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Use when asked to review a PR, or when /review is invoked with a PR number or URL. Performs a focused code review checking for bugs, security, performance, and test gaps, then posts findings as a PR comment and formal GitHub review.</span></div>
+<div class="line same"><span class="num">4</span><span class="code">---</span></div>
+<div class="line"><span class="num">5</span><span class="code"> </span></div>
+<div class="line"><span class="num">6</span><span class="code"># Claude Code Review</span></div>
+<div class="line"><span class="num">7</span><span class="code"> </span></div>
+<div class="line"><span class="num">8</span><span class="code">Review a pull request for critical issues and post findings to GitHub.</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code">## Invocation</span></div>
+<div class="line"><span class="num">11</span><span class="code"> </span></div>
+<div class="line same"><span class="num">12</span><span class="code">```</span></div>
+<div class="line"><span class="num">13</span><span class="code">/claude-code-review &lt;PR number or URL&gt;</span></div>
+<div class="line same"><span class="num">14</span><span class="code">```</span></div>
+<div class="line"><span class="num">15</span><span class="code"> </span></div>
+<div class="line"><span class="num">16</span><span class="code">## Process</span></div>
+<div class="line"><span class="num">17</span><span class="code"> </span></div>
+<div class="line"><span class="num">18</span><span class="code">```dot</span></div>
+<div class="line"><span class="num">19</span><span class="code">digraph code_review {</span></div>
+<div class="line"><span class="num">20</span><span class="code">    rankdir=TB;</span></div>
+<div class="line"><span class="num">21</span><span class="code">    node [shape=box, style=filled, fillcolor=lightblue];</span></div>
+<div class="line"><span class="num">22</span><span class="code"> </span></div>
+<div class="line"><span class="num">23</span><span class="code">    parse [label=&quot;1. PARSE INPUT\nExtract PR number\nfrom arg or URL&quot;, fillcolor=&quot;#e6f3ff&quot;];</span></div>
+<div class="line"><span class="num">24</span><span class="code">    details [label=&quot;2. GET PR DETAILS\nBranch, draft status,\nchanged files&quot;, fillcolor=&quot;#e6f3ff&quot;];</span></div>
+<div class="line"><span class="num">25</span><span class="code">    draft [label=&quot;Draft PR?&quot;, shape=diamond, fillcolor=&quot;#fff3e6&quot;];</span></div>
+<div class="line"><span class="num">26</span><span class="code">    skip [label=&quot;Skip — inform user&quot;, fillcolor=&quot;#ffcccc&quot;];</span></div>
+<div class="line"><span class="num">27</span><span class="code">    prior [label=&quot;3. CHECK PRIOR REVIEW\nFind existing claude[bot]\ncomment&quot;, fillcolor=&quot;#ccccff&quot;];</span></div>
+<div class="line"><span class="num">28</span><span class="code">    checkout [label=&quot;4. CHECKOUT\nSwitch to PR branch\nfetch latest&quot;, fillcolor=&quot;#e6ffe6&quot;];</span></div>
+<div class="line"><span class="num">29</span><span class="code">    diff [label=&quot;5. REVIEW DIFF\nRead changed files\nAnalyze diff vs base&quot;, fillcolor=&quot;#ccffcc&quot;];</span></div>
+<div class="line"><span class="num">30</span><span class="code">    verify [label=&quot;6. VERIFY\nRun tests, lint,\ntype checks&quot;, fillcolor=&quot;#ccccff&quot;];</span></div>
+<div class="line"><span class="num">31</span><span class="code">    write [label=&quot;7. WRITE REVIEW\nCritical issues only\nMarkdown format&quot;, fillcolor=&quot;#ffe6f3&quot;];</span></div>
+<div class="line"><span class="num">32</span><span class="code">    post [label=&quot;8. POST COMMENT\nUpdate or create\nPR comment&quot;, fillcolor=&quot;#f3e6ff&quot;];</span></div>
+<div class="line"><span class="num">33</span><span class="code">    approve [label=&quot;9. FORMAL REVIEW\nApprove or\nrequest changes&quot;, fillcolor=lightgreen];</span></div>
+<div class="line"><span class="num">34</span><span class="code"> </span></div>
+<div class="line"><span class="num">35</span><span class="code">    parse -&gt; details;</span></div>
+<div class="line"><span class="num">36</span><span class="code">    details -&gt; draft;</span></div>
+<div class="line"><span class="num">37</span><span class="code">    draft -&gt; skip [label=&quot;yes&quot;];</span></div>
+<div class="line"><span class="num">38</span><span class="code">    draft -&gt; prior [label=&quot;no&quot;];</span></div>
+<div class="line"><span class="num">39</span><span class="code">    prior -&gt; checkout;</span></div>
+<div class="line"><span class="num">40</span><span class="code">    checkout -&gt; diff;</span></div>
+<div class="line"><span class="num">41</span><span class="code">    diff -&gt; verify;</span></div>
+<div class="line"><span class="num">42</span><span class="code">    verify -&gt; write;</span></div>
+<div class="line"><span class="num">43</span><span class="code">    write -&gt; post;</span></div>
+<div class="line"><span class="num">44</span><span class="code">    post -&gt; approve;</span></div>
+<div class="line same"><span class="num">45</span><span class="code">}</span></div>
+<div class="line same"><span class="num">46</span><span class="code">```</span></div>
+<div class="line"><span class="num">47</span><span class="code"> </span></div>
+<div class="line"><span class="num">48</span><span class="code">### 1. Parse Input</span></div>
+<div class="line"><span class="num">49</span><span class="code"> </span></div>
+<div class="line"><span class="num">50</span><span class="code">Extract the PR number from the argument. Accept:</span></div>
+<div class="line"><span class="num">51</span><span class="code">- Bare number: `123`</span></div>
+<div class="line"><span class="num">52</span><span class="code">- URL: `https://github.com/owner/repo/pull/123`</span></div>
+<div class="line"><span class="num">53</span><span class="code"> </span></div>
+<div class="line"><span class="num">54</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">55</span><span class="code"># Get owner/repo from current repo</span></div>
+<div class="line"><span class="num">56</span><span class="code">REPO=$(gh repo view --json nameWithOwner -q &#x27;.nameWithOwner&#x27;)</span></div>
+<div class="line same"><span class="num">57</span><span class="code">```</span></div>
+<div class="line"><span class="num">58</span><span class="code"> </span></div>
+<div class="line"><span class="num">59</span><span class="code">### 2. Get PR Details</span></div>
+<div class="line"><span class="num">60</span><span class="code"> </span></div>
+<div class="line"><span class="num">61</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">62</span><span class="code">PR_DATA=$(gh api repos/{owner}/{repo}/pulls/{pr_number})</span></div>
+<div class="line"><span class="num">63</span><span class="code">HEAD_REF=$(echo &quot;$PR_DATA&quot; | jq -r &#x27;.head.ref&#x27;)</span></div>
+<div class="line"><span class="num">64</span><span class="code">IS_DRAFT=$(echo &quot;$PR_DATA&quot; | jq -r &#x27;.draft&#x27;)</span></div>
+<div class="line"><span class="num">65</span><span class="code">BASE_REF=$(echo &quot;$PR_DATA&quot; | jq -r &#x27;.base.ref&#x27;)</span></div>
+<div class="line same"><span class="num">66</span><span class="code">```</span></div>
+<div class="line"><span class="num">67</span><span class="code"> </span></div>
+<div class="line"><span class="num">68</span><span class="code">### 3. Skip Draft PRs</span></div>
+<div class="line"><span class="num">69</span><span class="code"> </span></div>
+<div class="line"><span class="num">70</span><span class="code">If `IS_DRAFT` is `true`, inform the user and stop. Do not review draft PRs.</span></div>
+<div class="line"><span class="num">71</span><span class="code"> </span></div>
+<div class="line"><span class="num">72</span><span class="code">### 4. Check for Prior Review</span></div>
+<div class="line"><span class="num">73</span><span class="code"> </span></div>
+<div class="line"><span class="num">74</span><span class="code">Look for an existing comment from `claude[bot]` on the PR:</span></div>
+<div class="line"><span class="num">75</span><span class="code"> </span></div>
+<div class="line"><span class="num">76</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">77</span><span class="code">MARKER=&quot;&lt;!-- claude-code-review --&gt;&quot;</span></div>
+<div class="line"><span class="num">78</span><span class="code">COMMENT_ID=$(gh api repos/{owner}/{repo}/issues/{pr_number}/comments \</span></div>
+<div class="line"><span class="num">79</span><span class="code">  --jq &#x27;[.[] | select(.user.login == &quot;claude[bot]&quot; and (.body // &quot;&quot; | contains(&quot;&lt;!-- claude-code-review --&gt;&quot;)))] | first | .id // empty&#x27;)</span></div>
+<div class="line same"><span class="num">80</span><span class="code">```</span></div>
+<div class="line"><span class="num">81</span><span class="code"> </span></div>
+<div class="line"><span class="num">82</span><span class="code">Include `&lt;!-- claude-code-review --&gt;` as a hidden marker at the top of every review comment so the lookup targets only code review comments, not other bot comments.</span></div>
+<div class="line"><span class="num">83</span><span class="code"> </span></div>
+<div class="line"><span class="num">84</span><span class="code">If found, read the prior review to understand what was previously flagged. New commits may address those findings.</span></div>
+<div class="line"><span class="num">85</span><span class="code"> </span></div>
+<div class="line"><span class="num">86</span><span class="code">### 5. Checkout PR Branch</span></div>
+<div class="line"><span class="num">87</span><span class="code"> </span></div>
+<div class="line"><span class="num">88</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">89</span><span class="code">git fetch origin &quot;$HEAD_REF&quot;</span></div>
+<div class="line"><span class="num">90</span><span class="code">git checkout &quot;$HEAD_REF&quot;</span></div>
+<div class="line same"><span class="num">91</span><span class="code">```</span></div>
+<div class="line"><span class="num">92</span><span class="code"> </span></div>
+<div class="line"><span class="num">93</span><span class="code">### 6. Review the Diff</span></div>
+<div class="line"><span class="num">94</span><span class="code"> </span></div>
+<div class="line"><span class="num">95</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">96</span><span class="code">gh pr diff {pr_number}</span></div>
+<div class="line same"><span class="num">97</span><span class="code">```</span></div>
+<div class="line"><span class="num">98</span><span class="code"> </span></div>
+<div class="line"><span class="num">99</span><span class="code">Read all changed files in full context. Focus the review on:</span></div>
+<div class="line"><span class="num">100</span><span class="code"> </span></div>
+<div class="line"><span class="num">101</span><span class="code">| Category | What to look for |</span></div>
+<div class="line"><span class="num">102</span><span class="code">|----------|-----------------|</span></div>
+<div class="line"><span class="num">103</span><span class="code">| **Bugs** | Logic errors, off-by-one, null/undefined, race conditions |</span></div>
+<div class="line"><span class="num">104</span><span class="code">| **Security** | Injection, auth bypass, secrets in code, OWASP top 10 |</span></div>
+<div class="line"><span class="num">105</span><span class="code">| **Performance** | N+1 queries, missing indexes, unbounded loops, memory leaks |</span></div>
+<div class="line"><span class="num">106</span><span class="code">| **Test gaps** | Untested edge cases, missing error path tests |</span></div>
+<div class="line"><span class="num">107</span><span class="code">| **Correctness** | Does the code do what the PR description says? |</span></div>
+<div class="line"><span class="num">108</span><span class="code"> </span></div>
+<div class="line"><span class="num">109</span><span class="code">**Do NOT flag:**</span></div>
+<div class="line"><span class="num">110</span><span class="code">- Style/formatting preferences (that&#x27;s what linters are for)</span></div>
+<div class="line"><span class="num">111</span><span class="code">- Minor naming suggestions</span></div>
+<div class="line"><span class="num">112</span><span class="code">- &quot;Consider&quot; or &quot;you might want to&quot; suggestions — only flag real issues</span></div>
+<div class="line"><span class="num">113</span><span class="code"> </span></div>
+<div class="line"><span class="num">114</span><span class="code">### 7. Verify — Run Tests, Lint, and Type Checks</span></div>
+<div class="line"><span class="num">115</span><span class="code"> </span></div>
+<div class="line"><span class="num">116</span><span class="code">Run the project&#x27;s verification commands to surface issues that static reading might miss. This strengthens the review with concrete evidence.</span></div>
+<div class="line"><span class="num">117</span><span class="code"> </span></div>
+<div class="line"><span class="num">118</span><span class="code">**Backend (Python):**</span></div>
+<div class="line"><span class="num">119</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">120</span><span class="code">make test        # Unit tests</span></div>
+<div class="line"><span class="num">121</span><span class="code">make flake8      # Lint</span></div>
+<div class="line same"><span class="num">122</span><span class="code">```</span></div>
+<div class="line"><span class="num">123</span><span class="code"> </span></div>
+<div class="line"><span class="num">124</span><span class="code">**Frontend (TypeScript):**</span></div>
+<div class="line"><span class="num">125</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">126</span><span class="code">cd js &amp;&amp; pnpm test          # Unit tests</span></div>
+<div class="line"><span class="num">127</span><span class="code">cd js &amp;&amp; pnpm lint          # Biome lint</span></div>
+<div class="line"><span class="num">128</span><span class="code">cd js &amp;&amp; pnpm type:check    # TypeScript type checking</span></div>
+<div class="line same"><span class="num">129</span><span class="code">```</span></div>
+<div class="line"><span class="num">130</span><span class="code"> </span></div>
+<div class="line"><span class="num">131</span><span class="code">Run whichever commands are relevant to the files changed in the PR. Include any failures or warnings as findings in the review — these are concrete evidence of issues, not speculation.</span></div>
+<div class="line"><span class="num">132</span><span class="code"> </span></div>
+<div class="line"><span class="num">133</span><span class="code">If tests or lint fail, note the specific failures in the review findings. Do NOT attempt to fix them — just report them.</span></div>
+<div class="line"><span class="num">134</span><span class="code"> </span></div>
+<div class="line"><span class="num">135</span><span class="code">### 8. Write the Review</span></div>
+<div class="line"><span class="num">136</span><span class="code"> </span></div>
+<div class="line"><span class="num">137</span><span class="code">Format the review in Markdown. Write to a temp file to avoid shell escaping issues.</span></div>
+<div class="line"><span class="num">138</span><span class="code"> </span></div>
+<div class="line"><span class="num">139</span><span class="code">**If this is an updated review** (prior comment found):</span></div>
+<div class="line"><span class="num">140</span><span class="code">- Prefix with `## Updated Review`</span></div>
+<div class="line"><span class="num">141</span><span class="code">- Acknowledge findings from the prior review that have been fixed</span></div>
+<div class="line"><span class="num">142</span><span class="code">- Note any issues that remain unaddressed</span></div>
+<div class="line"><span class="num">143</span><span class="code">- Add any new findings from new commits</span></div>
+<div class="line"><span class="num">144</span><span class="code"> </span></div>
+<div class="line"><span class="num">145</span><span class="code">**Structure:**</span></div>
+<div class="line"><span class="num">146</span><span class="code"> </span></div>
+<div class="line"><span class="num">147</span><span class="code">```markdown</span></div>
+<div class="line"><span class="num">148</span><span class="code">## Code Review — PR #{pr_number}</span></div>
+<div class="line"><span class="num">149</span><span class="code"> </span></div>
+<div class="line"><span class="num">150</span><span class="code">### Summary</span></div>
+<div class="line"><span class="num">151</span><span class="code">One-line verdict: what this PR does and overall assessment.</span></div>
+<div class="line"><span class="num">152</span><span class="code"> </span></div>
+<div class="line"><span class="num">153</span><span class="code">### Findings</span></div>
+<div class="line"><span class="num">154</span><span class="code"> </span></div>
+<div class="line"><span class="num">155</span><span class="code">#### [Critical/Warning] Issue Title</span></div>
+<div class="line"><span class="num">156</span><span class="code">**File:** `path/to/file.ts:42`</span></div>
+<div class="line"><span class="num">157</span><span class="code">**Issue:** Description of the problem</span></div>
+<div class="line"><span class="num">158</span><span class="code">**Suggestion:** How to fix it</span></div>
+<div class="line"><span class="num">159</span><span class="code"> </span></div>
+<div class="line"><span class="num">160</span><span class="code">(repeat for each finding)</span></div>
+<div class="line"><span class="num">161</span><span class="code"> </span></div>
+<div class="line"><span class="num">162</span><span class="code">### Verdict</span></div>
+<div class="line"><span class="num">163</span><span class="code">- Approved or Issues Found with sign-off emoji</span></div>
+<div class="line same"><span class="num">164</span><span class="code">```</span></div>
+<div class="line"><span class="num">165</span><span class="code"> </span></div>
+<div class="line"><span class="num">166</span><span class="code">Use `###` for each finding heading. Use Markdown section links for cross-references. Do **not** reference issues/PRs with bare `#123` syntax in the review body (it creates unwanted GitHub links).</span></div>
+<div class="line"><span class="num">167</span><span class="code"> </span></div>
+<div class="line"><span class="num">168</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">169</span><span class="code">cat &gt; /tmp/review_body.md &lt;&lt; &#x27;REVIEW_EOF&#x27;</span></div>
+<div class="line"><span class="num">170</span><span class="code">&lt;your review content here&gt;</span></div>
+<div class="line"><span class="num">171</span><span class="code">REVIEW_EOF</span></div>
+<div class="line same"><span class="num">172</span><span class="code">```</span></div>
+<div class="line"><span class="num">173</span><span class="code"> </span></div>
+<div class="line"><span class="num">174</span><span class="code">### 9. Post the Review</span></div>
+<div class="line"><span class="num">175</span><span class="code"> </span></div>
+<div class="line"><span class="num">176</span><span class="code">**Update existing comment or create new one:**</span></div>
+<div class="line"><span class="num">177</span><span class="code"> </span></div>
+<div class="line"><span class="num">178</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">179</span><span class="code"># If prior comment exists:</span></div>
+<div class="line"><span class="num">180</span><span class="code">gh api repos/{owner}/{repo}/issues/comments/{comment_id} \</span></div>
+<div class="line"><span class="num">181</span><span class="code">  -X PATCH -f body=@/tmp/review_body.md</span></div>
+<div class="line"><span class="num">182</span><span class="code"> </span></div>
+<div class="line"><span class="num">183</span><span class="code"># If no prior comment:</span></div>
+<div class="line"><span class="num">184</span><span class="code">gh pr comment {pr_number} --body-file /tmp/review_body.md</span></div>
+<div class="line same"><span class="num">185</span><span class="code">```</span></div>
+<div class="line"><span class="num">186</span><span class="code"> </span></div>
+<div class="line"><span class="num">187</span><span class="code">**Submit formal GitHub review:**</span></div>
+<div class="line"><span class="num">188</span><span class="code"> </span></div>
+<div class="line"><span class="num">189</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">190</span><span class="code"># No critical issues:</span></div>
+<div class="line"><span class="num">191</span><span class="code">gh pr review {pr_number} --approve \</span></div>
+<div class="line"><span class="num">192</span><span class="code">  --body &quot;Claude Code Review: No critical issues found.&quot;</span></div>
+<div class="line"><span class="num">193</span><span class="code"> </span></div>
+<div class="line"><span class="num">194</span><span class="code"># Critical issues found:</span></div>
+<div class="line"><span class="num">195</span><span class="code">gh pr review {pr_number} --request-changes \</span></div>
+<div class="line"><span class="num">196</span><span class="code">  --body &quot;Claude Code Review: Critical issues found. See review comment for details.&quot;</span></div>
+<div class="line same"><span class="num">197</span><span class="code">```</span></div>
+<div class="line"><span class="num">198</span><span class="code"> </span></div>
+<div class="line"><span class="num">199</span><span class="code">## Known False Positives — Do NOT Flag</span></div>
+<div class="line"><span class="num">200</span><span class="code"> </span></div>
+<div class="line"><span class="num">201</span><span class="code">- **React 19 APIs:** This project uses React 19.x. Do NOT flag stable React 19 APIs (e.g., `useActionState`, `useFormStatus`, `use()`, `&lt;Activity&gt;`) as unknown or experimental if they are used consistently in the codebase.</span></div>
+<div class="line"><span class="num">202</span><span class="code">- **Project conventions:** Respect patterns established in AGENTS.md and CLAUDE.md. If the codebase consistently uses a pattern, don&#x27;t flag it.</span></div>
+<div class="line"><span class="num">203</span><span class="code"> </span></div>
+<div class="line"><span class="num">204</span><span class="code">## Iron Rules</span></div>
+<div class="line"><span class="num">205</span><span class="code"> </span></div>
+<div class="line"><span class="num">206</span><span class="code">- **No file modifications.** Do NOT modify, create, or delete any files. This is a review, not a fix. Running tests, lint, and type checks is encouraged — editing code is not.</span></div>
+<div class="line"><span class="num">207</span><span class="code">- **Critical issues only.** Do not waste reviewer time with style nits or &quot;consider&quot; suggestions.</span></div>
+<div class="line"><span class="num">208</span><span class="code">- **Temp file for posting.** Always write review body to `/tmp/review_body.md` and use `--body-file` or `cat`. Never inline long text in shell commands.</span></div>
+<div class="line"><span class="num">209</span><span class="code">- **Every finding must cite a file and line.** No vague &quot;somewhere in the code&quot; findings.</span></div>
+<div class="line"><span class="num">210</span><span class="code">- **Respect AGENTS.md and CLAUDE.md.** Use them for project-specific guidance on what matters.</span></div>
+<div class="line"><span class="num">211</span><span class="code">- **Sign off clearly.** End with approved or issues-found verdict so the PR author knows the status at a glance.</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · sop-code-review</strong><div class="path">skills/claudskills/sop-code-review/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: sop-code-review</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Comprehensive code review workflow coordinating quality, security, performance, and documentation reviewers. 4-hour timeline for thorough multi-agent review.</span></div>
+<div class="line same"><span class="num">4</span><span class="code">---</span></div>
+<div class="line"><span class="num">5</span><span class="code"> </span></div>
+<div class="line"><span class="num">6</span><span class="code"># SOP: Code Review Workflow</span></div>
+<div class="line"><span class="num">7</span><span class="code"> </span></div>
+<div class="line"><span class="num">8</span><span class="code">Comprehensive code review using specialized reviewers for different quality aspects.</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code">## Timeline: 4 Hours</span></div>
+<div class="line"><span class="num">11</span><span class="code"> </span></div>
+<div class="line"><span class="num">12</span><span class="code">**Phases**:</span></div>
+<div class="line"><span class="num">13</span><span class="code">1. Automated Checks (30 min)</span></div>
+<div class="line"><span class="num">14</span><span class="code">2. Specialized Reviews (2 hours)</span></div>
+<div class="line"><span class="num">15</span><span class="code">3. Integration Review (1 hour)</span></div>
+<div class="line"><span class="num">16</span><span class="code">4. Final Approval (30 min)</span></div>
+<div class="line"><span class="num">17</span><span class="code"> </span></div>
+<div class="line same"><span class="num">18</span><span class="code">---</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line"><span class="num">20</span><span class="code">## Phase 1: Automated Checks (30 minutes)</span></div>
+<div class="line"><span class="num">21</span><span class="code"> </span></div>
+<div class="line"><span class="num">22</span><span class="code">### Quick Quality Checks</span></div>
+<div class="line"><span class="num">23</span><span class="code"> </span></div>
+<div class="line"><span class="num">24</span><span class="code">**Parallel Automated Testing**:</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line"><span class="num">26</span><span class="code">```javascript</span></div>
+<div class="line"><span class="num">27</span><span class="code">// Initialize review swarm</span></div>
+<div class="line"><span class="num">28</span><span class="code">await mcp__ruv-swarm__swarm_init({</span></div>
+<div class="line"><span class="num">29</span><span class="code">  topology: &#x27;star&#x27;,  // Coordinator pattern for reviews</span></div>
+<div class="line"><span class="num">30</span><span class="code">  maxAgents: 6,</span></div>
+<div class="line"><span class="num">31</span><span class="code">  strategy: &#x27;specialized&#x27;</span></div>
+<div class="line"><span class="num">32</span><span class="code">});</span></div>
+<div class="line"><span class="num">33</span><span class="code"> </span></div>
+<div class="line"><span class="num">34</span><span class="code">// Run all automated checks in parallel</span></div>
+<div class="line"><span class="num">35</span><span class="code">const [lint, tests, coverage, build] = await Promise.all([</span></div>
+<div class="line"><span class="num">36</span><span class="code">  Task(&quot;Linter&quot;, `</span></div>
+<div class="line"><span class="num">37</span><span class="code">Run linting checks:</span></div>
+<div class="line"><span class="num">38</span><span class="code">- ESLint for JavaScript/TypeScript</span></div>
+<div class="line"><span class="num">39</span><span class="code">- Pylint for Python</span></div>
+<div class="line"><span class="num">40</span><span class="code">- RuboCop for Ruby</span></div>
+<div class="line"><span class="num">41</span><span class="code">- Check for code style violations</span></div>
+<div class="line"><span class="num">42</span><span class="code"> </span></div>
+<div class="line"><span class="num">43</span><span class="code">Store results: code-review/${prId}/lint-results</span></div>
+<div class="line"><span class="num">44</span><span class="code">`, &quot;reviewer&quot;),</span></div>
+<div class="line"><span class="num">45</span><span class="code"> </span></div>
+<div class="line"><span class="num">46</span><span class="code">  Task(&quot;Test Runner&quot;, `</span></div>
+<div class="line"><span class="num">47</span><span class="code">Run test suite:</span></div>
+<div class="line"><span class="num">48</span><span class="code">- Unit tests</span></div>
+<div class="line"><span class="num">49</span><span class="code">- Integration tests</span></div>
+<div class="line"><span class="num">50</span><span class="code">- E2E tests (if applicable)</span></div>
+<div class="line"><span class="num">51</span><span class="code">- All tests must pass</span></div>
+<div class="line"><span class="num">52</span><span class="code"> </span></div>
+<div class="line"><span class="num">53</span><span class="code">Store results: code-review/${prId}/test-results</span></div>
+<div class="line"><span class="num">54</span><span class="code">`, &quot;tester&quot;),</span></div>
+<div class="line"><span class="num">55</span><span class="code"> </span></div>
+<div class="line"><span class="num">56</span><span class="code">  Task(&quot;Coverage Analyzer&quot;, `</span></div>
+<div class="line"><span class="num">57</span><span class="code">Check code coverage:</span></div>
+<div class="line"><span class="num">58</span><span class="code">- Overall coverage &gt; 80%</span></div>
+<div class="line"><span class="num">59</span><span class="code">- New code coverage &gt; 90%</span></div>
+<div class="line"><span class="num">60</span><span class="code">- No critical paths uncovered</span></div>
+<div class="line"><span class="num">61</span><span class="code"> </span></div>
+<div class="line"><span class="num">62</span><span class="code">Generate coverage report</span></div>
+<div class="line"><span class="num">63</span><span class="code">Store: code-review/${prId}/coverage-report</span></div>
+<div class="line"><span class="num">64</span><span class="code">`, &quot;reviewer&quot;),</span></div>
+<div class="line"><span class="num">65</span><span class="code"> </span></div>
+<div class="line"><span class="num">66</span><span class="code">  Task(&quot;Build Validator&quot;, `</span></div>
+<div class="line"><span class="num">67</span><span class="code">Validate build:</span></div>
+<div class="line"><span class="num">68</span><span class="code">- Clean build (no warnings)</span></div>
+<div class="line"><span class="num">69</span><span class="code">- Type checking passes</span></div>
+<div class="line"><span class="num">70</span><span class="code">- No broken dependencies</span></div>
+<div class="line"><span class="num">71</span><span class="code">- Bundle size within limits</span></div>
+<div class="line"><span class="num">72</span><span class="code"> </span></div>
+<div class="line"><span class="num">73</span><span class="code">Store build results: code-review/${prId}/build-status</span></div>
+<div class="line"><span class="num">74</span><span class="code">`, &quot;reviewer&quot;)</span></div>
+<div class="line"><span class="num">75</span><span class="code">]);</span></div>
+<div class="line"><span class="num">76</span><span class="code"> </span></div>
+<div class="line"><span class="num">77</span><span class="code">// If any automated check fails, stop and request fixes</span></div>
+<div class="line"><span class="num">78</span><span class="code">if (hasFailures([lint, tests, coverage, build])) {</span></div>
+<div class="line"><span class="num">79</span><span class="code">  await Task(&quot;Review Coordinator&quot;, `</span></div>
+<div class="line"><span class="num">80</span><span class="code">Automated checks failed. Request fixes from author:</span></div>
+<div class="line"><span class="num">81</span><span class="code">${summarizeFailures([lint, tests, coverage, build])}</span></div>
+<div class="line"><span class="num">82</span><span class="code"> </span></div>
+<div class="line"><span class="num">83</span><span class="code">Store feedback: code-review/${prId}/automated-feedback</span></div>
+<div class="line"><span class="num">84</span><span class="code">`, &quot;pr-manager&quot;);</span></div>
+<div class="line"><span class="num">85</span><span class="code">  return; // Stop review until fixed</span></div>
+<div class="line same"><span class="num">86</span><span class="code">}</span></div>
+<div class="line same"><span class="num">87</span><span class="code">```</span></div>
+<div class="line"><span class="num">88</span><span class="code"> </span></div>
+<div class="line"><span class="num">89</span><span class="code">**Deliverables**:</span></div>
+<div class="line"><span class="num">90</span><span class="code">- All automated checks passing</span></div>
+<div class="line"><span class="num">91</span><span class="code">- Test results documented</span></div>
+<div class="line"><span class="num">92</span><span class="code">- Coverage report generated</span></div>
+<div class="line"><span class="num">93</span><span class="code"> </span></div>
+<div class="line same"><span class="num">94</span><span class="code">---</span></div>
+<div class="line"><span class="num">95</span><span class="code"> </span></div>
+<div class="line"><span class="num">96</span><span class="code">## Phase 2: Specialized Reviews (2 hours)</span></div>
+<div class="line"><span class="num">97</span><span class="code"> </span></div>
+<div class="line"><span class="num">98</span><span class="code">### Parallel Expert Reviews</span></div>
+<div class="line"><span class="num">99</span><span class="code"> </span></div>
+<div class="line"><span class="num">100</span><span class="code">**Sequential coordination of parallel reviews**:</span></div>
+<div class="line"><span class="num">101</span><span class="code"> </span></div>
+<div class="line"><span class="num">102</span><span class="code">```javascript</span></div>
+<div class="line"><span class="num">103</span><span class="code">// Spawn specialized reviewers in parallel</span></div>
+<div class="line"><span class="num">104</span><span class="code">const [codeQuality, security, performance, architecture, docs] = await Promise.all([</span></div>
+<div class="line"><span class="num">105</span><span class="code">  Task(&quot;Code Quality Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">106</span><span class="code">Review for code quality:</span></div>
+<div class="line"><span class="num">107</span><span class="code"> </span></div>
+<div class="line"><span class="num">108</span><span class="code">**Readability**:</span></div>
+<div class="line"><span class="num">109</span><span class="code">- Clear, descriptive names (variables, functions, classes)</span></div>
+<div class="line"><span class="num">110</span><span class="code">- Appropriate function/method length (&lt; 50 lines)</span></div>
+<div class="line"><span class="num">111</span><span class="code">- Logical code organization</span></div>
+<div class="line"><span class="num">112</span><span class="code">- Minimal cognitive complexity</span></div>
+<div class="line"><span class="num">113</span><span class="code"> </span></div>
+<div class="line"><span class="num">114</span><span class="code">**Maintainability**:</span></div>
+<div class="line"><span class="num">115</span><span class="code">- DRY principle (no code duplication)</span></div>
+<div class="line"><span class="num">116</span><span class="code">- SOLID principles followed</span></div>
+<div class="line"><span class="num">117</span><span class="code">- Clear separation of concerns</span></div>
+<div class="line"><span class="num">118</span><span class="code">- Proper error handling</span></div>
+<div class="line"><span class="num">119</span><span class="code"> </span></div>
+<div class="line"><span class="num">120</span><span class="code">**Best Practices**:</span></div>
+<div class="line"><span class="num">121</span><span class="code">- Following language idioms</span></div>
+<div class="line"><span class="num">122</span><span class="code">- Proper use of design patterns</span></div>
+<div class="line"><span class="num">123</span><span class="code">- Appropriate comments (why, not what)</span></div>
+<div class="line"><span class="num">124</span><span class="code">- No code smells (magic numbers, long parameter lists)</span></div>
+<div class="line"><span class="num">125</span><span class="code"> </span></div>
+<div class="line"><span class="num">126</span><span class="code">Store review: code-review/${prId}/quality-review</span></div>
+<div class="line"><span class="num">127</span><span class="code">Rating: 1-5 stars</span></div>
+<div class="line"><span class="num">128</span><span class="code">`, &quot;code-analyzer&quot;),</span></div>
+<div class="line"><span class="num">129</span><span class="code"> </span></div>
+<div class="line"><span class="num">130</span><span class="code">  Task(&quot;Security Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">131</span><span class="code">Review for security issues:</span></div>
+<div class="line"><span class="num">132</span><span class="code"> </span></div>
+<div class="line"><span class="num">133</span><span class="code">**Authentication &amp; Authorization**:</span></div>
+<div class="line"><span class="num">134</span><span class="code">- Proper authentication checks</span></div>
+<div class="line"><span class="num">135</span><span class="code">- Correct authorization rules</span></div>
+<div class="line"><span class="num">136</span><span class="code">- No privilege escalation risks</span></div>
+<div class="line"><span class="num">137</span><span class="code">- Secure session management</span></div>
+<div class="line"><span class="num">138</span><span class="code"> </span></div>
+<div class="line"><span class="num">139</span><span class="code">**Data Security**:</span></div>
+<div class="line"><span class="num">140</span><span class="code">- Input validation (prevent injection attacks)</span></div>
+<div class="line"><span class="num">141</span><span class="code">- Output encoding (prevent XSS)</span></div>
+<div class="line"><span class="num">142</span><span class="code">- Sensitive data encryption</span></div>
+<div class="line"><span class="num">143</span><span class="code">- No hardcoded secrets or credentials</span></div>
+<div class="line"><span class="num">144</span><span class="code"> </span></div>
+<div class="line"><span class="num">145</span><span class="code">**Common Vulnerabilities** (OWASP Top 10):</span></div>
+<div class="line"><span class="num">146</span><span class="code">- SQL Injection prevention</span></div>
+<div class="line"><span class="num">147</span><span class="code">- XSS prevention</span></div>
+<div class="line"><span class="num">148</span><span class="code">- CSRF protection</span></div>
+<div class="line"><span class="num">149</span><span class="code">- Secure dependencies (no known vulnerabilities)</span></div>
+<div class="line"><span class="num">150</span><span class="code"> </span></div>
+<div class="line"><span class="num">151</span><span class="code">Store review: code-review/${prId}/security-review</span></div>
+<div class="line"><span class="num">152</span><span class="code">Severity: Critical/High/Medium/Low for each finding</span></div>
+<div class="line"><span class="num">153</span><span class="code">`, &quot;security-manager&quot;),</span></div>
+<div class="line"><span class="num">154</span><span class="code"> </span></div>
+<div class="line"><span class="num">155</span><span class="code">  Task(&quot;Performance Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">156</span><span class="code">Review for performance issues:</span></div>
+<div class="line"><span class="num">157</span><span class="code"> </span></div>
+<div class="line"><span class="num">158</span><span class="code">**Algorithmic Efficiency**:</span></div>
+<div class="line"><span class="num">159</span><span class="code">- Appropriate time complexity (no unnecessary O(n²))</span></div>
+<div class="line"><span class="num">160</span><span class="code">- Efficient data structures chosen</span></div>
+<div class="line"><span class="num">161</span><span class="code">- No unnecessary iterations</span></div>
+<div class="line"><span class="num">162</span><span class="code">- Lazy loading where appropriate</span></div>
+<div class="line"><span class="num">163</span><span class="code"> </span></div>
+<div class="line"><span class="num">164</span><span class="code">**Resource Usage**:</span></div>
+<div class="line"><span class="num">165</span><span class="code">- No memory leaks</span></div>
+<div class="line"><span class="num">166</span><span class="code">- Proper cleanup (connections, files, timers)</span></div>
+<div class="line"><span class="num">167</span><span class="code">- Efficient database queries (avoid N+1)</span></div>
+<div class="line"><span class="num">168</span><span class="code">- Batch operations where possible</span></div>
+<div class="line"><span class="num">169</span><span class="code"> </span></div>
+<div class="line"><span class="num">170</span><span class="code">**Optimization Opportunities**:</span></div>
+<div class="line"><span class="num">171</span><span class="code">- Caching potential</span></div>
+<div class="line"><span class="num">172</span><span class="code">- Parallelization opportunities</span></div>
+<div class="line"><span class="num">173</span><span class="code">- Database index needs</span></div>
+<div class="line"><span class="num">174</span><span class="code">- API call optimization</span></div>
+<div class="line"><span class="num">175</span><span class="code"> </span></div>
+<div class="line"><span class="num">176</span><span class="code">Store review: code-review/${prId}/performance-review</span></div>
+<div class="line"><span class="num">177</span><span class="code">Impact: High/Medium/Low for each finding</span></div>
+<div class="line"><span class="num">178</span><span class="code">`, &quot;perf-analyzer&quot;),</span></div>
+<div class="line"><span class="num">179</span><span class="code"> </span></div>
+<div class="line"><span class="num">180</span><span class="code">  Task(&quot;Architecture Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">181</span><span class="code">Review for architectural consistency:</span></div>
+<div class="line"><span class="num">182</span><span class="code"> </span></div>
+<div class="line"><span class="num">183</span><span class="code">**Design Patterns**:</span></div>
+<div class="line"><span class="num">184</span><span class="code">- Follows established patterns in codebase</span></div>
+<div class="line"><span class="num">185</span><span class="code">- Appropriate abstraction level</span></div>
+<div class="line"><span class="num">186</span><span class="code">- Proper dependency injection</span></div>
+<div class="line"><span class="num">187</span><span class="code">- Clean architecture principles</span></div>
+<div class="line"><span class="num">188</span><span class="code"> </span></div>
+<div class="line"><span class="num">189</span><span class="code">**Integration**:</span></div>
+<div class="line"><span class="num">190</span><span class="code">- Fits well with existing code</span></div>
+<div class="line"><span class="num">191</span><span class="code">- No unexpected side effects</span></div>
+<div class="line"><span class="num">192</span><span class="code">- Backward compatibility maintained</span></div>
+<div class="line"><span class="num">193</span><span class="code">- API contracts respected</span></div>
+<div class="line"><span class="num">194</span><span class="code"> </span></div>
+<div class="line"><span class="num">195</span><span class="code">**Scalability**:</span></div>
+<div class="line"><span class="num">196</span><span class="code">- Design supports future growth</span></div>
+<div class="line"><span class="num">197</span><span class="code">- No hardcoded limits</span></div>
+<div class="line"><span class="num">198</span><span class="code">- Stateless where possible</span></div>
+<div class="line"><span class="num">199</span><span class="code">- Horizontally scalable</span></div>
+<div class="line"><span class="num">200</span><span class="code"> </span></div>
+<div class="line"><span class="num">201</span><span class="code">Store review: code-review/${prId}/architecture-review</span></div>
+<div class="line"><span class="num">202</span><span class="code">Concerns: Blocker/Major/Minor for each finding</span></div>
+<div class="line"><span class="num">203</span><span class="code">`, &quot;system-architect&quot;),</span></div>
+<div class="line"><span class="num">204</span><span class="code"> </span></div>
+<div class="line"><span class="num">205</span><span class="code">  Task(&quot;Documentation Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">206</span><span class="code">Review documentation:</span></div>
+<div class="line"><span class="num">207</span><span class="code"> </span></div>
+<div class="line"><span class="num">208</span><span class="code">**Code Documentation**:</span></div>
+<div class="line"><span class="num">209</span><span class="code">- Public APIs documented (JSDoc/docstring)</span></div>
+<div class="line"><span class="num">210</span><span class="code">- Complex logic explained</span></div>
+<div class="line"><span class="num">211</span><span class="code">- Non-obvious behavior noted</span></div>
+<div class="line"><span class="num">212</span><span class="code">- Examples provided where helpful</span></div>
+<div class="line"><span class="num">213</span><span class="code"> </span></div>
+<div class="line"><span class="num">214</span><span class="code">**External Documentation**:</span></div>
+<div class="line"><span class="num">215</span><span class="code">- README updated (if needed)</span></div>
+<div class="line"><span class="num">216</span><span class="code">- API docs updated (if API changed)</span></div>
+<div class="line"><span class="num">217</span><span class="code">- Migration guide (if breaking changes)</span></div>
+<div class="line"><span class="num">218</span><span class="code">- Changelog updated</span></div>
+<div class="line"><span class="num">219</span><span class="code"> </span></div>
+<div class="line"><span class="num">220</span><span class="code">**Tests as Documentation**:</span></div>
+<div class="line"><span class="num">221</span><span class="code">- Test names are descriptive</span></div>
+<div class="line"><span class="num">222</span><span class="code">- Test coverage demonstrates usage</span></div>
+<div class="line"><span class="num">223</span><span class="code">- Edge cases documented in tests</span></div>
+<div class="line"><span class="num">224</span><span class="code"> </span></div>
+<div class="line"><span class="num">225</span><span class="code">Store review: code-review/${prId}/docs-review</span></div>
+<div class="line"><span class="num">226</span><span class="code">Completeness: 0-100%</span></div>
+<div class="line"><span class="num">227</span><span class="code">`, &quot;api-docs&quot;)</span></div>
+<div class="line"><span class="num">228</span><span class="code">]);</span></div>
+<div class="line"><span class="num">229</span><span class="code"> </span></div>
+<div class="line"><span class="num">230</span><span class="code">// Aggregate all reviews</span></div>
+<div class="line"><span class="num">231</span><span class="code">await Task(&quot;Review Aggregator&quot;, `</span></div>
+<div class="line"><span class="num">232</span><span class="code">Aggregate specialized reviews:</span></div>
+<div class="line"><span class="num">233</span><span class="code">- Quality: ${codeQuality}</span></div>
+<div class="line"><span class="num">234</span><span class="code">- Security: ${security}</span></div>
+<div class="line"><span class="num">235</span><span class="code">- Performance: ${performance}</span></div>
+<div class="line"><span class="num">236</span><span class="code">- Architecture: ${architecture}</span></div>
+<div class="line"><span class="num">237</span><span class="code">- Documentation: ${docs}</span></div>
+<div class="line"><span class="num">238</span><span class="code"> </span></div>
+<div class="line"><span class="num">239</span><span class="code">Identify:</span></div>
+<div class="line"><span class="num">240</span><span class="code">- Blocking issues (must fix before merge)</span></div>
+<div class="line"><span class="num">241</span><span class="code">- High-priority suggestions</span></div>
+<div class="line"><span class="num">242</span><span class="code">- Nice-to-have improvements</span></div>
+<div class="line"><span class="num">243</span><span class="code"> </span></div>
+<div class="line"><span class="num">244</span><span class="code">Generate summary</span></div>
+<div class="line"><span class="num">245</span><span class="code">Store: code-review/${prId}/aggregated-review</span></div>
+<div class="line"><span class="num">246</span><span class="code">`, &quot;reviewer&quot;);</span></div>
+<div class="line same"><span class="num">247</span><span class="code">```</span></div>
+<div class="line"><span class="num">248</span><span class="code"> </span></div>
+<div class="line"><span class="num">249</span><span class="code">**Deliverables**:</span></div>
+<div class="line"><span class="num">250</span><span class="code">- 5 specialized reviews completed</span></div>
+<div class="line"><span class="num">251</span><span class="code">- Issues categorized by severity</span></div>
+<div class="line"><span class="num">252</span><span class="code">- Aggregated review summary</span></div>
+<div class="line"><span class="num">253</span><span class="code"> </span></div>
+<div class="line same"><span class="num">254</span><span class="code">---</span></div>
+<div class="line"><span class="num">255</span><span class="code"> </span></div>
+<div class="line"><span class="num">256</span><span class="code">## Phase 3: Integration Review (1 hour)</span></div>
+<div class="line"><span class="num">257</span><span class="code"> </span></div>
+<div class="line"><span class="num">258</span><span class="code">### End-to-End Impact Assessment</span></div>
+<div class="line"><span class="num">259</span><span class="code"> </span></div>
+<div class="line"><span class="num">260</span><span class="code">**Sequential Analysis**:</span></div>
+<div class="line"><span class="num">261</span><span class="code"> </span></div>
+<div class="line"><span class="num">262</span><span class="code">```javascript</span></div>
+<div class="line"><span class="num">263</span><span class="code">// Step 1: Integration Testing</span></div>
+<div class="line"><span class="num">264</span><span class="code">await Task(&quot;Integration Tester&quot;, `</span></div>
+<div class="line"><span class="num">265</span><span class="code">Test integration with existing system:</span></div>
+<div class="line"><span class="num">266</span><span class="code">- Does this change break any existing functionality?</span></div>
+<div class="line"><span class="num">267</span><span class="code">- Are all integration tests passing?</span></div>
+<div class="line"><span class="num">268</span><span class="code">- Does it play well with related modules?</span></div>
+<div class="line"><span class="num">269</span><span class="code">- Any unexpected side effects?</span></div>
+<div class="line"><span class="num">270</span><span class="code"> </span></div>
+<div class="line"><span class="num">271</span><span class="code">Run integration test suite</span></div>
+<div class="line"><span class="num">272</span><span class="code">Store results: code-review/${prId}/integration-tests</span></div>
+<div class="line"><span class="num">273</span><span class="code">`, &quot;tester&quot;);</span></div>
+<div class="line"><span class="num">274</span><span class="code"> </span></div>
+<div class="line"><span class="num">275</span><span class="code">// Step 2: Deployment Impact</span></div>
+<div class="line"><span class="num">276</span><span class="code">await Task(&quot;DevOps Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">277</span><span class="code">Assess deployment impact:</span></div>
+<div class="line"><span class="num">278</span><span class="code">- Infrastructure changes needed?</span></div>
+<div class="line"><span class="num">279</span><span class="code">- Database migrations required?</span></div>
+<div class="line"><span class="num">280</span><span class="code">- Configuration updates needed?</span></div>
+<div class="line"><span class="num">281</span><span class="code">- Backward compatibility maintained?</span></div>
+<div class="line"><span class="num">282</span><span class="code">- Rollback plan clear?</span></div>
+<div class="line"><span class="num">283</span><span class="code"> </span></div>
+<div class="line"><span class="num">284</span><span class="code">Store assessment: code-review/${prId}/deployment-impact</span></div>
+<div class="line"><span class="num">285</span><span class="code">`, &quot;cicd-engineer&quot;);</span></div>
+<div class="line"><span class="num">286</span><span class="code"> </span></div>
+<div class="line"><span class="num">287</span><span class="code">// Step 3: User Impact</span></div>
+<div class="line"><span class="num">288</span><span class="code">await Task(&quot;Product Reviewer&quot;, `</span></div>
+<div class="line"><span class="num">289</span><span class="code">Assess user impact:</span></div>
+<div class="line"><span class="num">290</span><span class="code">- Does this change improve user experience?</span></div>
+<div class="line"><span class="num">291</span><span class="code">- Are there any user-facing changes?</span></div>
+<div class="line"><span class="num">292</span><span class="code">- Is UX/UI consistent with design system?</span></div>
+<div class="line"><span class="num">293</span><span class="code">- Are analytics/tracking updated?</span></div>
+<div class="line"><span class="num">294</span><span class="code"> </span></div>
+<div class="line"><span class="num">295</span><span class="code">Store assessment: code-review/${prId}/user-impact</span></div>
+<div class="line"><span class="num">296</span><span class="code">`, &quot;planner&quot;);</span></div>
+<div class="line"><span class="num">297</span><span class="code"> </span></div>
+<div class="line"><span class="num">298</span><span class="code">// Step 4: Risk Assessment</span></div>
+<div class="line"><span class="num">299</span><span class="code">await Task(&quot;Risk Analyzer&quot;, `</span></div>
+<div class="line"><span class="num">300</span><span class="code">Overall risk assessment:</span></div>
+<div class="line"><span class="num">301</span><span class="code">- What&#x27;s the blast radius of this change?</span></div>
+<div class="line"><span class="num">302</span><span class="code">- What&#x27;s the worst-case failure scenario?</span></div>
+<div class="line"><span class="num">303</span><span class="code">- Do we have rollback procedures?</span></div>
+<div class="line"><span class="num">304</span><span class="code">- Should this be feature-flagged?</span></div>
+<div class="line"><span class="num">305</span><span class="code">- Monitoring and alerting adequate?</span></div>
+<div class="line"><span class="num">306</span><span class="code"> </span></div>
+<div class="line"><span class="num">307</span><span class="code">Store risk assessment: code-review/${prId}/risk-analysis</span></div>
+<div class="line"><span class="num">308</span><span class="code">Recommendation: Approve/Conditional/Reject</span></div>
+<div class="line"><span class="num">309</span><span class="code">`, &quot;reviewer&quot;);</span></div>
+<div class="line same"><span class="num">310</span><span class="code">```</span></div>
+<div class="line"><span class="num">311</span><span class="code"> </span></div>
+<div class="line"><span class="num">312</span><span class="code">**Deliverables**:</span></div>
+<div class="line"><span class="num">313</span><span class="code">- Integration test results</span></div>
+<div class="line"><span class="num">314</span><span class="code">- Deployment impact assessment</span></div>
+<div class="line"><span class="num">315</span><span class="code">- User impact assessment</span></div>
+<div class="line"><span class="num">316</span><span class="code">- Risk analysis</span></div>
+<div class="line"><span class="num">317</span><span class="code"> </span></div>
+<div class="line same"><span class="num">318</span><span class="code">---</span></div>
+<div class="line"><span class="num">319</span><span class="code"> </span></div>
+<div class="line"><span class="num">320</span><span class="code">## Phase 4: Final Approval (30 minutes)</span></div>
+<div class="line"><span class="num">321</span><span class="code"> </span></div>
+<div class="line"><span class="num">322</span><span class="code">### Review Summary &amp; Decision</span></div>
+<div class="line"><span class="num">323</span><span class="code"> </span></div>
+<div class="line"><span class="num">324</span><span class="code">**Sequential Finalization**:</span></div>
+<div class="line"><span class="num">325</span><span class="code"> </span></div>
+<div class="line"><span class="num">326</span><span class="code">```javascript</span></div>
+<div class="line"><span class="num">327</span><span class="code">// Step 1: Generate Final Summary</span></div>
+<div class="line"><span class="num">328</span><span class="code">await Task(&quot;Review Coordinator&quot;, `</span></div>
+<div class="line"><span class="num">329</span><span class="code">Generate final review summary:</span></div>
+<div class="line"><span class="num">330</span><span class="code"> </span></div>
+<div class="line"><span class="num">331</span><span class="code">**Automated Checks**: ✅ All passing</span></div>
+<div class="line"><span class="num">332</span><span class="code">**Quality Review**: ${qualityScore}/5</span></div>
+<div class="line"><span class="num">333</span><span class="code">**Security Review**: ${securityIssues} issues (${criticalCount} critical)</span></div>
+<div class="line"><span class="num">334</span><span class="code">**Performance Review**: ${perfIssues} issues (${highImpactCount} high-impact)</span></div>
+<div class="line"><span class="num">335</span><span class="code">**Architecture Review**: ${archConcerns} concerns (${blockerCount} blockers)</span></div>
+<div class="line"><span class="num">336</span><span class="code">**Documentation Review**: ${docsCompleteness}% complete</span></div>
+<div class="line"><span class="num">337</span><span class="code">**Integration Tests**: ${integrationStatus}</span></div>
+<div class="line"><span class="num">338</span><span class="code">**Deployment Impact**: ${deploymentImpact}</span></div>
+<div class="line"><span class="num">339</span><span class="code">**User Impact**: ${userImpact}</span></div>
+<div class="line"><span class="num">340</span><span class="code">**Risk Level**: ${riskLevel}</span></div>
+<div class="line"><span class="num">341</span><span class="code"> </span></div>
+<div class="line"><span class="num">342</span><span class="code">**Blocking Issues**:</span></div>
+<div class="line"><span class="num">343</span><span class="code">${listBlockingIssues()}</span></div>
+<div class="line"><span class="num">344</span><span class="code"> </span></div>
+<div class="line"><span class="num">345</span><span class="code">**Recommendations**:</span></div>
+<div class="line"><span class="num">346</span><span class="code">${generateRecommendations()}</span></div>
+<div class="line"><span class="num">347</span><span class="code"> </span></div>
+<div class="line"><span class="num">348</span><span class="code">**Overall Decision**: ${decision} (Approve/Request Changes/Reject)</span></div>
+<div class="line"><span class="num">349</span><span class="code"> </span></div>
+<div class="line"><span class="num">350</span><span class="code">Store final summary: code-review/${prId}/final-summary</span></div>
+<div class="line"><span class="num">351</span><span class="code">`, &quot;pr-manager&quot;);</span></div>
+<div class="line"><span class="num">352</span><span class="code"> </span></div>
+<div class="line"><span class="num">353</span><span class="code">// Step 2: Author Notification</span></div>
+<div class="line"><span class="num">354</span><span class="code">await Task(&quot;Notification Agent&quot;, `</span></div>
+<div class="line"><span class="num">355</span><span class="code">Notify PR author:</span></div>
+<div class="line"><span class="num">356</span><span class="code">- Review complete</span></div>
+<div class="line"><span class="num">357</span><span class="code">- Summary of findings</span></div>
+<div class="line"><span class="num">358</span><span class="code">- Action items (if any)</span></div>
+<div class="line"><span class="num">359</span><span class="code">- Next steps</span></div>
+<div class="line"><span class="num">360</span><span class="code"> </span></div>
+<div class="line"><span class="num">361</span><span class="code">Send notification</span></div>
+<div class="line"><span class="num">362</span><span class="code">Store: code-review/${prId}/author-notification</span></div>
+<div class="line"><span class="num">363</span><span class="code">`, &quot;pr-manager&quot;);</span></div>
+<div class="line"><span class="num">364</span><span class="code"> </span></div>
+<div class="line"><span class="num">365</span><span class="code">// Step 3: Decision Actions</span></div>
+<div class="line"><span class="num">366</span><span class="code">if (decision === &#x27;Approve&#x27;) {</span></div>
+<div class="line"><span class="num">367</span><span class="code">  await Task(&quot;Merge Coordinator&quot;, `</span></div>
+<div class="line"><span class="num">368</span><span class="code">Approved for merge:</span></div>
+<div class="line"><span class="num">369</span><span class="code">- Add &quot;approved&quot; label</span></div>
+<div class="line"><span class="num">370</span><span class="code">- Update PR status</span></div>
+<div class="line"><span class="num">371</span><span class="code">- Queue for merge (if auto-merge enabled)</span></div>
+<div class="line"><span class="num">372</span><span class="code">- Notify relevant teams</span></div>
+<div class="line"><span class="num">373</span><span class="code"> </span></div>
+<div class="line"><span class="num">374</span><span class="code">Store: code-review/${prId}/merge-approval</span></div>
+<div class="line"><span class="num">375</span><span class="code">`, &quot;pr-manager&quot;);</span></div>
+<div class="line"><span class="num">376</span><span class="code">} else if (decision === &#x27;Request Changes&#x27;) {</span></div>
+<div class="line"><span class="num">377</span><span class="code">  await Task(&quot;Feedback Coordinator&quot;, `</span></div>
+<div class="line"><span class="num">378</span><span class="code">Request changes:</span></div>
+<div class="line"><span class="num">379</span><span class="code">- Create detailed feedback comment</span></div>
+<div class="line"><span class="num">380</span><span class="code">- Label as &quot;changes-requested&quot;</span></div>
+<div class="line"><span class="num">381</span><span class="code">- Assign back to author</span></div>
+<div class="line"><span class="num">382</span><span class="code">- Schedule follow-up review</span></div>
+<div class="line"><span class="num">383</span><span class="code"> </span></div>
+<div class="line"><span class="num">384</span><span class="code">Store: code-review/${prId}/change-request</span></div>
+<div class="line"><span class="num">385</span><span class="code">`, &quot;pr-manager&quot;);</span></div>
+<div class="line"><span class="num">386</span><span class="code">} else {</span></div>
+<div class="line"><span class="num">387</span><span class="code">  await Task(&quot;Rejection Handler&quot;, `</span></div>
+<div class="line"><span class="num">388</span><span class="code">Reject PR:</span></div>
+<div class="line"><span class="num">389</span><span class="code">- Create detailed explanation</span></div>
+<div class="line"><span class="num">390</span><span class="code">- Suggest alternative approaches</span></div>
+<div class="line"><span class="num">391</span><span class="code">- Label as &quot;rejected&quot;</span></div>
+<div class="line"><span class="num">392</span><span class="code">- Close PR (or request fundamental rework)</span></div>
+<div class="line"><span class="num">393</span><span class="code"> </span></div>
+<div class="line"><span class="num">394</span><span class="code">Store: code-review/${prId}/rejection</span></div>
+<div class="line"><span class="num">395</span><span class="code">`, &quot;pr-manager&quot;);</span></div>
+<div class="line same"><span class="num">396</span><span class="code">}</span></div>
+<div class="line same"><span class="num">397</span><span class="code">```</span></div>
+<div class="line"><span class="num">398</span><span class="code"> </span></div>
+<div class="line"><span class="num">399</span><span class="code">**Deliverables**:</span></div>
+<div class="line"><span class="num">400</span><span class="code">- Final review summary</span></div>
+<div class="line"><span class="num">401</span><span class="code">- Author notification</span></div>
+<div class="line"><span class="num">402</span><span class="code">- Decision and next steps</span></div>
+<div class="line"><span class="num">403</span><span class="code"> </span></div>
+<div class="line same"><span class="num">404</span><span class="code">---</span></div>
+<div class="line"><span class="num">405</span><span class="code"> </span></div>
+<div class="line"><span class="num">406</span><span class="code">## Success Criteria</span></div>
+<div class="line"><span class="num">407</span><span class="code"> </span></div>
+<div class="line"><span class="num">408</span><span class="code">### Review Quality</span></div>
+<div class="line"><span class="num">409</span><span class="code">- **Coverage**: All aspects reviewed (quality, security, performance, architecture, docs)</span></div>
+<div class="line"><span class="num">410</span><span class="code">- **Consistency**: Reviews follow established guidelines</span></div>
+<div class="line"><span class="num">411</span><span class="code">- **Actionability**: All feedback is specific and actionable</span></div>
+<div class="line"><span class="num">412</span><span class="code">- **Timeliness**: Reviews completed within 4 hours</span></div>
+<div class="line"><span class="num">413</span><span class="code"> </span></div>
+<div class="line"><span class="num">414</span><span class="code">### Code Quality Gates</span></div>
+<div class="line"><span class="num">415</span><span class="code">- **Automated Tests**: 100% passing</span></div>
+<div class="line"><span class="num">416</span><span class="code">- **Code Coverage**: &gt; 80% overall, &gt; 90% for new code</span></div>
+<div class="line"><span class="num">417</span><span class="code">- **Linting**: 0 violations</span></div>
+<div class="line"><span class="num">418</span><span class="code">- **Security**: 0 critical issues, 0 high-severity issues</span></div>
+<div class="line"><span class="num">419</span><span class="code">- **Performance**: No high-impact performance regressions</span></div>
+<div class="line"><span class="num">420</span><span class="code">- **Documentation**: 100% of public APIs documented</span></div>
+<div class="line"><span class="num">421</span><span class="code"> </span></div>
+<div class="line"><span class="num">422</span><span class="code">### Process Metrics</span></div>
+<div class="line"><span class="num">423</span><span class="code">- **Review Turnaround**: &lt; 4 hours (business hours)</span></div>
+<div class="line"><span class="num">424</span><span class="code">- **Author Satisfaction**: &gt; 4/5 (feedback is helpful)</span></div>
+<div class="line"><span class="num">425</span><span class="code">- **Defect Escape Rate**: &lt; 1% (issues found in production that should have been caught)</span></div>
+<div class="line"><span class="num">426</span><span class="code"> </span></div>
+<div class="line same"><span class="num">427</span><span class="code">---</span></div>
+<div class="line"><span class="num">428</span><span class="code"> </span></div>
+<div class="line"><span class="num">429</span><span class="code">## Review Guidelines</span></div>
+<div class="line"><span class="num">430</span><span class="code"> </span></div>
+<div class="line"><span class="num">431</span><span class="code">### What Reviewers Should Focus On</span></div>
+<div class="line"><span class="num">432</span><span class="code"> </span></div>
+<div class="line"><span class="num">433</span><span class="code">**DO Review**:</span></div>
+<div class="line"><span class="num">434</span><span class="code">- Logic correctness</span></div>
+<div class="line"><span class="num">435</span><span class="code">- Edge case handling</span></div>
+<div class="line"><span class="num">436</span><span class="code">- Error handling robustness</span></div>
+<div class="line"><span class="num">437</span><span class="code">- Security vulnerabilities</span></div>
+<div class="line"><span class="num">438</span><span class="code">- Performance implications</span></div>
+<div class="line"><span class="num">439</span><span class="code">- Code clarity and maintainability</span></div>
+<div class="line"><span class="num">440</span><span class="code">- Test coverage and quality</span></div>
+<div class="line"><span class="num">441</span><span class="code">- API design and contracts</span></div>
+<div class="line"><span class="num">442</span><span class="code">- Documentation completeness</span></div>
+<div class="line"><span class="num">443</span><span class="code"> </span></div>
+<div class="line"><span class="num">444</span><span class="code">**DON&#x27;T Nitpick**:</span></div>
+<div class="line"><span class="num">445</span><span class="code">- Personal style preferences (use automated linting)</span></div>
+<div class="line"><span class="num">446</span><span class="code">- Minor variable naming (unless truly confusing)</span></div>
+<div class="line"><span class="num">447</span><span class="code">- Trivial formatting (use automated formatting)</span></div>
+<div class="line"><span class="num">448</span><span class="code">- Subjective &quot;better&quot; ways (unless significantly better)</span></div>
+<div class="line"><span class="num">449</span><span class="code"> </span></div>
+<div class="line"><span class="num">450</span><span class="code">### Giving Feedback</span></div>
+<div class="line"><span class="num">451</span><span class="code"> </span></div>
+<div class="line"><span class="num">452</span><span class="code">**Effective Feedback**:</span></div>
+<div class="line"><span class="num">453</span><span class="code">- ✅ &quot;This function has O(n²) complexity. Consider using a hash map for O(n).&quot;</span></div>
+<div class="line"><span class="num">454</span><span class="code">- ✅ &quot;This input isn&#x27;t validated. Add validation to prevent SQL injection.&quot;</span></div>
+<div class="line"><span class="num">455</span><span class="code">- ✅ &quot;This error isn&#x27;t logged. Add error logging for debugging.&quot;</span></div>
+<div class="line"><span class="num">456</span><span class="code"> </span></div>
+<div class="line"><span class="num">457</span><span class="code">**Ineffective Feedback**:</span></div>
+<div class="line"><span class="num">458</span><span class="code">- ❌ &quot;I don&#x27;t like this.&quot;</span></div>
+<div class="line"><span class="num">459</span><span class="code">- ❌ &quot;This could be better.&quot;</span></div>
+<div class="line"><span class="num">460</span><span class="code">- ❌ &quot;Change this.&quot; (without explanation)</span></div>
+<div class="line"><span class="num">461</span><span class="code"> </span></div>
+<div class="line"><span class="num">462</span><span class="code">**Tone**:</span></div>
+<div class="line"><span class="num">463</span><span class="code">- Be respectful and constructive</span></div>
+<div class="line"><span class="num">464</span><span class="code">- Assume good intent</span></div>
+<div class="line"><span class="num">465</span><span class="code">- Ask questions rather than make demands</span></div>
+<div class="line"><span class="num">466</span><span class="code">- Suggest, don&#x27;t dictate (unless security/critical issue)</span></div>
+<div class="line"><span class="num">467</span><span class="code"> </span></div>
+<div class="line same"><span class="num">468</span><span class="code">---</span></div>
+<div class="line"><span class="num">469</span><span class="code"> </span></div>
+<div class="line"><span class="num">470</span><span class="code">## Agent Coordination Summary</span></div>
+<div class="line"><span class="num">471</span><span class="code"> </span></div>
+<div class="line"><span class="num">472</span><span class="code">**Total Agents Used**: 12-15</span></div>
+<div class="line"><span class="num">473</span><span class="code">**Execution Pattern**: Star topology (coordinator with specialists)</span></div>
+<div class="line"><span class="num">474</span><span class="code">**Timeline**: 4 hours</span></div>
+<div class="line"><span class="num">475</span><span class="code">**Memory Namespaces**: code-review/{pr-id}/*</span></div>
+<div class="line"><span class="num">476</span><span class="code"> </span></div>
+<div class="line"><span class="num">477</span><span class="code">**Key Agents**:</span></div>
+<div class="line"><span class="num">478</span><span class="code">1. reviewer - Lint, build, coordination</span></div>
+<div class="line"><span class="num">479</span><span class="code">2. tester - Test execution, integration testing</span></div>
+<div class="line"><span class="num">480</span><span class="code">3. code-analyzer - Code quality review</span></div>
+<div class="line"><span class="num">481</span><span class="code">4. security-manager - Security review</span></div>
+<div class="line"><span class="num">482</span><span class="code">5. perf-analyzer - Performance review</span></div>
+<div class="line"><span class="num">483</span><span class="code">6. system-architect - Architecture review</span></div>
+<div class="line"><span class="num">484</span><span class="code">7. api-docs - Documentation review</span></div>
+<div class="line"><span class="num">485</span><span class="code">8. cicd-engineer - Deployment impact</span></div>
+<div class="line"><span class="num">486</span><span class="code">9. planner - Product/user impact</span></div>
+<div class="line"><span class="num">487</span><span class="code">10. pr-manager - Review coordination, notifications</span></div>
+<div class="line"><span class="num">488</span><span class="code"> </span></div>
+<div class="line same"><span class="num">489</span><span class="code">---</span></div>
+<div class="line"><span class="num">490</span><span class="code"> </span></div>
+<div class="line"><span class="num">491</span><span class="code">## Usage</span></div>
+<div class="line"><span class="num">492</span><span class="code"> </span></div>
+<div class="line"><span class="num">493</span><span class="code">```javascript</span></div>
+<div class="line"><span class="num">494</span><span class="code">// Invoke this SOP skill for a PR</span></div>
+<div class="line"><span class="num">495</span><span class="code">Skill(&quot;sop-code-review&quot;)</span></div>
+<div class="line"><span class="num">496</span><span class="code"> </span></div>
+<div class="line"><span class="num">497</span><span class="code">// Or execute with specific PR</span></div>
+<div class="line"><span class="num">498</span><span class="code">Task(&quot;Code Review Orchestrator&quot;, `</span></div>
+<div class="line"><span class="num">499</span><span class="code">Execute comprehensive code review for PR #${prNumber}</span></div>
+<div class="line"><span class="num">500</span><span class="code">Repository: ${repoName}</span></div>
+<div class="line"><span class="num">501</span><span class="code">Author: ${authorName}</span></div>
+<div class="line"><span class="num">502</span><span class="code">Changes: ${changesSummary}</span></div>
+<div class="line"><span class="num">503</span><span class="code">`, &quot;pr-manager&quot;)</span></div>
+<div class="line same"><span class="num">504</span><span class="code">```</span></div>
+<div class="line"><span class="num">505</span><span class="code"> </span></div>
+<div class="line same"><span class="num">506</span><span class="code">---</span></div>
+<div class="line"><span class="num">507</span><span class="code"> </span></div>
+<div class="line"><span class="num">508</span><span class="code">**Status**: Production-ready SOP</span></div>
+<div class="line"><span class="num">509</span><span class="code">**Complexity**: Medium (12-15 agents, 4 hours)</span></div>
+<div class="line"><span class="num">510</span><span class="code">**Pattern**: Star topology with specialized reviewers</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

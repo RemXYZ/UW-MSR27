@@ -1,0 +1,162 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loadstone CLI · warianty</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Loadstone CLI · warianty</h1><div class="repo"><strong>damianpoole/Loadstone</strong><br>Liczba skilli w repozytorium: <strong>2</strong> w pełnym zbiorze GitSkills; <strong>2</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · loadstone-cli</strong><div class="path">.gemini/skills/loadstone-cli/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line same"><span class="num">2</span><span class="code">name: loadstone-cli</span></div>
+<div class="line same"><span class="num">3</span><span class="code">description: Use the Loadstone CLI to search the RuneScape 3 Wiki for quests or item information and RuneMetrics for character information like levels, status, quests completion. Use when the user asks for RS3 wiki data, Ironman-focused answers, RuneMetrics stats, or when they want CLI command guidance for Loadstone.</span></div>
+<div class="line same"><span class="num">4</span><span class="code">metadata:</span></div>
+<div class="line same"><span class="num">5</span><span class="code">  author: loadstone</span></div>
+<div class="line same"><span class="num">6</span><span class="code">  version: &quot;1.0&quot;</span></div>
+<div class="line same"><span class="num">7</span><span class="code">---</span></div>
+<div class="line"><span class="num">8</span><span class="code"> </span></div>
+<div class="line same"><span class="num">9</span><span class="code"># Loadstone CLI Skill</span></div>
+<div class="line"><span class="num">10</span><span class="code"> </span></div>
+<div class="line same"><span class="num">11</span><span class="code">Use this skill to operate the Loadstone CLI in this repository and return data from the RuneScape 3 Wiki or RuneMetrics in a user-friendly format.</span></div>
+<div class="line"><span class="num">12</span><span class="code"> </span></div>
+<div class="line same"><span class="num">13</span><span class="code">## When to use</span></div>
+<div class="line"><span class="num">14</span><span class="code"> </span></div>
+<div class="line same"><span class="num">15</span><span class="code">- User asks for RS3 Wiki data (pages, categories, tables, training info)</span></div>
+<div class="line same"><span class="num">16</span><span class="code">- User asks for RuneMetrics profile or quest info</span></div>
+<div class="line same"><span class="num">17</span><span class="code">- User asks how to run or interpret Loadstone CLI commands</span></div>
+<div class="line same"><span class="num">18</span><span class="code">- User wants structured JSON output for LLM consumption</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line same"><span class="num">20</span><span class="code">## Required context</span></div>
+<div class="line"><span class="num">21</span><span class="code"> </span></div>
+<div class="line same"><span class="num">22</span><span class="code">- Prefer `--json` when the user wants structured output.</span></div>
+<div class="line"><span class="num">23</span><span class="code"> </span></div>
+<div class="line same"><span class="num">24</span><span class="code">## Command usage</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line"><span class="num">26</span><span class="code">&gt; [!IMPORTANT]</span></div>
+<div class="line"><span class="num">27</span><span class="code">&gt; The `loadstone` command MUST be available on the user&#x27;s PATH. Do not attempt to run it via `bun run`, `npm run`, or by pointing to source files directly.</span></div>
+<div class="line"><span class="num">28</span><span class="code"> </span></div>
+<div class="line same"><span class="num">29</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">30</span><span class="code">loadstone &lt;command&gt; [args] [options]</span></div>
+<div class="line same"><span class="num">31</span><span class="code">```</span></div>
+<div class="line"><span class="num">32</span><span class="code"> </span></div>
+<div class="line same"><span class="num">33</span><span class="code">## Profile data workflow</span></div>
+<div class="line"><span class="num">34</span><span class="code"> </span></div>
+<div class="line same"><span class="num">35</span><span class="code">For token-efficient profile queries, use the filtering options:</span></div>
+<div class="line"><span class="num">36</span><span class="code"> </span></div>
+<div class="line same"><span class="num">37</span><span class="code">- Use `--skills-only` for skill level queries (e.g., &quot;what&#x27;s my crafting level?&quot;) - reduces ~14k tokens to ~300</span></div>
+<div class="line same"><span class="num">38</span><span class="code">- Use `--completed-quests-only` for completed quest counts</span></div>
+<div class="line same"><span class="num">39</span><span class="code">- Use `--started-quests-only` for current quest progress</span></div>
+<div class="line same"><span class="num">40</span><span class="code">- Use `--not-started-quests-only` for available quests to start</span></div>
+<div class="line same"><span class="num">41</span><span class="code">- Use `--quests-only` for all quests with minimal data</span></div>
+<div class="line same"><span class="num">42</span><span class="code">- Add `--include-raw` if you need the complete raw API response</span></div>
+<div class="line"><span class="num">43</span><span class="code"> </span></div>
+<div class="line same"><span class="num">44</span><span class="code">**Note:** The `raw` field is excluded by default in JSON mode to save tokens. Use `--include-raw` only when necessary.</span></div>
+<div class="line"><span class="num">45</span><span class="code"> </span></div>
+<div class="line same"><span class="num">46</span><span class="code">Examples:</span></div>
+<div class="line"><span class="num">47</span><span class="code"> </span></div>
+<div class="line same"><span class="num">48</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">49</span><span class="code"># Get only skill levels</span></div>
+<div class="line same"><span class="num">50</span><span class="code">loadstone profile &quot;Some Player&quot; --json --skills-only</span></div>
+<div class="line same"><span class="num">51</span><span class="code">```</span></div>
+<div class="line"><span class="num">52</span><span class="code"> </span></div>
+<div class="line same"><span class="num">53</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">54</span><span class="code"># Get only completed quests</span></div>
+<div class="line same"><span class="num">55</span><span class="code">loadstone profile &quot;Some Player&quot; --json --completed-quests-only</span></div>
+<div class="line same"><span class="num">56</span><span class="code">```</span></div>
+<div class="line"><span class="num">57</span><span class="code"> </span></div>
+<div class="line same"><span class="num">58</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">59</span><span class="code"># Get only started quests</span></div>
+<div class="line same"><span class="num">60</span><span class="code">loadstone profile &quot;Some Player&quot; --json --started-quests-only</span></div>
+<div class="line same"><span class="num">61</span><span class="code">```</span></div>
+<div class="line"><span class="num">62</span><span class="code"> </span></div>
+<div class="line same"><span class="num">63</span><span class="code">## Page content workflow</span></div>
+<div class="line"><span class="num">64</span><span class="code"> </span></div>
+<div class="line same"><span class="num">65</span><span class="code">- First request available headings with `--headings`.</span></div>
+<div class="line same"><span class="num">66</span><span class="code">- Choose only the headings relevant to the user request.</span></div>
+<div class="line same"><span class="num">67</span><span class="code">- Request those sections with `--fields &quot;Heading 1&quot;,&quot;Heading 2&quot;`.</span></div>
+<div class="line"><span class="num">68</span><span class="code"> </span></div>
+<div class="line same"><span class="num">69</span><span class="code">Examples:</span></div>
+<div class="line"><span class="num">70</span><span class="code"> </span></div>
+<div class="line same"><span class="num">71</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">72</span><span class="code">loadstone page &quot;Abyssal whip&quot; --headings</span></div>
+<div class="line same"><span class="num">73</span><span class="code">```</span></div>
+<div class="line"><span class="num">74</span><span class="code"> </span></div>
+<div class="line same"><span class="num">75</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">76</span><span class="code">loadstone page &quot;Abyssal whip&quot; --fields &quot;Usage&quot;,&quot;Drop sources&quot; --json</span></div>
+<div class="line same"><span class="num">77</span><span class="code">```</span></div>
+<div class="line"><span class="num">78</span><span class="code"> </span></div>
+<div class="line same"><span class="num">79</span><span class="code">## Output handling</span></div>
+<div class="line"><span class="num">80</span><span class="code"> </span></div>
+<div class="line same"><span class="num">81</span><span class="code">- If the user asks for data, prefer `--json` and return structured results.</span></div>
+<div class="line same"><span class="num">82</span><span class="code">- If the user asks for a summary, parse JSON and provide a concise summary.</span></div>
+<div class="line same"><span class="num">83</span><span class="code">- If a command fails, return the error and offer a fix (missing command, network, rate limit).</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · loadstone-cli</strong><div class="path">.opencode/skills/loadstone-cli/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line same"><span class="num">2</span><span class="code">name: loadstone-cli</span></div>
+<div class="line same"><span class="num">3</span><span class="code">description: Use the Loadstone CLI to search the RuneScape 3 Wiki for quests or item information and RuneMetrics for character information like levels, status, quests completion. Use when the user asks for RS3 wiki data, Ironman-focused answers, RuneMetrics stats, or when they want CLI command guidance for Loadstone.</span></div>
+<div class="line same"><span class="num">4</span><span class="code">metadata:</span></div>
+<div class="line same"><span class="num">5</span><span class="code">  author: loadstone</span></div>
+<div class="line same"><span class="num">6</span><span class="code">  version: &quot;1.0&quot;</span></div>
+<div class="line same"><span class="num">7</span><span class="code">---</span></div>
+<div class="line"><span class="num">8</span><span class="code"> </span></div>
+<div class="line same"><span class="num">9</span><span class="code"># Loadstone CLI Skill</span></div>
+<div class="line"><span class="num">10</span><span class="code"> </span></div>
+<div class="line same"><span class="num">11</span><span class="code">Use this skill to operate the Loadstone CLI in this repository and return data from the RuneScape 3 Wiki or RuneMetrics in a user-friendly format.</span></div>
+<div class="line"><span class="num">12</span><span class="code"> </span></div>
+<div class="line same"><span class="num">13</span><span class="code">## When to use</span></div>
+<div class="line"><span class="num">14</span><span class="code"> </span></div>
+<div class="line same"><span class="num">15</span><span class="code">- User asks for RS3 Wiki data (pages, categories, tables, training info)</span></div>
+<div class="line same"><span class="num">16</span><span class="code">- User asks for RuneMetrics profile or quest info</span></div>
+<div class="line same"><span class="num">17</span><span class="code">- User asks how to run or interpret Loadstone CLI commands</span></div>
+<div class="line same"><span class="num">18</span><span class="code">- User wants structured JSON output for LLM consumption</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line same"><span class="num">20</span><span class="code">## Required context</span></div>
+<div class="line"><span class="num">21</span><span class="code"> </span></div>
+<div class="line same"><span class="num">22</span><span class="code">- Prefer `--json` when the user wants structured output.</span></div>
+<div class="line"><span class="num">23</span><span class="code"> </span></div>
+<div class="line same"><span class="num">24</span><span class="code">## Command usage</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line same"><span class="num">26</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">27</span><span class="code">loadstone &lt;command&gt; [args] [options]</span></div>
+<div class="line same"><span class="num">28</span><span class="code">```</span></div>
+<div class="line"><span class="num">29</span><span class="code"> </span></div>
+<div class="line same"><span class="num">30</span><span class="code">## Profile data workflow</span></div>
+<div class="line"><span class="num">31</span><span class="code"> </span></div>
+<div class="line same"><span class="num">32</span><span class="code">For token-efficient profile queries, use the filtering options:</span></div>
+<div class="line"><span class="num">33</span><span class="code"> </span></div>
+<div class="line same"><span class="num">34</span><span class="code">- Use `--skills-only` for skill level queries (e.g., &quot;what&#x27;s my crafting level?&quot;) - reduces ~14k tokens to ~300</span></div>
+<div class="line same"><span class="num">35</span><span class="code">- Use `--completed-quests-only` for completed quest counts</span></div>
+<div class="line same"><span class="num">36</span><span class="code">- Use `--started-quests-only` for current quest progress</span></div>
+<div class="line same"><span class="num">37</span><span class="code">- Use `--not-started-quests-only` for available quests to start</span></div>
+<div class="line same"><span class="num">38</span><span class="code">- Use `--quests-only` for all quests with minimal data</span></div>
+<div class="line same"><span class="num">39</span><span class="code">- Add `--include-raw` if you need the complete raw API response</span></div>
+<div class="line"><span class="num">40</span><span class="code"> </span></div>
+<div class="line same"><span class="num">41</span><span class="code">**Note:** The `raw` field is excluded by default in JSON mode to save tokens. Use `--include-raw` only when necessary.</span></div>
+<div class="line"><span class="num">42</span><span class="code"> </span></div>
+<div class="line same"><span class="num">43</span><span class="code">Examples:</span></div>
+<div class="line"><span class="num">44</span><span class="code"> </span></div>
+<div class="line same"><span class="num">45</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">46</span><span class="code"># Get only skill levels</span></div>
+<div class="line same"><span class="num">47</span><span class="code">loadstone profile &quot;Some Player&quot; --json --skills-only</span></div>
+<div class="line same"><span class="num">48</span><span class="code">```</span></div>
+<div class="line"><span class="num">49</span><span class="code"> </span></div>
+<div class="line same"><span class="num">50</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">51</span><span class="code"># Get only completed quests</span></div>
+<div class="line same"><span class="num">52</span><span class="code">loadstone profile &quot;Some Player&quot; --json --completed-quests-only</span></div>
+<div class="line same"><span class="num">53</span><span class="code">```</span></div>
+<div class="line"><span class="num">54</span><span class="code"> </span></div>
+<div class="line same"><span class="num">55</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">56</span><span class="code"># Get only started quests</span></div>
+<div class="line same"><span class="num">57</span><span class="code">loadstone profile &quot;Some Player&quot; --json --started-quests-only</span></div>
+<div class="line same"><span class="num">58</span><span class="code">```</span></div>
+<div class="line"><span class="num">59</span><span class="code"> </span></div>
+<div class="line same"><span class="num">60</span><span class="code">## Page content workflow</span></div>
+<div class="line"><span class="num">61</span><span class="code"> </span></div>
+<div class="line same"><span class="num">62</span><span class="code">- First request available headings with `--headings`.</span></div>
+<div class="line same"><span class="num">63</span><span class="code">- Choose only the headings relevant to the user request.</span></div>
+<div class="line same"><span class="num">64</span><span class="code">- Request those sections with `--fields &quot;Heading 1&quot;,&quot;Heading 2&quot;`.</span></div>
+<div class="line"><span class="num">65</span><span class="code"> </span></div>
+<div class="line same"><span class="num">66</span><span class="code">Examples:</span></div>
+<div class="line"><span class="num">67</span><span class="code"> </span></div>
+<div class="line same"><span class="num">68</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">69</span><span class="code">loadstone page &quot;Abyssal whip&quot; --headings</span></div>
+<div class="line same"><span class="num">70</span><span class="code">```</span></div>
+<div class="line"><span class="num">71</span><span class="code"> </span></div>
+<div class="line same"><span class="num">72</span><span class="code">```bash</span></div>
+<div class="line same"><span class="num">73</span><span class="code">loadstone page &quot;Abyssal whip&quot; --fields &quot;Usage&quot;,&quot;Drop sources&quot; --json</span></div>
+<div class="line same"><span class="num">74</span><span class="code">```</span></div>
+<div class="line"><span class="num">75</span><span class="code"> </span></div>
+<div class="line same"><span class="num">76</span><span class="code">## Output handling</span></div>
+<div class="line"><span class="num">77</span><span class="code"> </span></div>
+<div class="line same"><span class="num">78</span><span class="code">- If the user asks for data, prefer `--json` and return structured results.</span></div>
+<div class="line same"><span class="num">79</span><span class="code">- If the user asks for a summary, parse JSON and provide a concise summary.</span></div>
+<div class="line same"><span class="num">80</span><span class="code">- If a command fails, return the error and offer a fix (missing command, network, rate limit).</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

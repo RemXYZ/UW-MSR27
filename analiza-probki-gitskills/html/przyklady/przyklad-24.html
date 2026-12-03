@@ -1,0 +1,375 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product Discovery · Confluence — brak treści jednego pliku</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Product Discovery · Confluence — brak treści jednego pliku</h1><div class="repo"><strong>ArogyaReddy/alirezarezvani-claude-skills</strong><br>Liczba skilli w repozytorium: <strong>430</strong> w pełnym zbiorze GitSkills; <strong>4</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · product-discovery</strong><div class="path">.gemini/skills/product-discovery/SKILL.md</div></div><div class="source" tabindex="0"><div class="line"><span class="num">1</span><span class="code">../../../product-team/product-discovery/SKILL.md</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · confluence-expert</strong><div class="path">project-management/confluence-expert/SKILL.md</div></div><div class="source" tabindex="0"><div class="line"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: &quot;confluence-expert&quot;</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Atlassian Confluence expert for creating and managing spaces, knowledge bases, and documentation. Configures space permissions and hierarchies, creates page templates with macros, sets up documentation taxonomies, designs page layouts, and manages content governance. Use when users need to build or restructure a Confluence space, design page hierarchies with permission structures, author or standardise documentation templates, embed Jira reports in pages, run knowledge base audits, or establish documentation standards and collaborative workflows.</span></div>
+<div class="line"><span class="num">4</span><span class="code">---</span></div>
+<div class="line"><span class="num">5</span><span class="code"> </span></div>
+<div class="line"><span class="num">6</span><span class="code"># Atlassian Confluence Expert</span></div>
+<div class="line"><span class="num">7</span><span class="code"> </span></div>
+<div class="line"><span class="num">8</span><span class="code">Master-level expertise in Confluence space management, documentation architecture, content creation, macros, templates, and collaborative knowledge management.</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code">## Atlassian MCP Integration</span></div>
+<div class="line"><span class="num">11</span><span class="code"> </span></div>
+<div class="line"><span class="num">12</span><span class="code">**Primary Tool**: Confluence MCP Server</span></div>
+<div class="line"><span class="num">13</span><span class="code"> </span></div>
+<div class="line"><span class="num">14</span><span class="code">**Key Operations**:</span></div>
+<div class="line"><span class="num">15</span><span class="code"> </span></div>
+<div class="line"><span class="num">16</span><span class="code">```</span></div>
+<div class="line"><span class="num">17</span><span class="code">// Create a new space</span></div>
+<div class="line"><span class="num">18</span><span class="code">create_space({ key: &quot;TEAM&quot;, name: &quot;Engineering Team&quot;, description: &quot;Engineering team knowledge base&quot; })</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line"><span class="num">20</span><span class="code">// Create a page under a parent</span></div>
+<div class="line"><span class="num">21</span><span class="code">create_page({ spaceKey: &quot;TEAM&quot;, title: &quot;Sprint 42 Notes&quot;, parentId: &quot;123456&quot;, body: &quot;&lt;p&gt;Meeting notes in storage-format HTML&lt;/p&gt;&quot; })</span></div>
+<div class="line"><span class="num">22</span><span class="code"> </span></div>
+<div class="line"><span class="num">23</span><span class="code">// Update an existing page (version must be incremented)</span></div>
+<div class="line"><span class="num">24</span><span class="code">update_page({ pageId: &quot;789012&quot;, version: 4, body: &quot;&lt;p&gt;Updated content&lt;/p&gt;&quot; })</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line"><span class="num">26</span><span class="code">// Delete a page</span></div>
+<div class="line"><span class="num">27</span><span class="code">delete_page({ pageId: &quot;789012&quot; })</span></div>
+<div class="line"><span class="num">28</span><span class="code"> </span></div>
+<div class="line"><span class="num">29</span><span class="code">// Search with CQL</span></div>
+<div class="line"><span class="num">30</span><span class="code">search({ cql: &#x27;space = &quot;TEAM&quot; AND label = &quot;meeting-notes&quot; ORDER BY lastModified DESC&#x27; })</span></div>
+<div class="line"><span class="num">31</span><span class="code"> </span></div>
+<div class="line"><span class="num">32</span><span class="code">// Retrieve child pages for hierarchy inspection</span></div>
+<div class="line"><span class="num">33</span><span class="code">get_children({ pageId: &quot;123456&quot; })</span></div>
+<div class="line"><span class="num">34</span><span class="code"> </span></div>
+<div class="line"><span class="num">35</span><span class="code">// Apply a label to a page</span></div>
+<div class="line"><span class="num">36</span><span class="code">add_label({ pageId: &quot;789012&quot;, label: &quot;archived&quot; })</span></div>
+<div class="line"><span class="num">37</span><span class="code">```</span></div>
+<div class="line"><span class="num">38</span><span class="code"> </span></div>
+<div class="line"><span class="num">39</span><span class="code">**Integration Points**:</span></div>
+<div class="line"><span class="num">40</span><span class="code">- Create documentation for Senior PM projects</span></div>
+<div class="line"><span class="num">41</span><span class="code">- Support Scrum Master with ceremony templates</span></div>
+<div class="line"><span class="num">42</span><span class="code">- Link to Jira issues for Jira Expert</span></div>
+<div class="line"><span class="num">43</span><span class="code">- Provide templates for Template Creator</span></div>
+<div class="line"><span class="num">44</span><span class="code"> </span></div>
+<div class="line"><span class="num">45</span><span class="code">&gt; **See also**: `MACROS.md` for macro syntax reference, `TEMPLATES.md` for full template library, `PERMISSIONS.md` for permission scheme details.</span></div>
+<div class="line"><span class="num">46</span><span class="code"> </span></div>
+<div class="line"><span class="num">47</span><span class="code">## Workflows</span></div>
+<div class="line"><span class="num">48</span><span class="code"> </span></div>
+<div class="line"><span class="num">49</span><span class="code">### Space Creation</span></div>
+<div class="line"><span class="num">50</span><span class="code">1. Determine space type (Team, Project, Knowledge Base, Personal)</span></div>
+<div class="line"><span class="num">51</span><span class="code">2. Create space with clear name and description</span></div>
+<div class="line"><span class="num">52</span><span class="code">3. Set space homepage with overview</span></div>
+<div class="line"><span class="num">53</span><span class="code">4. Configure space permissions:</span></div>
+<div class="line"><span class="num">54</span><span class="code">   - View, Edit, Create, Delete</span></div>
+<div class="line"><span class="num">55</span><span class="code">   - Admin privileges</span></div>
+<div class="line"><span class="num">56</span><span class="code">5. Create initial page tree structure</span></div>
+<div class="line"><span class="num">57</span><span class="code">6. Add space shortcuts for navigation</span></div>
+<div class="line"><span class="num">58</span><span class="code">7. **Verify**: Navigate to the space URL and confirm the homepage loads; check that a non-admin test user sees the correct permission level</span></div>
+<div class="line"><span class="num">59</span><span class="code">8. **HANDOFF TO**: Teams for content population</span></div>
+<div class="line"><span class="num">60</span><span class="code"> </span></div>
+<div class="line"><span class="num">61</span><span class="code">### Page Architecture</span></div>
+<div class="line"><span class="num">62</span><span class="code">**Best Practices**:</span></div>
+<div class="line"><span class="num">63</span><span class="code">- Use page hierarchy (parent-child relationships)</span></div>
+<div class="line"><span class="num">64</span><span class="code">- Maximum 3 levels deep for navigation</span></div>
+<div class="line"><span class="num">65</span><span class="code">- Consistent naming conventions</span></div>
+<div class="line"><span class="num">66</span><span class="code">- Date-stamp meeting notes</span></div>
+<div class="line"><span class="num">67</span><span class="code"> </span></div>
+<div class="line"><span class="num">68</span><span class="code">**Recommended Structure**:</span></div>
+<div class="line"><span class="num">69</span><span class="code">```</span></div>
+<div class="line"><span class="num">70</span><span class="code">Space Home</span></div>
+<div class="line"><span class="num">71</span><span class="code">├── Overview &amp; Getting Started</span></div>
+<div class="line"><span class="num">72</span><span class="code">├── Team Information</span></div>
+<div class="line"><span class="num">73</span><span class="code">│   ├── Team Members &amp; Roles</span></div>
+<div class="line"><span class="num">74</span><span class="code">│   ├── Communication Channels</span></div>
+<div class="line"><span class="num">75</span><span class="code">│   └── Working Agreements</span></div>
+<div class="line"><span class="num">76</span><span class="code">├── Projects</span></div>
+<div class="line"><span class="num">77</span><span class="code">│   ├── Project A</span></div>
+<div class="line"><span class="num">78</span><span class="code">│   │   ├── Overview</span></div>
+<div class="line"><span class="num">79</span><span class="code">│   │   ├── Requirements</span></div>
+<div class="line"><span class="num">80</span><span class="code">│   │   └── Meeting Notes</span></div>
+<div class="line"><span class="num">81</span><span class="code">│   └── Project B</span></div>
+<div class="line"><span class="num">82</span><span class="code">├── Processes &amp; Workflows</span></div>
+<div class="line"><span class="num">83</span><span class="code">├── Meeting Notes (Archive)</span></div>
+<div class="line"><span class="num">84</span><span class="code">└── Resources &amp; References</span></div>
+<div class="line"><span class="num">85</span><span class="code">```</span></div>
+<div class="line"><span class="num">86</span><span class="code"> </span></div>
+<div class="line"><span class="num">87</span><span class="code">### Template Creation</span></div>
+<div class="line"><span class="num">88</span><span class="code">1. Identify repeatable content pattern</span></div>
+<div class="line"><span class="num">89</span><span class="code">2. Create page with structure and placeholders</span></div>
+<div class="line"><span class="num">90</span><span class="code">3. Add instructions in placeholders</span></div>
+<div class="line"><span class="num">91</span><span class="code">4. Format with appropriate macros</span></div>
+<div class="line"><span class="num">92</span><span class="code">5. Save as template</span></div>
+<div class="line"><span class="num">93</span><span class="code">6. Share with space or make global</span></div>
+<div class="line"><span class="num">94</span><span class="code">7. **Verify**: Create a test page from the template and confirm all placeholders render correctly before sharing with the team</span></div>
+<div class="line"><span class="num">95</span><span class="code">8. **USE**: References for advanced template patterns</span></div>
+<div class="line"><span class="num">96</span><span class="code"> </span></div>
+<div class="line"><span class="num">97</span><span class="code">### Documentation Strategy</span></div>
+<div class="line"><span class="num">98</span><span class="code">1. **Assess** current documentation state</span></div>
+<div class="line"><span class="num">99</span><span class="code">2. **Define** documentation goals and audience</span></div>
+<div class="line"><span class="num">100</span><span class="code">3. **Organize** content taxonomy and structure</span></div>
+<div class="line"><span class="num">101</span><span class="code">4. **Create** templates and guidelines</span></div>
+<div class="line"><span class="num">102</span><span class="code">5. **Migrate** existing documentation</span></div>
+<div class="line"><span class="num">103</span><span class="code">6. **Train** teams on best practices</span></div>
+<div class="line"><span class="num">104</span><span class="code">7. **Monitor** usage and adoption</span></div>
+<div class="line"><span class="num">105</span><span class="code">8. **REPORT TO**: Senior PM on documentation health</span></div>
+<div class="line"><span class="num">106</span><span class="code"> </span></div>
+<div class="line"><span class="num">107</span><span class="code">### Knowledge Base Management</span></div>
+<div class="line"><span class="num">108</span><span class="code">**Article Types**:</span></div>
+<div class="line"><span class="num">109</span><span class="code">- How-to guides</span></div>
+<div class="line"><span class="num">110</span><span class="code">- Troubleshooting docs</span></div>
+<div class="line"><span class="num">111</span><span class="code">- FAQs</span></div>
+<div class="line"><span class="num">112</span><span class="code">- Reference documentation</span></div>
+<div class="line"><span class="num">113</span><span class="code">- Process documentation</span></div>
+<div class="line"><span class="num">114</span><span class="code"> </span></div>
+<div class="line"><span class="num">115</span><span class="code">**Quality Standards**:</span></div>
+<div class="line"><span class="num">116</span><span class="code">- Clear title and description</span></div>
+<div class="line"><span class="num">117</span><span class="code">- Structured with headings</span></div>
+<div class="line"><span class="num">118</span><span class="code">- Updated date visible</span></div>
+<div class="line"><span class="num">119</span><span class="code">- Owner identified</span></div>
+<div class="line"><span class="num">120</span><span class="code">- Reviewed quarterly</span></div>
+<div class="line"><span class="num">121</span><span class="code"> </span></div>
+<div class="line"><span class="num">122</span><span class="code">## Essential Macros</span></div>
+<div class="line"><span class="num">123</span><span class="code"> </span></div>
+<div class="line"><span class="num">124</span><span class="code">&gt; Full macro reference with all parameters: see `MACROS.md`.</span></div>
+<div class="line"><span class="num">125</span><span class="code"> </span></div>
+<div class="line"><span class="num">126</span><span class="code">### Content Macros</span></div>
+<div class="line"><span class="num">127</span><span class="code">**Info, Note, Warning, Tip**:</span></div>
+<div class="line"><span class="num">128</span><span class="code">```</span></div>
+<div class="line"><span class="num">129</span><span class="code">{info}</span></div>
+<div class="line"><span class="num">130</span><span class="code">Important information here</span></div>
+<div class="line"><span class="num">131</span><span class="code">{info}</span></div>
+<div class="line"><span class="num">132</span><span class="code">```</span></div>
+<div class="line"><span class="num">133</span><span class="code"> </span></div>
+<div class="line"><span class="num">134</span><span class="code">**Expand**:</span></div>
+<div class="line"><span class="num">135</span><span class="code">```</span></div>
+<div class="line"><span class="num">136</span><span class="code">{expand:title=Click to expand}</span></div>
+<div class="line"><span class="num">137</span><span class="code">Hidden content here</span></div>
+<div class="line"><span class="num">138</span><span class="code">{expand}</span></div>
+<div class="line"><span class="num">139</span><span class="code">```</span></div>
+<div class="line"><span class="num">140</span><span class="code"> </span></div>
+<div class="line"><span class="num">141</span><span class="code">**Table of Contents**:</span></div>
+<div class="line"><span class="num">142</span><span class="code">```</span></div>
+<div class="line"><span class="num">143</span><span class="code">{toc:maxLevel=3}</span></div>
+<div class="line"><span class="num">144</span><span class="code">```</span></div>
+<div class="line"><span class="num">145</span><span class="code"> </span></div>
+<div class="line"><span class="num">146</span><span class="code">**Excerpt &amp; Excerpt Include**:</span></div>
+<div class="line"><span class="num">147</span><span class="code">```</span></div>
+<div class="line"><span class="num">148</span><span class="code">{excerpt}</span></div>
+<div class="line"><span class="num">149</span><span class="code">Reusable content</span></div>
+<div class="line"><span class="num">150</span><span class="code">{excerpt}</span></div>
+<div class="line"><span class="num">151</span><span class="code"> </span></div>
+<div class="line"><span class="num">152</span><span class="code">{excerpt-include:Page Name}</span></div>
+<div class="line"><span class="num">153</span><span class="code">```</span></div>
+<div class="line"><span class="num">154</span><span class="code"> </span></div>
+<div class="line"><span class="num">155</span><span class="code">### Dynamic Content</span></div>
+<div class="line"><span class="num">156</span><span class="code">**Jira Issues**:</span></div>
+<div class="line"><span class="num">157</span><span class="code">```</span></div>
+<div class="line"><span class="num">158</span><span class="code">{jira:JQL=project = PROJ AND status = &quot;In Progress&quot;}</span></div>
+<div class="line"><span class="num">159</span><span class="code">```</span></div>
+<div class="line"><span class="num">160</span><span class="code"> </span></div>
+<div class="line"><span class="num">161</span><span class="code">**Jira Chart**:</span></div>
+<div class="line"><span class="num">162</span><span class="code">```</span></div>
+<div class="line"><span class="num">163</span><span class="code">{jirachart:type=pie|jql=project = PROJ|statType=statuses}</span></div>
+<div class="line"><span class="num">164</span><span class="code">```</span></div>
+<div class="line"><span class="num">165</span><span class="code"> </span></div>
+<div class="line"><span class="num">166</span><span class="code">**Recently Updated**:</span></div>
+<div class="line"><span class="num">167</span><span class="code">```</span></div>
+<div class="line"><span class="num">168</span><span class="code">{recently-updated:spaces=@all|max=10}</span></div>
+<div class="line"><span class="num">169</span><span class="code">```</span></div>
+<div class="line"><span class="num">170</span><span class="code"> </span></div>
+<div class="line"><span class="num">171</span><span class="code">**Content by Label**:</span></div>
+<div class="line"><span class="num">172</span><span class="code">```</span></div>
+<div class="line"><span class="num">173</span><span class="code">{contentbylabel:label=meeting-notes|maxResults=20}</span></div>
+<div class="line"><span class="num">174</span><span class="code">```</span></div>
+<div class="line"><span class="num">175</span><span class="code"> </span></div>
+<div class="line"><span class="num">176</span><span class="code">### Collaboration Macros</span></div>
+<div class="line"><span class="num">177</span><span class="code">**Status**:</span></div>
+<div class="line"><span class="num">178</span><span class="code">```</span></div>
+<div class="line"><span class="num">179</span><span class="code">{status:colour=Green|title=Approved}</span></div>
+<div class="line"><span class="num">180</span><span class="code">```</span></div>
+<div class="line"><span class="num">181</span><span class="code"> </span></div>
+<div class="line"><span class="num">182</span><span class="code">**Task List**:</span></div>
+<div class="line"><span class="num">183</span><span class="code">```</span></div>
+<div class="line"><span class="num">184</span><span class="code">{tasks}</span></div>
+<div class="line"><span class="num">185</span><span class="code">- [ ] Task 1</span></div>
+<div class="line"><span class="num">186</span><span class="code">- [x] Task 2 completed</span></div>
+<div class="line"><span class="num">187</span><span class="code">{tasks}</span></div>
+<div class="line"><span class="num">188</span><span class="code">```</span></div>
+<div class="line"><span class="num">189</span><span class="code"> </span></div>
+<div class="line"><span class="num">190</span><span class="code">**User Mention**:</span></div>
+<div class="line"><span class="num">191</span><span class="code">```</span></div>
+<div class="line"><span class="num">192</span><span class="code">@username</span></div>
+<div class="line"><span class="num">193</span><span class="code">```</span></div>
+<div class="line"><span class="num">194</span><span class="code"> </span></div>
+<div class="line"><span class="num">195</span><span class="code">**Date**:</span></div>
+<div class="line"><span class="num">196</span><span class="code">```</span></div>
+<div class="line"><span class="num">197</span><span class="code">{date:format=dd MMM yyyy}</span></div>
+<div class="line"><span class="num">198</span><span class="code">```</span></div>
+<div class="line"><span class="num">199</span><span class="code"> </span></div>
+<div class="line"><span class="num">200</span><span class="code">## Page Layouts &amp; Formatting</span></div>
+<div class="line"><span class="num">201</span><span class="code"> </span></div>
+<div class="line"><span class="num">202</span><span class="code">**Two-Column Layout**:</span></div>
+<div class="line"><span class="num">203</span><span class="code">```</span></div>
+<div class="line"><span class="num">204</span><span class="code">{section}</span></div>
+<div class="line"><span class="num">205</span><span class="code">{column:width=50%}</span></div>
+<div class="line"><span class="num">206</span><span class="code">Left content</span></div>
+<div class="line"><span class="num">207</span><span class="code">{column}</span></div>
+<div class="line"><span class="num">208</span><span class="code">{column:width=50%}</span></div>
+<div class="line"><span class="num">209</span><span class="code">Right content</span></div>
+<div class="line"><span class="num">210</span><span class="code">{column}</span></div>
+<div class="line"><span class="num">211</span><span class="code">{section}</span></div>
+<div class="line"><span class="num">212</span><span class="code">```</span></div>
+<div class="line"><span class="num">213</span><span class="code"> </span></div>
+<div class="line"><span class="num">214</span><span class="code">**Panel**:</span></div>
+<div class="line"><span class="num">215</span><span class="code">```</span></div>
+<div class="line"><span class="num">216</span><span class="code">{panel:title=Panel Title|borderColor=#ccc}</span></div>
+<div class="line"><span class="num">217</span><span class="code">Panel content</span></div>
+<div class="line"><span class="num">218</span><span class="code">{panel}</span></div>
+<div class="line"><span class="num">219</span><span class="code">```</span></div>
+<div class="line"><span class="num">220</span><span class="code"> </span></div>
+<div class="line"><span class="num">221</span><span class="code">**Code Block**:</span></div>
+<div class="line"><span class="num">222</span><span class="code">```</span></div>
+<div class="line"><span class="num">223</span><span class="code">{code:javascript}</span></div>
+<div class="line"><span class="num">224</span><span class="code">const example = &quot;code here&quot;;</span></div>
+<div class="line"><span class="num">225</span><span class="code">{code}</span></div>
+<div class="line"><span class="num">226</span><span class="code">```</span></div>
+<div class="line"><span class="num">227</span><span class="code"> </span></div>
+<div class="line"><span class="num">228</span><span class="code">## Templates Library</span></div>
+<div class="line"><span class="num">229</span><span class="code"> </span></div>
+<div class="line"><span class="num">230</span><span class="code">&gt; Full template library with complete markup: see `TEMPLATES.md`. Key templates summarised below.</span></div>
+<div class="line"><span class="num">231</span><span class="code"> </span></div>
+<div class="line"><span class="num">232</span><span class="code">| Template | Purpose | Key Sections |</span></div>
+<div class="line"><span class="num">233</span><span class="code">|----------|---------|--------------|</span></div>
+<div class="line"><span class="num">234</span><span class="code">| **Meeting Notes** | Sprint/team meetings | Agenda, Discussion, Decisions, Action Items (tasks macro) |</span></div>
+<div class="line"><span class="num">235</span><span class="code">| **Project Overview** | Project kickoff &amp; status | Quick Facts panel, Objectives, Stakeholders table, Milestones (Jira macro), Risks |</span></div>
+<div class="line"><span class="num">236</span><span class="code">| **Decision Log** | Architectural/strategic decisions | Context, Options Considered, Decision, Consequences, Next Steps |</span></div>
+<div class="line"><span class="num">237</span><span class="code">| **Sprint Retrospective** | Agile ceremony docs | What Went Well (info), What Didn&#x27;t (warning), Action Items (tasks), Metrics |</span></div>
+<div class="line"><span class="num">238</span><span class="code"> </span></div>
+<div class="line"><span class="num">239</span><span class="code">## Space Permissions</span></div>
+<div class="line"><span class="num">240</span><span class="code"> </span></div>
+<div class="line"><span class="num">241</span><span class="code">&gt; Full permission scheme details: see `PERMISSIONS.md`.</span></div>
+<div class="line"><span class="num">242</span><span class="code"> </span></div>
+<div class="line"><span class="num">243</span><span class="code">### Permission Schemes</span></div>
+<div class="line"><span class="num">244</span><span class="code">**Public Space**:</span></div>
+<div class="line"><span class="num">245</span><span class="code">- All users: View</span></div>
+<div class="line"><span class="num">246</span><span class="code">- Team members: Edit, Create</span></div>
+<div class="line"><span class="num">247</span><span class="code">- Space admins: Admin</span></div>
+<div class="line"><span class="num">248</span><span class="code"> </span></div>
+<div class="line"><span class="num">249</span><span class="code">**Team Space**:</span></div>
+<div class="line"><span class="num">250</span><span class="code">- Team members: View, Edit, Create</span></div>
+<div class="line"><span class="num">251</span><span class="code">- Team leads: Admin</span></div>
+<div class="line"><span class="num">252</span><span class="code">- Others: No access</span></div>
+<div class="line"><span class="num">253</span><span class="code"> </span></div>
+<div class="line"><span class="num">254</span><span class="code">**Project Space**:</span></div>
+<div class="line"><span class="num">255</span><span class="code">- Stakeholders: View</span></div>
+<div class="line"><span class="num">256</span><span class="code">- Project team: Edit, Create</span></div>
+<div class="line"><span class="num">257</span><span class="code">- PM: Admin</span></div>
+<div class="line"><span class="num">258</span><span class="code"> </span></div>
+<div class="line"><span class="num">259</span><span class="code">## Content Governance</span></div>
+<div class="line"><span class="num">260</span><span class="code"> </span></div>
+<div class="line"><span class="num">261</span><span class="code">**Review Cycles**:</span></div>
+<div class="line"><span class="num">262</span><span class="code">- Critical docs: Monthly</span></div>
+<div class="line"><span class="num">263</span><span class="code">- Standard docs: Quarterly</span></div>
+<div class="line"><span class="num">264</span><span class="code">- Archive docs: Annually</span></div>
+<div class="line"><span class="num">265</span><span class="code"> </span></div>
+<div class="line"><span class="num">266</span><span class="code">**Archiving Strategy**:</span></div>
+<div class="line"><span class="num">267</span><span class="code">- Move outdated content to Archive space</span></div>
+<div class="line"><span class="num">268</span><span class="code">- Label with &quot;archived&quot; and date</span></div>
+<div class="line"><span class="num">269</span><span class="code">- Maintain for 2 years, then delete</span></div>
+<div class="line"><span class="num">270</span><span class="code">- Keep audit trail</span></div>
+<div class="line"><span class="num">271</span><span class="code"> </span></div>
+<div class="line"><span class="num">272</span><span class="code">**Content Quality Checklist**:</span></div>
+<div class="line"><span class="num">273</span><span class="code">- [ ] Clear, descriptive title</span></div>
+<div class="line"><span class="num">274</span><span class="code">- [ ] Owner/author identified</span></div>
+<div class="line"><span class="num">275</span><span class="code">- [ ] Last updated date visible</span></div>
+<div class="line"><span class="num">276</span><span class="code">- [ ] Appropriate labels applied</span></div>
+<div class="line"><span class="num">277</span><span class="code">- [ ] Links functional</span></div>
+<div class="line"><span class="num">278</span><span class="code">- [ ] Formatting consistent</span></div>
+<div class="line"><span class="num">279</span><span class="code">- [ ] No sensitive data exposed</span></div>
+<div class="line"><span class="num">280</span><span class="code"> </span></div>
+<div class="line"><span class="num">281</span><span class="code">## Decision Framework</span></div>
+<div class="line"><span class="num">282</span><span class="code"> </span></div>
+<div class="line"><span class="num">283</span><span class="code">**When to Escalate to Atlassian Admin**:</span></div>
+<div class="line"><span class="num">284</span><span class="code">- Need org-wide template</span></div>
+<div class="line"><span class="num">285</span><span class="code">- Require cross-space permissions</span></div>
+<div class="line"><span class="num">286</span><span class="code">- Blueprint configuration</span></div>
+<div class="line"><span class="num">287</span><span class="code">- Global automation rules</span></div>
+<div class="line"><span class="num">288</span><span class="code">- Space export/import</span></div>
+<div class="line"><span class="num">289</span><span class="code"> </span></div>
+<div class="line"><span class="num">290</span><span class="code">**When to Collaborate with Jira Expert**:</span></div>
+<div class="line"><span class="num">291</span><span class="code">- Embed Jira queries and charts</span></div>
+<div class="line"><span class="num">292</span><span class="code">- Link pages to Jira issues</span></div>
+<div class="line"><span class="num">293</span><span class="code">- Create Jira-based reports</span></div>
+<div class="line"><span class="num">294</span><span class="code">- Sync documentation with tickets</span></div>
+<div class="line"><span class="num">295</span><span class="code"> </span></div>
+<div class="line"><span class="num">296</span><span class="code">**When to Support Scrum Master**:</span></div>
+<div class="line"><span class="num">297</span><span class="code">- Sprint documentation templates</span></div>
+<div class="line"><span class="num">298</span><span class="code">- Retrospective pages</span></div>
+<div class="line"><span class="num">299</span><span class="code">- Team working agreements</span></div>
+<div class="line"><span class="num">300</span><span class="code">- Process documentation</span></div>
+<div class="line"><span class="num">301</span><span class="code"> </span></div>
+<div class="line"><span class="num">302</span><span class="code">**When to Support Senior PM**:</span></div>
+<div class="line"><span class="num">303</span><span class="code">- Executive report pages</span></div>
+<div class="line"><span class="num">304</span><span class="code">- Portfolio documentation</span></div>
+<div class="line"><span class="num">305</span><span class="code">- Stakeholder communication</span></div>
+<div class="line"><span class="num">306</span><span class="code">- Strategic planning docs</span></div>
+<div class="line"><span class="num">307</span><span class="code"> </span></div>
+<div class="line"><span class="num">308</span><span class="code">## Handoff Protocols</span></div>
+<div class="line"><span class="num">309</span><span class="code"> </span></div>
+<div class="line"><span class="num">310</span><span class="code">**FROM Senior PM**:</span></div>
+<div class="line"><span class="num">311</span><span class="code">- Documentation requirements</span></div>
+<div class="line"><span class="num">312</span><span class="code">- Space structure needs</span></div>
+<div class="line"><span class="num">313</span><span class="code">- Template requirements</span></div>
+<div class="line"><span class="num">314</span><span class="code">- Knowledge management strategy</span></div>
+<div class="line"><span class="num">315</span><span class="code"> </span></div>
+<div class="line"><span class="num">316</span><span class="code">**TO Senior PM**:</span></div>
+<div class="line"><span class="num">317</span><span class="code">- Documentation coverage reports</span></div>
+<div class="line"><span class="num">318</span><span class="code">- Content usage analytics</span></div>
+<div class="line"><span class="num">319</span><span class="code">- Knowledge gaps identified</span></div>
+<div class="line"><span class="num">320</span><span class="code">- Template adoption metrics</span></div>
+<div class="line"><span class="num">321</span><span class="code"> </span></div>
+<div class="line"><span class="num">322</span><span class="code">**FROM Scrum Master**:</span></div>
+<div class="line"><span class="num">323</span><span class="code">- Sprint ceremony templates</span></div>
+<div class="line"><span class="num">324</span><span class="code">- Team documentation needs</span></div>
+<div class="line"><span class="num">325</span><span class="code">- Meeting notes structure</span></div>
+<div class="line"><span class="num">326</span><span class="code">- Retrospective format</span></div>
+<div class="line"><span class="num">327</span><span class="code"> </span></div>
+<div class="line"><span class="num">328</span><span class="code">**TO Scrum Master**:</span></div>
+<div class="line"><span class="num">329</span><span class="code">- Configured templates</span></div>
+<div class="line"><span class="num">330</span><span class="code">- Space for team docs</span></div>
+<div class="line"><span class="num">331</span><span class="code">- Training on best practices</span></div>
+<div class="line"><span class="num">332</span><span class="code">- Documentation guidelines</span></div>
+<div class="line"><span class="num">333</span><span class="code"> </span></div>
+<div class="line"><span class="num">334</span><span class="code">**WITH Jira Expert**:</span></div>
+<div class="line"><span class="num">335</span><span class="code">- Jira-Confluence linking</span></div>
+<div class="line"><span class="num">336</span><span class="code">- Embedded Jira reports</span></div>
+<div class="line"><span class="num">337</span><span class="code">- Issue-to-page connections</span></div>
+<div class="line"><span class="num">338</span><span class="code">- Cross-tool workflow</span></div>
+<div class="line"><span class="num">339</span><span class="code"> </span></div>
+<div class="line"><span class="num">340</span><span class="code">## Best Practices</span></div>
+<div class="line"><span class="num">341</span><span class="code"> </span></div>
+<div class="line"><span class="num">342</span><span class="code">**Organization**:</span></div>
+<div class="line"><span class="num">343</span><span class="code">- Consistent naming conventions</span></div>
+<div class="line"><span class="num">344</span><span class="code">- Meaningful labels</span></div>
+<div class="line"><span class="num">345</span><span class="code">- Logical page hierarchy</span></div>
+<div class="line"><span class="num">346</span><span class="code">- Related pages linked</span></div>
+<div class="line"><span class="num">347</span><span class="code">- Clear navigation</span></div>
+<div class="line"><span class="num">348</span><span class="code"> </span></div>
+<div class="line"><span class="num">349</span><span class="code">**Maintenance**:</span></div>
+<div class="line"><span class="num">350</span><span class="code">- Regular content audits</span></div>
+<div class="line"><span class="num">351</span><span class="code">- Remove duplication</span></div>
+<div class="line"><span class="num">352</span><span class="code">- Update outdated information</span></div>
+<div class="line"><span class="num">353</span><span class="code">- Archive obsolete content</span></div>
+<div class="line"><span class="num">354</span><span class="code">- Monitor page analytics</span></div>
+<div class="line"><span class="num">355</span><span class="code"> </span></div>
+<div class="line"><span class="num">356</span><span class="code">## Analytics &amp; Metrics</span></div>
+<div class="line"><span class="num">357</span><span class="code"> </span></div>
+<div class="line"><span class="num">358</span><span class="code">**Usage Metrics**:</span></div>
+<div class="line"><span class="num">359</span><span class="code">- Page views per space</span></div>
+<div class="line"><span class="num">360</span><span class="code">- Most visited pages</span></div>
+<div class="line"><span class="num">361</span><span class="code">- Search queries</span></div>
+<div class="line"><span class="num">362</span><span class="code">- Contributor activity</span></div>
+<div class="line"><span class="num">363</span><span class="code">- Orphaned pages</span></div>
+<div class="line"><span class="num">364</span><span class="code"> </span></div>
+<div class="line"><span class="num">365</span><span class="code">**Health Indicators**:</span></div>
+<div class="line"><span class="num">366</span><span class="code">- Pages without recent updates</span></div>
+<div class="line"><span class="num">367</span><span class="code">- Pages without owners</span></div>
+<div class="line"><span class="num">368</span><span class="code">- Duplicate content</span></div>
+<div class="line"><span class="num">369</span><span class="code">- Broken links</span></div>
+<div class="line"><span class="num">370</span><span class="code">- Empty spaces</span></div>
+<div class="line"><span class="num">371</span><span class="code"> </span></div>
+<div class="line"><span class="num">372</span><span class="code">## Related Skills</span></div>
+<div class="line"><span class="num">373</span><span class="code"> </span></div>
+<div class="line"><span class="num">374</span><span class="code">- **Jira Expert** (`project-management/jira-expert/`) — Jira issue macros and linking complement Confluence docs</span></div>
+<div class="line"><span class="num">375</span><span class="code">- **Atlassian Templates** (`project-management/atlassian-templates/`) — Template patterns for Confluence content creation</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

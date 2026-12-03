@@ -1,0 +1,274 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primer Design Check · Volcano Plot Labeler</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Primer Design Check · Volcano Plot Labeler</h1><div class="repo"><strong>GeorgeDoors888/GB-Power-Market-JJ</strong><br>Liczba skilli w repozytorium: <strong>12,689</strong> w pełnym zbiorze GitSkills; <strong>74</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · primer-design-check</strong><div class="path">openclaw-skills/skills/aipoch-ai/primer-design-check/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: primer-design-check</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Check primers for dimers, hairpins, and off-target amplification</span></div>
+<div class="line same"><span class="num">4</span><span class="code">version: 1.0.0</span></div>
+<div class="line"><span class="num">5</span><span class="code">category: Wet Lab</span></div>
+<div class="line same"><span class="num">6</span><span class="code">tags: []</span></div>
+<div class="line same"><span class="num">7</span><span class="code">author: AIPOCH</span></div>
+<div class="line same"><span class="num">8</span><span class="code">license: MIT</span></div>
+<div class="line same"><span class="num">9</span><span class="code">status: Draft</span></div>
+<div class="line same"><span class="num">10</span><span class="code">risk_level: Medium</span></div>
+<div class="line same"><span class="num">11</span><span class="code">skill_type: Tool/Script</span></div>
+<div class="line same"><span class="num">12</span><span class="code">owner: AIPOCH</span></div>
+<div class="line same"><span class="num">13</span><span class="code">reviewer: &#x27;&#x27;</span></div>
+<div class="line same"><span class="num">14</span><span class="code">last_updated: &#x27;2026-02-06&#x27;</span></div>
+<div class="line same"><span class="num">15</span><span class="code">---</span></div>
+<div class="line"><span class="num">16</span><span class="code"> </span></div>
+<div class="line"><span class="num">17</span><span class="code"># Primer Design Check</span></div>
+<div class="line"><span class="num">18</span><span class="code"> </span></div>
+<div class="line"><span class="num">19</span><span class="code">In silico primer validation tool.</span></div>
+<div class="line"><span class="num">20</span><span class="code"> </span></div>
+<div class="line"><span class="num">21</span><span class="code">## Use Cases</span></div>
+<div class="line"><span class="num">22</span><span class="code">- qPCR primer design</span></div>
+<div class="line"><span class="num">23</span><span class="code">- Sequencing primer check</span></div>
+<div class="line"><span class="num">24</span><span class="code">- Mutagenesis primer validation</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line same"><span class="num">26</span><span class="code">## Parameters</span></div>
+<div class="line"><span class="num">27</span><span class="code">- `forward_primer`: F sequence</span></div>
+<div class="line"><span class="num">28</span><span class="code">- `reverse_primer`: R sequence</span></div>
+<div class="line"><span class="num">29</span><span class="code">- `template`: Target genome (optional)</span></div>
+<div class="line"><span class="num">30</span><span class="code"> </span></div>
+<div class="line"><span class="num">31</span><span class="code">## Returns</span></div>
+<div class="line"><span class="num">32</span><span class="code">- Dimer prediction</span></div>
+<div class="line"><span class="num">33</span><span class="code">- Hairpin analysis</span></div>
+<div class="line"><span class="num">34</span><span class="code">- Off-target BLAST results</span></div>
+<div class="line"><span class="num">35</span><span class="code">- Tm and GC% calculations</span></div>
+<div class="line"><span class="num">36</span><span class="code"> </span></div>
+<div class="line"><span class="num">37</span><span class="code">## Example</span></div>
+<div class="line"><span class="num">38</span><span class="code">Flags: Self-dimer detected at 3&#x27; end → redesign recommended</span></div>
+<div class="line"><span class="num">39</span><span class="code"> </span></div>
+<div class="line same"><span class="num">40</span><span class="code">## Risk Assessment</span></div>
+<div class="line"><span class="num">41</span><span class="code"> </span></div>
+<div class="line same"><span class="num">42</span><span class="code">| Risk Indicator | Assessment | Level |</span></div>
+<div class="line same"><span class="num">43</span><span class="code">|----------------|------------|-------|</span></div>
+<div class="line same"><span class="num">44</span><span class="code">| Code Execution | Python/R scripts executed locally | Medium |</span></div>
+<div class="line same"><span class="num">45</span><span class="code">| Network Access | No external API calls | Low |</span></div>
+<div class="line same"><span class="num">46</span><span class="code">| File System Access | Read input files, write output files | Medium |</span></div>
+<div class="line same"><span class="num">47</span><span class="code">| Instruction Tampering | Standard prompt guidelines | Low |</span></div>
+<div class="line same"><span class="num">48</span><span class="code">| Data Exposure | Output files saved to workspace | Low |</span></div>
+<div class="line"><span class="num">49</span><span class="code"> </span></div>
+<div class="line same"><span class="num">50</span><span class="code">## Security Checklist</span></div>
+<div class="line"><span class="num">51</span><span class="code"> </span></div>
+<div class="line same"><span class="num">52</span><span class="code">- [ ] No hardcoded credentials or API keys</span></div>
+<div class="line same"><span class="num">53</span><span class="code">- [ ] No unauthorized file system access (../)</span></div>
+<div class="line same"><span class="num">54</span><span class="code">- [ ] Output does not expose sensitive information</span></div>
+<div class="line same"><span class="num">55</span><span class="code">- [ ] Prompt injection protections in place</span></div>
+<div class="line same"><span class="num">56</span><span class="code">- [ ] Input file paths validated (no ../ traversal)</span></div>
+<div class="line same"><span class="num">57</span><span class="code">- [ ] Output directory restricted to workspace</span></div>
+<div class="line same"><span class="num">58</span><span class="code">- [ ] Script execution in sandboxed environment</span></div>
+<div class="line same"><span class="num">59</span><span class="code">- [ ] Error messages sanitized (no stack traces exposed)</span></div>
+<div class="line same"><span class="num">60</span><span class="code">- [ ] Dependencies audited</span></div>
+<div class="line same"><span class="num">61</span><span class="code">## Prerequisites</span></div>
+<div class="line"><span class="num">62</span><span class="code"> </span></div>
+<div class="line"><span class="num">63</span><span class="code">No additional Python packages required.</span></div>
+<div class="line"><span class="num">64</span><span class="code"> </span></div>
+<div class="line same"><span class="num">65</span><span class="code">## Evaluation Criteria</span></div>
+<div class="line"><span class="num">66</span><span class="code"> </span></div>
+<div class="line same"><span class="num">67</span><span class="code">### Success Metrics</span></div>
+<div class="line same"><span class="num">68</span><span class="code">- [ ] Successfully executes main functionality</span></div>
+<div class="line same"><span class="num">69</span><span class="code">- [ ] Output meets quality standards</span></div>
+<div class="line same"><span class="num">70</span><span class="code">- [ ] Handles edge cases gracefully</span></div>
+<div class="line same"><span class="num">71</span><span class="code">- [ ] Performance is acceptable</span></div>
+<div class="line"><span class="num">72</span><span class="code"> </span></div>
+<div class="line same"><span class="num">73</span><span class="code">### Test Cases</span></div>
+<div class="line same"><span class="num">74</span><span class="code">1. **Basic Functionality**: Standard input → Expected output</span></div>
+<div class="line same"><span class="num">75</span><span class="code">2. **Edge Case**: Invalid input → Graceful error handling</span></div>
+<div class="line same"><span class="num">76</span><span class="code">3. **Performance**: Large dataset → Acceptable processing time</span></div>
+<div class="line"><span class="num">77</span><span class="code"> </span></div>
+<div class="line same"><span class="num">78</span><span class="code">## Lifecycle Status</span></div>
+<div class="line"><span class="num">79</span><span class="code"> </span></div>
+<div class="line same"><span class="num">80</span><span class="code">- **Current Stage**: Draft</span></div>
+<div class="line same"><span class="num">81</span><span class="code">- **Next Review Date**: 2026-03-06</span></div>
+<div class="line same"><span class="num">82</span><span class="code">- **Known Issues**: None</span></div>
+<div class="line same"><span class="num">83</span><span class="code">- **Planned Improvements**: </span></div>
+<div class="line same"><span class="num">84</span><span class="code">  - Performance optimization</span></div>
+<div class="line same"><span class="num">85</span><span class="code">  - Additional feature support</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · volcano-plot-labeler</strong><div class="path">openclaw-skills/skills/ec-cyber258/volcano-plot-labeler/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: volcano-plot-labeler</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Automatically label top significant genes in volcano plots with repulsion</span></div>
+<div class="line"><span class="num">4</span><span class="code">  algorithm</span></div>
+<div class="line same"><span class="num">5</span><span class="code">version: 1.0.0</span></div>
+<div class="line"><span class="num">6</span><span class="code">category: Visual</span></div>
+<div class="line same"><span class="num">7</span><span class="code">tags: []</span></div>
+<div class="line same"><span class="num">8</span><span class="code">author: AIPOCH</span></div>
+<div class="line same"><span class="num">9</span><span class="code">license: MIT</span></div>
+<div class="line same"><span class="num">10</span><span class="code">status: Draft</span></div>
+<div class="line same"><span class="num">11</span><span class="code">risk_level: Medium</span></div>
+<div class="line same"><span class="num">12</span><span class="code">skill_type: Tool/Script</span></div>
+<div class="line same"><span class="num">13</span><span class="code">owner: AIPOCH</span></div>
+<div class="line same"><span class="num">14</span><span class="code">reviewer: &#x27;&#x27;</span></div>
+<div class="line same"><span class="num">15</span><span class="code">last_updated: &#x27;2026-02-06&#x27;</span></div>
+<div class="line same"><span class="num">16</span><span class="code">---</span></div>
+<div class="line"><span class="num">17</span><span class="code"> </span></div>
+<div class="line"><span class="num">18</span><span class="code"># Volcano Plot Labeler (ID: 148)</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line"><span class="num">20</span><span class="code">Automatically identify and label the Top 10 most significant genes in volcano plots using a repulsion algorithm to prevent label overlap.</span></div>
+<div class="line"><span class="num">21</span><span class="code"> </span></div>
+<div class="line"><span class="num">22</span><span class="code">## Features</span></div>
+<div class="line"><span class="num">23</span><span class="code"> </span></div>
+<div class="line"><span class="num">24</span><span class="code">- **Smart Gene Selection**: Automatically identifies the top 10 most significant genes based on p-value and fold change</span></div>
+<div class="line"><span class="num">25</span><span class="code">- **Repulsion Algorithm**: Uses force-directed positioning to prevent text label overlap</span></div>
+<div class="line"><span class="num">26</span><span class="code">- **Customizable**: Configurable thresholds, label styling, and positioning options</span></div>
+<div class="line"><span class="num">27</span><span class="code">- **Multiple Output Formats**: PNG, PDF, SVG support</span></div>
+<div class="line"><span class="num">28</span><span class="code"> </span></div>
+<div class="line"><span class="num">29</span><span class="code">## Installation</span></div>
+<div class="line"><span class="num">30</span><span class="code"> </span></div>
+<div class="line"><span class="num">31</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">32</span><span class="code">pip install pandas matplotlib numpy scipy</span></div>
+<div class="line"><span class="num">33</span><span class="code">```</span></div>
+<div class="line"><span class="num">34</span><span class="code"> </span></div>
+<div class="line"><span class="num">35</span><span class="code">## Usage</span></div>
+<div class="line"><span class="num">36</span><span class="code"> </span></div>
+<div class="line"><span class="num">37</span><span class="code">### Basic Usage</span></div>
+<div class="line"><span class="num">38</span><span class="code"> </span></div>
+<div class="line"><span class="num">39</span><span class="code">```python</span></div>
+<div class="line"><span class="num">40</span><span class="code">from volcano_plot_labeler import label_volcano_plot</span></div>
+<div class="line"><span class="num">41</span><span class="code">import pandas as pd</span></div>
+<div class="line"><span class="num">42</span><span class="code"> </span></div>
+<div class="line"><span class="num">43</span><span class="code"># Load your data</span></div>
+<div class="line"><span class="num">44</span><span class="code">df = pd.read_csv(&#x27;differential_expression_results.csv&#x27;)</span></div>
+<div class="line"><span class="num">45</span><span class="code"> </span></div>
+<div class="line"><span class="num">46</span><span class="code"># Generate labeled volcano plot</span></div>
+<div class="line"><span class="num">47</span><span class="code">fig = label_volcano_plot(</span></div>
+<div class="line"><span class="num">48</span><span class="code">    df,</span></div>
+<div class="line"><span class="num">49</span><span class="code">    log2fc_col=&#x27;log2FoldChange&#x27;,</span></div>
+<div class="line"><span class="num">50</span><span class="code">    pvalue_col=&#x27;padj&#x27;,</span></div>
+<div class="line"><span class="num">51</span><span class="code">    gene_col=&#x27;gene_name&#x27;,</span></div>
+<div class="line"><span class="num">52</span><span class="code">    top_n=10</span></div>
+<div class="line"><span class="num">53</span><span class="code">)</span></div>
+<div class="line"><span class="num">54</span><span class="code">fig.savefig(&#x27;volcano_plot_labeled.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)</span></div>
+<div class="line"><span class="num">55</span><span class="code">```</span></div>
+<div class="line"><span class="num">56</span><span class="code"> </span></div>
+<div class="line"><span class="num">57</span><span class="code">### Advanced Usage</span></div>
+<div class="line"><span class="num">58</span><span class="code"> </span></div>
+<div class="line"><span class="num">59</span><span class="code">```python</span></div>
+<div class="line"><span class="num">60</span><span class="code">from volcano_plot_labeler import label_volcano_plot</span></div>
+<div class="line"><span class="num">61</span><span class="code"> </span></div>
+<div class="line"><span class="num">62</span><span class="code">fig = label_volcano_plot(</span></div>
+<div class="line"><span class="num">63</span><span class="code">    df,</span></div>
+<div class="line"><span class="num">64</span><span class="code">    log2fc_col=&#x27;log2FoldChange&#x27;,</span></div>
+<div class="line"><span class="num">65</span><span class="code">    pvalue_col=&#x27;padj&#x27;,</span></div>
+<div class="line"><span class="num">66</span><span class="code">    gene_col=&#x27;gene_name&#x27;,</span></div>
+<div class="line"><span class="num">67</span><span class="code">    top_n=10,</span></div>
+<div class="line"><span class="num">68</span><span class="code">    pvalue_threshold=0.05,</span></div>
+<div class="line"><span class="num">69</span><span class="code">    log2fc_threshold=1.0,</span></div>
+<div class="line"><span class="num">70</span><span class="code">    figsize=(12, 10),</span></div>
+<div class="line"><span class="num">71</span><span class="code">    repulsion_iterations=100,</span></div>
+<div class="line"><span class="num">72</span><span class="code">    repulsion_force=0.05,</span></div>
+<div class="line"><span class="num">73</span><span class="code">    label_fontsize=10,</span></div>
+<div class="line"><span class="num">74</span><span class="code">    label_color=&#x27;black&#x27;,</span></div>
+<div class="line"><span class="num">75</span><span class="code">    arrow_color=&#x27;gray&#x27;,</span></div>
+<div class="line"><span class="num">76</span><span class="code">    save_path=&#x27;output.png&#x27;</span></div>
+<div class="line"><span class="num">77</span><span class="code">)</span></div>
+<div class="line"><span class="num">78</span><span class="code">```</span></div>
+<div class="line"><span class="num">79</span><span class="code"> </span></div>
+<div class="line"><span class="num">80</span><span class="code">### Command Line Usage</span></div>
+<div class="line"><span class="num">81</span><span class="code"> </span></div>
+<div class="line"><span class="num">82</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">83</span><span class="code">python scripts/main.py \</span></div>
+<div class="line"><span class="num">84</span><span class="code">    --input data/deseq2_results.csv \</span></div>
+<div class="line"><span class="num">85</span><span class="code">    --output volcano_labeled.png \</span></div>
+<div class="line"><span class="num">86</span><span class="code">    --log2fc-col log2FoldChange \</span></div>
+<div class="line"><span class="num">87</span><span class="code">    --pvalue-col padj \</span></div>
+<div class="line"><span class="num">88</span><span class="code">    --gene-col gene_name \</span></div>
+<div class="line"><span class="num">89</span><span class="code">    --top-n 10</span></div>
+<div class="line"><span class="num">90</span><span class="code">```</span></div>
+<div class="line"><span class="num">91</span><span class="code"> </span></div>
+<div class="line"><span class="num">92</span><span class="code">## Input Format</span></div>
+<div class="line"><span class="num">93</span><span class="code"> </span></div>
+<div class="line"><span class="num">94</span><span class="code">Expected CSV/TSV columns:</span></div>
+<div class="line"><span class="num">95</span><span class="code">- `log2FoldChange`: Log2 fold change values</span></div>
+<div class="line"><span class="num">96</span><span class="code">- `padj` or `pvalue`: Adjusted p-values or raw p-values</span></div>
+<div class="line"><span class="num">97</span><span class="code">- `gene_name`: Gene identifiers</span></div>
+<div class="line"><span class="num">98</span><span class="code"> </span></div>
+<div class="line"><span class="num">99</span><span class="code">## Algorithm</span></div>
+<div class="line"><span class="num">100</span><span class="code"> </span></div>
+<div class="line"><span class="num">101</span><span class="code">### Significance Calculation</span></div>
+<div class="line"><span class="num">102</span><span class="code">1. Calculate `-log10(pvalue)` for all genes</span></div>
+<div class="line"><span class="num">103</span><span class="code">2. Rank genes by combined score: `|log2FC| * -log10(pvalue)`</span></div>
+<div class="line"><span class="num">104</span><span class="code">3. Select top N genes with highest significance</span></div>
+<div class="line"><span class="num">105</span><span class="code"> </span></div>
+<div class="line"><span class="num">106</span><span class="code">### Repulsion Algorithm</span></div>
+<div class="line"><span class="num">107</span><span class="code">1. **Initial Placement**: Place labels at gene coordinates</span></div>
+<div class="line"><span class="num">108</span><span class="code">2. **Force Calculation**: </span></div>
+<div class="line"><span class="num">109</span><span class="code">   - Repulsive force between overlapping labels</span></div>
+<div class="line"><span class="num">110</span><span class="code">   - Spring force pulling label toward its gene point</span></div>
+<div class="line"><span class="num">111</span><span class="code">   - Boundary forces to keep labels within plot area</span></div>
+<div class="line"><span class="num">112</span><span class="code">3. **Iterative Optimization**: Update positions for N iterations until convergence</span></div>
+<div class="line"><span class="num">113</span><span class="code">4. **Arrow Drawing**: Draw connecting lines from labels to gene points</span></div>
+<div class="line"><span class="num">114</span><span class="code"> </span></div>
+<div class="line same"><span class="num">115</span><span class="code">## Parameters</span></div>
+<div class="line"><span class="num">116</span><span class="code"> </span></div>
+<div class="line"><span class="num">117</span><span class="code">| Parameter | Type | Default | Description |</span></div>
+<div class="line"><span class="num">118</span><span class="code">|-----------|------|---------|-------------|</span></div>
+<div class="line"><span class="num">119</span><span class="code">| `df` | DataFrame | - | Input data |</span></div>
+<div class="line"><span class="num">120</span><span class="code">| `log2fc_col` | str | &#x27;log2FoldChange&#x27; | Column name for log2 fold change |</span></div>
+<div class="line"><span class="num">121</span><span class="code">| `pvalue_col` | str | &#x27;padj&#x27; | Column name for p-value |</span></div>
+<div class="line"><span class="num">122</span><span class="code">| `gene_col` | str | &#x27;gene_name&#x27; | Column name for gene names |</span></div>
+<div class="line"><span class="num">123</span><span class="code">| `top_n` | int | 10 | Number of top genes to label |</span></div>
+<div class="line"><span class="num">124</span><span class="code">| `pvalue_threshold` | float | 0.05 | P-value cutoff for coloring |</span></div>
+<div class="line"><span class="num">125</span><span class="code">| `log2fc_threshold` | float | 1.0 | Log2FC cutoff for coloring |</span></div>
+<div class="line"><span class="num">126</span><span class="code">| `repulsion_iterations` | int | 100 | Iterations for repulsion algorithm |</span></div>
+<div class="line"><span class="num">127</span><span class="code">| `repulsion_force` | float | 0.05 | Strength of repulsion force |</span></div>
+<div class="line"><span class="num">128</span><span class="code">| `label_fontsize` | int | 10 | Font size for labels |</span></div>
+<div class="line"><span class="num">129</span><span class="code">| `figsize` | tuple | (10, 10) | Figure size |</span></div>
+<div class="line"><span class="num">130</span><span class="code"> </span></div>
+<div class="line"><span class="num">131</span><span class="code">## Output</span></div>
+<div class="line"><span class="num">132</span><span class="code"> </span></div>
+<div class="line"><span class="num">133</span><span class="code">- Labeled volcano plot with:</span></div>
+<div class="line"><span class="num">134</span><span class="code">  - Color-coded points (up/down/not significant)</span></div>
+<div class="line"><span class="num">135</span><span class="code">  - Top 10 gene labels with leader lines</span></div>
+<div class="line"><span class="num">136</span><span class="code">  - No overlapping text labels</span></div>
+<div class="line"><span class="num">137</span><span class="code"> </span></div>
+<div class="line"><span class="num">138</span><span class="code">## License</span></div>
+<div class="line"><span class="num">139</span><span class="code"> </span></div>
+<div class="line"><span class="num">140</span><span class="code">MIT</span></div>
+<div class="line"><span class="num">141</span><span class="code"> </span></div>
+<div class="line same"><span class="num">142</span><span class="code">## Risk Assessment</span></div>
+<div class="line"><span class="num">143</span><span class="code"> </span></div>
+<div class="line same"><span class="num">144</span><span class="code">| Risk Indicator | Assessment | Level |</span></div>
+<div class="line same"><span class="num">145</span><span class="code">|----------------|------------|-------|</span></div>
+<div class="line same"><span class="num">146</span><span class="code">| Code Execution | Python/R scripts executed locally | Medium |</span></div>
+<div class="line same"><span class="num">147</span><span class="code">| Network Access | No external API calls | Low |</span></div>
+<div class="line same"><span class="num">148</span><span class="code">| File System Access | Read input files, write output files | Medium |</span></div>
+<div class="line same"><span class="num">149</span><span class="code">| Instruction Tampering | Standard prompt guidelines | Low |</span></div>
+<div class="line same"><span class="num">150</span><span class="code">| Data Exposure | Output files saved to workspace | Low |</span></div>
+<div class="line"><span class="num">151</span><span class="code"> </span></div>
+<div class="line same"><span class="num">152</span><span class="code">## Security Checklist</span></div>
+<div class="line"><span class="num">153</span><span class="code"> </span></div>
+<div class="line same"><span class="num">154</span><span class="code">- [ ] No hardcoded credentials or API keys</span></div>
+<div class="line same"><span class="num">155</span><span class="code">- [ ] No unauthorized file system access (../)</span></div>
+<div class="line same"><span class="num">156</span><span class="code">- [ ] Output does not expose sensitive information</span></div>
+<div class="line same"><span class="num">157</span><span class="code">- [ ] Prompt injection protections in place</span></div>
+<div class="line same"><span class="num">158</span><span class="code">- [ ] Input file paths validated (no ../ traversal)</span></div>
+<div class="line same"><span class="num">159</span><span class="code">- [ ] Output directory restricted to workspace</span></div>
+<div class="line same"><span class="num">160</span><span class="code">- [ ] Script execution in sandboxed environment</span></div>
+<div class="line same"><span class="num">161</span><span class="code">- [ ] Error messages sanitized (no stack traces exposed)</span></div>
+<div class="line same"><span class="num">162</span><span class="code">- [ ] Dependencies audited</span></div>
+<div class="line same"><span class="num">163</span><span class="code">## Prerequisites</span></div>
+<div class="line"><span class="num">164</span><span class="code"> </span></div>
+<div class="line"><span class="num">165</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">166</span><span class="code"># Python dependencies</span></div>
+<div class="line"><span class="num">167</span><span class="code">pip install -r requirements.txt</span></div>
+<div class="line"><span class="num">168</span><span class="code">```</span></div>
+<div class="line"><span class="num">169</span><span class="code"> </span></div>
+<div class="line same"><span class="num">170</span><span class="code">## Evaluation Criteria</span></div>
+<div class="line"><span class="num">171</span><span class="code"> </span></div>
+<div class="line same"><span class="num">172</span><span class="code">### Success Metrics</span></div>
+<div class="line same"><span class="num">173</span><span class="code">- [ ] Successfully executes main functionality</span></div>
+<div class="line same"><span class="num">174</span><span class="code">- [ ] Output meets quality standards</span></div>
+<div class="line same"><span class="num">175</span><span class="code">- [ ] Handles edge cases gracefully</span></div>
+<div class="line same"><span class="num">176</span><span class="code">- [ ] Performance is acceptable</span></div>
+<div class="line"><span class="num">177</span><span class="code"> </span></div>
+<div class="line same"><span class="num">178</span><span class="code">### Test Cases</span></div>
+<div class="line same"><span class="num">179</span><span class="code">1. **Basic Functionality**: Standard input → Expected output</span></div>
+<div class="line same"><span class="num">180</span><span class="code">2. **Edge Case**: Invalid input → Graceful error handling</span></div>
+<div class="line same"><span class="num">181</span><span class="code">3. **Performance**: Large dataset → Acceptable processing time</span></div>
+<div class="line"><span class="num">182</span><span class="code"> </span></div>
+<div class="line same"><span class="num">183</span><span class="code">## Lifecycle Status</span></div>
+<div class="line"><span class="num">184</span><span class="code"> </span></div>
+<div class="line same"><span class="num">185</span><span class="code">- **Current Stage**: Draft</span></div>
+<div class="line same"><span class="num">186</span><span class="code">- **Next Review Date**: 2026-03-06</span></div>
+<div class="line same"><span class="num">187</span><span class="code">- **Known Issues**: None</span></div>
+<div class="line same"><span class="num">188</span><span class="code">- **Planned Improvements**: </span></div>
+<div class="line same"><span class="num">189</span><span class="code">  - Performance optimization</span></div>
+<div class="line same"><span class="num">190</span><span class="code">  - Additional feature support</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

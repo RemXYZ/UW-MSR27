@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="670" viewBox="0 0 1250 670" role="img" aria-label="Jaki procent skilli w repozytorium to nadmiarowe kopie?">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="60" y="57" font-size="28" font-weight="700" fill="#19263c">Jaki procent skilli w repozytorium to nadmiarowe kopie?</text>
+<text x="60" y="91" font-size="16" fill="#596a80">Tylko repozytoria z co najmniej dwoma skillami zaobserwowanymi w próbce.</text>
+<text x="95" y="130" font-size="14" fill="#596a80">Liczba repozytoriów</text>
+<line x1="95" y1="495.0" x2="1200" y2="495.0" stroke="#e8edf4"/>
+<text x="83" y="500.0" text-anchor="end" font-size="13" fill="#718096">0</text>
+<line x1="95" y1="410.0" x2="1200" y2="410.0" stroke="#e8edf4"/>
+<text x="83" y="415.0" text-anchor="end" font-size="13" fill="#718096">410</text>
+<line x1="95" y1="325.0" x2="1200" y2="325.0" stroke="#e8edf4"/>
+<text x="83" y="330.0" text-anchor="end" font-size="13" fill="#718096">820</text>
+<line x1="95" y1="240.0" x2="1200" y2="240.0" stroke="#e8edf4"/>
+<text x="83" y="245.0" text-anchor="end" font-size="13" fill="#718096">1,231</text>
+<line x1="95" y1="155.0" x2="1200" y2="155.0" stroke="#e8edf4"/>
+<text x="83" y="160.0" text-anchor="end" font-size="13" fill="#718096">1,641</text>
+<rect x="134.1" y="155.0" width="58.0" height="340.0" rx="3" fill="#20a7a4"><title>0%: 1,641 repozytoriów</title></rect>
+<text x="164.1" y="148.0" text-anchor="middle" font-size="12" fill="#334155">1,641</text>
+<text x="164.1" y="522" text-anchor="middle" font-size="13" fill="#334155">0%</text>
+<rect x="272.2" y="490.9" width="58.0" height="4.1" rx="3" fill="#20a7a4"><title>&gt;0–10%: 20 repozytoriów</title></rect>
+<text x="302.2" y="483.9" text-anchor="middle" font-size="12" fill="#334155">20</text>
+<text x="302.2" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;0–10%</text>
+<rect x="410.3" y="489.4" width="58.0" height="5.6" rx="3" fill="#20a7a4"><title>&gt;10–20%: 27 repozytoriów</title></rect>
+<text x="440.3" y="482.4" text-anchor="middle" font-size="12" fill="#334155">27</text>
+<text x="440.3" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;10–20%</text>
+<rect x="548.4" y="490.0" width="58.0" height="5.0" rx="3" fill="#20a7a4"><title>&gt;20–30%: 24 repozytoriów</title></rect>
+<text x="578.4" y="483.0" text-anchor="middle" font-size="12" fill="#334155">24</text>
+<text x="578.4" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;20–30%</text>
+<rect x="686.6" y="479.9" width="58.0" height="15.1" rx="3" fill="#20a7a4"><title>&gt;30–40%: 73 repozytoriów</title></rect>
+<text x="716.6" y="472.9" text-anchor="middle" font-size="12" fill="#334155">73</text>
+<text x="716.6" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;30–40%</text>
+<rect x="824.7" y="389.1" width="58.0" height="105.9" rx="3" fill="#20a7a4"><title>&gt;40–50%: 511 repozytoriów</title></rect>
+<text x="854.7" y="382.1" text-anchor="middle" font-size="12" fill="#334155">511</text>
+<text x="854.7" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;40–50%</text>
+<rect x="962.8" y="460.2" width="58.0" height="34.8" rx="3" fill="#20a7a4"><title>&gt;50–75%: 168 repozytoriów</title></rect>
+<text x="992.8" y="453.2" text-anchor="middle" font-size="12" fill="#334155">168</text>
+<text x="992.8" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;50–75%</text>
+<rect x="1100.9" y="485.5" width="58.0" height="9.5" rx="3" fill="#20a7a4"><title>&gt;75%: 46 repozytoriów</title></rect>
+<text x="1130.9" y="478.5" text-anchor="middle" font-size="12" fill="#334155">46</text>
+<text x="1130.9" y="522" text-anchor="middle" font-size="13" fill="#334155">&gt;75%</text>
+<text x="60" y="620" font-size="14" fill="#596a80">Oś pozioma: procent nadmiarowych kopii w danym repozytorium; oś pionowa: liczba repozytoriów.</text>
+</svg>

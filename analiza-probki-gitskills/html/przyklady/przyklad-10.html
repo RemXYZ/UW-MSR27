@@ -1,0 +1,546 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code Review · Reviewing PRs</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Claude Code Review · Reviewing PRs</h1><div class="repo"><strong>aibot88/sec_skill_store</strong><br>Liczba skilli w repozytorium: <strong>8,237</strong> w pełnym zbiorze GitSkills; <strong>85</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · claude-code-review</strong><div class="path">skills/claudskills/claude-code-review/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: claude-code-review</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Use when asked to review a PR, or when /review is invoked with a PR number or URL. Performs a focused code review checking for bugs, security, performance, and test gaps, then posts findings as a PR comment and formal GitHub review.</span></div>
+<div class="line same"><span class="num">4</span><span class="code">---</span></div>
+<div class="line"><span class="num">5</span><span class="code"> </span></div>
+<div class="line"><span class="num">6</span><span class="code"># Claude Code Review</span></div>
+<div class="line"><span class="num">7</span><span class="code"> </span></div>
+<div class="line"><span class="num">8</span><span class="code">Review a pull request for critical issues and post findings to GitHub.</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code">## Invocation</span></div>
+<div class="line"><span class="num">11</span><span class="code"> </span></div>
+<div class="line same"><span class="num">12</span><span class="code">```</span></div>
+<div class="line"><span class="num">13</span><span class="code">/claude-code-review &lt;PR number or URL&gt;</span></div>
+<div class="line same"><span class="num">14</span><span class="code">```</span></div>
+<div class="line"><span class="num">15</span><span class="code"> </span></div>
+<div class="line"><span class="num">16</span><span class="code">## Process</span></div>
+<div class="line"><span class="num">17</span><span class="code"> </span></div>
+<div class="line"><span class="num">18</span><span class="code">```dot</span></div>
+<div class="line"><span class="num">19</span><span class="code">digraph code_review {</span></div>
+<div class="line"><span class="num">20</span><span class="code">    rankdir=TB;</span></div>
+<div class="line"><span class="num">21</span><span class="code">    node [shape=box, style=filled, fillcolor=lightblue];</span></div>
+<div class="line"><span class="num">22</span><span class="code"> </span></div>
+<div class="line"><span class="num">23</span><span class="code">    parse [label=&quot;1. PARSE INPUT\nExtract PR number\nfrom arg or URL&quot;, fillcolor=&quot;#e6f3ff&quot;];</span></div>
+<div class="line"><span class="num">24</span><span class="code">    details [label=&quot;2. GET PR DETAILS\nBranch, draft status,\nchanged files&quot;, fillcolor=&quot;#e6f3ff&quot;];</span></div>
+<div class="line"><span class="num">25</span><span class="code">    draft [label=&quot;Draft PR?&quot;, shape=diamond, fillcolor=&quot;#fff3e6&quot;];</span></div>
+<div class="line"><span class="num">26</span><span class="code">    skip [label=&quot;Skip — inform user&quot;, fillcolor=&quot;#ffcccc&quot;];</span></div>
+<div class="line"><span class="num">27</span><span class="code">    prior [label=&quot;3. CHECK PRIOR REVIEW\nFind existing claude[bot]\ncomment&quot;, fillcolor=&quot;#ccccff&quot;];</span></div>
+<div class="line"><span class="num">28</span><span class="code">    checkout [label=&quot;4. CHECKOUT\nSwitch to PR branch\nfetch latest&quot;, fillcolor=&quot;#e6ffe6&quot;];</span></div>
+<div class="line"><span class="num">29</span><span class="code">    diff [label=&quot;5. REVIEW DIFF\nRead changed files\nAnalyze diff vs base&quot;, fillcolor=&quot;#ccffcc&quot;];</span></div>
+<div class="line"><span class="num">30</span><span class="code">    verify [label=&quot;6. VERIFY\nRun tests, lint,\ntype checks&quot;, fillcolor=&quot;#ccccff&quot;];</span></div>
+<div class="line"><span class="num">31</span><span class="code">    write [label=&quot;7. WRITE REVIEW\nCritical issues only\nMarkdown format&quot;, fillcolor=&quot;#ffe6f3&quot;];</span></div>
+<div class="line"><span class="num">32</span><span class="code">    post [label=&quot;8. POST COMMENT\nUpdate or create\nPR comment&quot;, fillcolor=&quot;#f3e6ff&quot;];</span></div>
+<div class="line"><span class="num">33</span><span class="code">    approve [label=&quot;9. FORMAL REVIEW\nApprove or\nrequest changes&quot;, fillcolor=lightgreen];</span></div>
+<div class="line"><span class="num">34</span><span class="code"> </span></div>
+<div class="line"><span class="num">35</span><span class="code">    parse -&gt; details;</span></div>
+<div class="line"><span class="num">36</span><span class="code">    details -&gt; draft;</span></div>
+<div class="line"><span class="num">37</span><span class="code">    draft -&gt; skip [label=&quot;yes&quot;];</span></div>
+<div class="line"><span class="num">38</span><span class="code">    draft -&gt; prior [label=&quot;no&quot;];</span></div>
+<div class="line"><span class="num">39</span><span class="code">    prior -&gt; checkout;</span></div>
+<div class="line"><span class="num">40</span><span class="code">    checkout -&gt; diff;</span></div>
+<div class="line"><span class="num">41</span><span class="code">    diff -&gt; verify;</span></div>
+<div class="line"><span class="num">42</span><span class="code">    verify -&gt; write;</span></div>
+<div class="line"><span class="num">43</span><span class="code">    write -&gt; post;</span></div>
+<div class="line"><span class="num">44</span><span class="code">    post -&gt; approve;</span></div>
+<div class="line"><span class="num">45</span><span class="code">}</span></div>
+<div class="line same"><span class="num">46</span><span class="code">```</span></div>
+<div class="line"><span class="num">47</span><span class="code"> </span></div>
+<div class="line"><span class="num">48</span><span class="code">### 1. Parse Input</span></div>
+<div class="line"><span class="num">49</span><span class="code"> </span></div>
+<div class="line"><span class="num">50</span><span class="code">Extract the PR number from the argument. Accept:</span></div>
+<div class="line"><span class="num">51</span><span class="code">- Bare number: `123`</span></div>
+<div class="line"><span class="num">52</span><span class="code">- URL: `https://github.com/owner/repo/pull/123`</span></div>
+<div class="line"><span class="num">53</span><span class="code"> </span></div>
+<div class="line same"><span class="num">54</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">55</span><span class="code"># Get owner/repo from current repo</span></div>
+<div class="line"><span class="num">56</span><span class="code">REPO=$(gh repo view --json nameWithOwner -q &#x27;.nameWithOwner&#x27;)</span></div>
+<div class="line same"><span class="num">57</span><span class="code">```</span></div>
+<div class="line"><span class="num">58</span><span class="code"> </span></div>
+<div class="line"><span class="num">59</span><span class="code">### 2. Get PR Details</span></div>
+<div class="line"><span class="num">60</span><span class="code"> </span></div>
+<div class="line same"><span class="num">61</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">62</span><span class="code">PR_DATA=$(gh api repos/{owner}/{repo}/pulls/{pr_number})</span></div>
+<div class="line"><span class="num">63</span><span class="code">HEAD_REF=$(echo &quot;$PR_DATA&quot; | jq -r &#x27;.head.ref&#x27;)</span></div>
+<div class="line"><span class="num">64</span><span class="code">IS_DRAFT=$(echo &quot;$PR_DATA&quot; | jq -r &#x27;.draft&#x27;)</span></div>
+<div class="line"><span class="num">65</span><span class="code">BASE_REF=$(echo &quot;$PR_DATA&quot; | jq -r &#x27;.base.ref&#x27;)</span></div>
+<div class="line same"><span class="num">66</span><span class="code">```</span></div>
+<div class="line"><span class="num">67</span><span class="code"> </span></div>
+<div class="line"><span class="num">68</span><span class="code">### 3. Skip Draft PRs</span></div>
+<div class="line"><span class="num">69</span><span class="code"> </span></div>
+<div class="line"><span class="num">70</span><span class="code">If `IS_DRAFT` is `true`, inform the user and stop. Do not review draft PRs.</span></div>
+<div class="line"><span class="num">71</span><span class="code"> </span></div>
+<div class="line"><span class="num">72</span><span class="code">### 4. Check for Prior Review</span></div>
+<div class="line"><span class="num">73</span><span class="code"> </span></div>
+<div class="line"><span class="num">74</span><span class="code">Look for an existing comment from `claude[bot]` on the PR:</span></div>
+<div class="line"><span class="num">75</span><span class="code"> </span></div>
+<div class="line same"><span class="num">76</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">77</span><span class="code">MARKER=&quot;&lt;!-- claude-code-review --&gt;&quot;</span></div>
+<div class="line"><span class="num">78</span><span class="code">COMMENT_ID=$(gh api repos/{owner}/{repo}/issues/{pr_number}/comments \</span></div>
+<div class="line"><span class="num">79</span><span class="code">  --jq &#x27;[.[] | select(.user.login == &quot;claude[bot]&quot; and (.body // &quot;&quot; | contains(&quot;&lt;!-- claude-code-review --&gt;&quot;)))] | first | .id // empty&#x27;)</span></div>
+<div class="line same"><span class="num">80</span><span class="code">```</span></div>
+<div class="line"><span class="num">81</span><span class="code"> </span></div>
+<div class="line"><span class="num">82</span><span class="code">Include `&lt;!-- claude-code-review --&gt;` as a hidden marker at the top of every review comment so the lookup targets only code review comments, not other bot comments.</span></div>
+<div class="line"><span class="num">83</span><span class="code"> </span></div>
+<div class="line"><span class="num">84</span><span class="code">If found, read the prior review to understand what was previously flagged. New commits may address those findings.</span></div>
+<div class="line"><span class="num">85</span><span class="code"> </span></div>
+<div class="line"><span class="num">86</span><span class="code">### 5. Checkout PR Branch</span></div>
+<div class="line"><span class="num">87</span><span class="code"> </span></div>
+<div class="line same"><span class="num">88</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">89</span><span class="code">git fetch origin &quot;$HEAD_REF&quot;</span></div>
+<div class="line"><span class="num">90</span><span class="code">git checkout &quot;$HEAD_REF&quot;</span></div>
+<div class="line same"><span class="num">91</span><span class="code">```</span></div>
+<div class="line"><span class="num">92</span><span class="code"> </span></div>
+<div class="line"><span class="num">93</span><span class="code">### 6. Review the Diff</span></div>
+<div class="line"><span class="num">94</span><span class="code"> </span></div>
+<div class="line same"><span class="num">95</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">96</span><span class="code">gh pr diff {pr_number}</span></div>
+<div class="line same"><span class="num">97</span><span class="code">```</span></div>
+<div class="line"><span class="num">98</span><span class="code"> </span></div>
+<div class="line"><span class="num">99</span><span class="code">Read all changed files in full context. Focus the review on:</span></div>
+<div class="line"><span class="num">100</span><span class="code"> </span></div>
+<div class="line"><span class="num">101</span><span class="code">| Category | What to look for |</span></div>
+<div class="line"><span class="num">102</span><span class="code">|----------|-----------------|</span></div>
+<div class="line"><span class="num">103</span><span class="code">| **Bugs** | Logic errors, off-by-one, null/undefined, race conditions |</span></div>
+<div class="line"><span class="num">104</span><span class="code">| **Security** | Injection, auth bypass, secrets in code, OWASP top 10 |</span></div>
+<div class="line"><span class="num">105</span><span class="code">| **Performance** | N+1 queries, missing indexes, unbounded loops, memory leaks |</span></div>
+<div class="line"><span class="num">106</span><span class="code">| **Test gaps** | Untested edge cases, missing error path tests |</span></div>
+<div class="line"><span class="num">107</span><span class="code">| **Correctness** | Does the code do what the PR description says? |</span></div>
+<div class="line"><span class="num">108</span><span class="code"> </span></div>
+<div class="line"><span class="num">109</span><span class="code">**Do NOT flag:**</span></div>
+<div class="line"><span class="num">110</span><span class="code">- Style/formatting preferences (that&#x27;s what linters are for)</span></div>
+<div class="line"><span class="num">111</span><span class="code">- Minor naming suggestions</span></div>
+<div class="line"><span class="num">112</span><span class="code">- &quot;Consider&quot; or &quot;you might want to&quot; suggestions — only flag real issues</span></div>
+<div class="line"><span class="num">113</span><span class="code"> </span></div>
+<div class="line"><span class="num">114</span><span class="code">### 7. Verify — Run Tests, Lint, and Type Checks</span></div>
+<div class="line"><span class="num">115</span><span class="code"> </span></div>
+<div class="line"><span class="num">116</span><span class="code">Run the project&#x27;s verification commands to surface issues that static reading might miss. This strengthens the review with concrete evidence.</span></div>
+<div class="line"><span class="num">117</span><span class="code"> </span></div>
+<div class="line"><span class="num">118</span><span class="code">**Backend (Python):**</span></div>
+<div class="line same"><span class="num">119</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">120</span><span class="code">make test        # Unit tests</span></div>
+<div class="line"><span class="num">121</span><span class="code">make flake8      # Lint</span></div>
+<div class="line same"><span class="num">122</span><span class="code">```</span></div>
+<div class="line"><span class="num">123</span><span class="code"> </span></div>
+<div class="line"><span class="num">124</span><span class="code">**Frontend (TypeScript):**</span></div>
+<div class="line same"><span class="num">125</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">126</span><span class="code">cd js &amp;&amp; pnpm test          # Unit tests</span></div>
+<div class="line"><span class="num">127</span><span class="code">cd js &amp;&amp; pnpm lint          # Biome lint</span></div>
+<div class="line"><span class="num">128</span><span class="code">cd js &amp;&amp; pnpm type:check    # TypeScript type checking</span></div>
+<div class="line same"><span class="num">129</span><span class="code">```</span></div>
+<div class="line"><span class="num">130</span><span class="code"> </span></div>
+<div class="line"><span class="num">131</span><span class="code">Run whichever commands are relevant to the files changed in the PR. Include any failures or warnings as findings in the review — these are concrete evidence of issues, not speculation.</span></div>
+<div class="line"><span class="num">132</span><span class="code"> </span></div>
+<div class="line"><span class="num">133</span><span class="code">If tests or lint fail, note the specific failures in the review findings. Do NOT attempt to fix them — just report them.</span></div>
+<div class="line"><span class="num">134</span><span class="code"> </span></div>
+<div class="line"><span class="num">135</span><span class="code">### 8. Write the Review</span></div>
+<div class="line"><span class="num">136</span><span class="code"> </span></div>
+<div class="line"><span class="num">137</span><span class="code">Format the review in Markdown. Write to a temp file to avoid shell escaping issues.</span></div>
+<div class="line"><span class="num">138</span><span class="code"> </span></div>
+<div class="line"><span class="num">139</span><span class="code">**If this is an updated review** (prior comment found):</span></div>
+<div class="line"><span class="num">140</span><span class="code">- Prefix with `## Updated Review`</span></div>
+<div class="line"><span class="num">141</span><span class="code">- Acknowledge findings from the prior review that have been fixed</span></div>
+<div class="line"><span class="num">142</span><span class="code">- Note any issues that remain unaddressed</span></div>
+<div class="line"><span class="num">143</span><span class="code">- Add any new findings from new commits</span></div>
+<div class="line"><span class="num">144</span><span class="code"> </span></div>
+<div class="line"><span class="num">145</span><span class="code">**Structure:**</span></div>
+<div class="line"><span class="num">146</span><span class="code"> </span></div>
+<div class="line"><span class="num">147</span><span class="code">```markdown</span></div>
+<div class="line"><span class="num">148</span><span class="code">## Code Review — PR #{pr_number}</span></div>
+<div class="line"><span class="num">149</span><span class="code"> </span></div>
+<div class="line"><span class="num">150</span><span class="code">### Summary</span></div>
+<div class="line"><span class="num">151</span><span class="code">One-line verdict: what this PR does and overall assessment.</span></div>
+<div class="line"><span class="num">152</span><span class="code"> </span></div>
+<div class="line"><span class="num">153</span><span class="code">### Findings</span></div>
+<div class="line"><span class="num">154</span><span class="code"> </span></div>
+<div class="line"><span class="num">155</span><span class="code">#### [Critical/Warning] Issue Title</span></div>
+<div class="line"><span class="num">156</span><span class="code">**File:** `path/to/file.ts:42`</span></div>
+<div class="line"><span class="num">157</span><span class="code">**Issue:** Description of the problem</span></div>
+<div class="line"><span class="num">158</span><span class="code">**Suggestion:** How to fix it</span></div>
+<div class="line"><span class="num">159</span><span class="code"> </span></div>
+<div class="line"><span class="num">160</span><span class="code">(repeat for each finding)</span></div>
+<div class="line"><span class="num">161</span><span class="code"> </span></div>
+<div class="line"><span class="num">162</span><span class="code">### Verdict</span></div>
+<div class="line"><span class="num">163</span><span class="code">- Approved or Issues Found with sign-off emoji</span></div>
+<div class="line same"><span class="num">164</span><span class="code">```</span></div>
+<div class="line"><span class="num">165</span><span class="code"> </span></div>
+<div class="line"><span class="num">166</span><span class="code">Use `###` for each finding heading. Use Markdown section links for cross-references. Do **not** reference issues/PRs with bare `#123` syntax in the review body (it creates unwanted GitHub links).</span></div>
+<div class="line"><span class="num">167</span><span class="code"> </span></div>
+<div class="line same"><span class="num">168</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">169</span><span class="code">cat &gt; /tmp/review_body.md &lt;&lt; &#x27;REVIEW_EOF&#x27;</span></div>
+<div class="line"><span class="num">170</span><span class="code">&lt;your review content here&gt;</span></div>
+<div class="line"><span class="num">171</span><span class="code">REVIEW_EOF</span></div>
+<div class="line same"><span class="num">172</span><span class="code">```</span></div>
+<div class="line"><span class="num">173</span><span class="code"> </span></div>
+<div class="line"><span class="num">174</span><span class="code">### 9. Post the Review</span></div>
+<div class="line"><span class="num">175</span><span class="code"> </span></div>
+<div class="line"><span class="num">176</span><span class="code">**Update existing comment or create new one:**</span></div>
+<div class="line"><span class="num">177</span><span class="code"> </span></div>
+<div class="line same"><span class="num">178</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">179</span><span class="code"># If prior comment exists:</span></div>
+<div class="line"><span class="num">180</span><span class="code">gh api repos/{owner}/{repo}/issues/comments/{comment_id} \</span></div>
+<div class="line"><span class="num">181</span><span class="code">  -X PATCH -f body=@/tmp/review_body.md</span></div>
+<div class="line"><span class="num">182</span><span class="code"> </span></div>
+<div class="line"><span class="num">183</span><span class="code"># If no prior comment:</span></div>
+<div class="line"><span class="num">184</span><span class="code">gh pr comment {pr_number} --body-file /tmp/review_body.md</span></div>
+<div class="line same"><span class="num">185</span><span class="code">```</span></div>
+<div class="line"><span class="num">186</span><span class="code"> </span></div>
+<div class="line"><span class="num">187</span><span class="code">**Submit formal GitHub review:**</span></div>
+<div class="line"><span class="num">188</span><span class="code"> </span></div>
+<div class="line same"><span class="num">189</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">190</span><span class="code"># No critical issues:</span></div>
+<div class="line"><span class="num">191</span><span class="code">gh pr review {pr_number} --approve \</span></div>
+<div class="line"><span class="num">192</span><span class="code">  --body &quot;Claude Code Review: No critical issues found.&quot;</span></div>
+<div class="line"><span class="num">193</span><span class="code"> </span></div>
+<div class="line"><span class="num">194</span><span class="code"># Critical issues found:</span></div>
+<div class="line"><span class="num">195</span><span class="code">gh pr review {pr_number} --request-changes \</span></div>
+<div class="line"><span class="num">196</span><span class="code">  --body &quot;Claude Code Review: Critical issues found. See review comment for details.&quot;</span></div>
+<div class="line same"><span class="num">197</span><span class="code">```</span></div>
+<div class="line"><span class="num">198</span><span class="code"> </span></div>
+<div class="line"><span class="num">199</span><span class="code">## Known False Positives — Do NOT Flag</span></div>
+<div class="line"><span class="num">200</span><span class="code"> </span></div>
+<div class="line"><span class="num">201</span><span class="code">- **React 19 APIs:** This project uses React 19.x. Do NOT flag stable React 19 APIs (e.g., `useActionState`, `useFormStatus`, `use()`, `&lt;Activity&gt;`) as unknown or experimental if they are used consistently in the codebase.</span></div>
+<div class="line"><span class="num">202</span><span class="code">- **Project conventions:** Respect patterns established in AGENTS.md and CLAUDE.md. If the codebase consistently uses a pattern, don&#x27;t flag it.</span></div>
+<div class="line"><span class="num">203</span><span class="code"> </span></div>
+<div class="line"><span class="num">204</span><span class="code">## Iron Rules</span></div>
+<div class="line"><span class="num">205</span><span class="code"> </span></div>
+<div class="line"><span class="num">206</span><span class="code">- **No file modifications.** Do NOT modify, create, or delete any files. This is a review, not a fix. Running tests, lint, and type checks is encouraged — editing code is not.</span></div>
+<div class="line"><span class="num">207</span><span class="code">- **Critical issues only.** Do not waste reviewer time with style nits or &quot;consider&quot; suggestions.</span></div>
+<div class="line"><span class="num">208</span><span class="code">- **Temp file for posting.** Always write review body to `/tmp/review_body.md` and use `--body-file` or `cat`. Never inline long text in shell commands.</span></div>
+<div class="line"><span class="num">209</span><span class="code">- **Every finding must cite a file and line.** No vague &quot;somewhere in the code&quot; findings.</span></div>
+<div class="line"><span class="num">210</span><span class="code">- **Respect AGENTS.md and CLAUDE.md.** Use them for project-specific guidance on what matters.</span></div>
+<div class="line"><span class="num">211</span><span class="code">- **Sign off clearly.** End with approved or issues-found verdict so the PR author knows the status at a glance.</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · reviewing-prs</strong><div class="path">skills/claudskills/reviewing-prs/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: reviewing-prs</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Reviews GitHub pull requests for the Medusa repository. Checks PR template compliance, contribution guidelines, code conventions, and community contribution limits. Posts a review comment and applies initial-approval or requires-more label. Use when a PR is opened or updated.</span></div>
+<div class="line"><span class="num">4</span><span class="code">argument-hint: &lt;pr_number&gt; [title] [author]</span></div>
+<div class="line same"><span class="num">5</span><span class="code">---</span></div>
+<div class="line"><span class="num">6</span><span class="code"> </span></div>
+<div class="line"><span class="num">7</span><span class="code"># PR Review</span></div>
+<div class="line"><span class="num">8</span><span class="code"> </span></div>
+<div class="line"><span class="num">9</span><span class="code">Reviews GitHub pull requests for Medusa. Checks template compliance, contribution guidelines, code conventions, and community limits. Posts a concise review comment and applies a label.</span></div>
+<div class="line"><span class="num">10</span><span class="code"> </span></div>
+<div class="line"><span class="num">11</span><span class="code">## CRITICAL: Load Reference Files When Needed</span></div>
+<div class="line"><span class="num">12</span><span class="code"> </span></div>
+<div class="line"><span class="num">13</span><span class="code">**⚠️ The quick reference in this file is NOT sufficient on its own.** You MUST load the relevant reference files before executing each step.</span></div>
+<div class="line"><span class="num">14</span><span class="code"> </span></div>
+<div class="line"><span class="num">15</span><span class="code">**Load these references based on what you&#x27;re doing:**</span></div>
+<div class="line"><span class="num">16</span><span class="code"> </span></div>
+<div class="line"><span class="num">17</span><span class="code">- **Checking contribution guidelines?** → MUST load `reference/contribution-types.md` first</span></div>
+<div class="line"><span class="num">18</span><span class="code">- **Verifying code conventions?** → MUST load `reference/conventions.md` first</span></div>
+<div class="line"><span class="num">19</span><span class="code">- **Writing a review comment?** → MUST load `reference/comment-guidelines.md` first (includes bug, security, and performance reporting formats)</span></div>
+<div class="line"><span class="num">20</span><span class="code"> </span></div>
+<div class="line"><span class="num">21</span><span class="code">**Minimum requirement:** Load at least the relevant reference file(s) before completing the review.</span></div>
+<div class="line"><span class="num">22</span><span class="code"> </span></div>
+<div class="line"><span class="num">23</span><span class="code">## Arguments</span></div>
+<div class="line"><span class="num">24</span><span class="code"> </span></div>
+<div class="line"><span class="num">25</span><span class="code">| Argument | Required | Description |</span></div>
+<div class="line"><span class="num">26</span><span class="code">|----------|----------|-------------|</span></div>
+<div class="line"><span class="num">27</span><span class="code">| `pr_number` | Yes | GitHub PR number to review |</span></div>
+<div class="line"><span class="num">28</span><span class="code">| `title` | No | PR title (fetched via script if omitted) |</span></div>
+<div class="line"><span class="num">29</span><span class="code">| `author` | No | PR author login (fetched via script if omitted) |</span></div>
+<div class="line"><span class="num">30</span><span class="code"> </span></div>
+<div class="line"><span class="num">31</span><span class="code">If title or author are not provided, fetch them with:</span></div>
+<div class="line same"><span class="num">32</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">33</span><span class="code">bash scripts/get_pr.sh &lt;pr_number&gt;</span></div>
+<div class="line same"><span class="num">34</span><span class="code">```</span></div>
+<div class="line"><span class="num">35</span><span class="code"> </span></div>
+<div class="line"><span class="num">36</span><span class="code">## Available Scripts</span></div>
+<div class="line"><span class="num">37</span><span class="code"> </span></div>
+<div class="line same"><span class="num">38</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">39</span><span class="code">bash scripts/get_pr.sh &lt;pr_number&gt;                       # Fetch PR details (title, body, author, diff stats)</span></div>
+<div class="line"><span class="num">40</span><span class="code">bash scripts/get_pr_files.sh &lt;pr_number&gt;                 # List files changed in the PR as JSON (metadata only)</span></div>
+<div class="line"><span class="num">41</span><span class="code">bash scripts/get_pr_diff.sh &lt;pr_number&gt;                  # Fetch the full unified diff of the PR (required for code review)</span></div>
+<div class="line"><span class="num">42</span><span class="code">bash scripts/get_linked_issues.sh &lt;pr_number&gt;            # Fetch issues linked with closing keywords</span></div>
+<div class="line"><span class="num">43</span><span class="code">bash scripts/get_comments.sh &lt;pr_number&gt;                 # Fetch all existing comments on the PR</span></div>
+<div class="line"><span class="num">44</span><span class="code">bash scripts/get_labels.sh &lt;pr_number&gt;                   # Fetch current labels on the PR</span></div>
+<div class="line"><span class="num">45</span><span class="code">bash scripts/add_comment.sh &lt;pr_number&gt; &lt;body&gt;           # Post a comment on the PR</span></div>
+<div class="line"><span class="num">46</span><span class="code">bash scripts/labels.sh &lt;pr_number&gt; &lt;action&gt; &lt;label&gt;      # Manage labels: action is &quot;add&quot; or &quot;remove&quot;</span></div>
+<div class="line"><span class="num">47</span><span class="code">bash scripts/close_issue.sh &lt;pr_number&gt;                  # Close the PR</span></div>
+<div class="line"><span class="num">48</span><span class="code">bash scripts/get_issue.sh &lt;issue_number&gt;                 # Fetch a linked issue&#x27;s details</span></div>
+<div class="line same"><span class="num">49</span><span class="code">```</span></div>
+<div class="line"><span class="num">50</span><span class="code"> </span></div>
+<div class="line"><span class="num">51</span><span class="code">## Review Flow</span></div>
+<div class="line"><span class="num">52</span><span class="code"> </span></div>
+<div class="line"><span class="num">53</span><span class="code">### Step 1 — Fetch PR Details</span></div>
+<div class="line"><span class="num">54</span><span class="code"> </span></div>
+<div class="line"><span class="num">55</span><span class="code">If title/author were not passed as arguments:</span></div>
+<div class="line same"><span class="num">56</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">57</span><span class="code">bash scripts/get_pr.sh &lt;pr_number&gt;</span></div>
+<div class="line same"><span class="num">58</span><span class="code">```</span></div>
+<div class="line"><span class="num">59</span><span class="code"> </span></div>
+<div class="line"><span class="num">60</span><span class="code">Always fetch current labels, changed files, the full diff, and prior comments:</span></div>
+<div class="line same"><span class="num">61</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">62</span><span class="code">bash scripts/get_labels.sh &lt;pr_number&gt;</span></div>
+<div class="line"><span class="num">63</span><span class="code">bash scripts/get_pr_files.sh &lt;pr_number&gt;</span></div>
+<div class="line"><span class="num">64</span><span class="code">bash scripts/get_pr_diff.sh &lt;pr_number&gt;</span></div>
+<div class="line"><span class="num">65</span><span class="code">bash scripts/get_comments.sh &lt;pr_number&gt;</span></div>
+<div class="line same"><span class="num">66</span><span class="code">```</span></div>
+<div class="line"><span class="num">67</span><span class="code"> </span></div>
+<div class="line"><span class="num">68</span><span class="code">### Step 2 — Check for Duplicate PRs</span></div>
+<div class="line"><span class="num">69</span><span class="code"> </span></div>
+<div class="line"><span class="num">70</span><span class="code">If the PR body links an issue (from Step 1&#x27;s PR details), search for other open PRs that reference the same issue:</span></div>
+<div class="line"><span class="num">71</span><span class="code"> </span></div>
+<div class="line same"><span class="num">72</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">73</span><span class="code">gh pr list --repo medusajs/medusa --state open --search &quot;issue-number&quot; --json number,title,author</span></div>
+<div class="line same"><span class="num">74</span><span class="code">```</span></div>
+<div class="line"><span class="num">75</span><span class="code"> </span></div>
+<div class="line"><span class="num">76</span><span class="code">If another open PR is found that links the same issue:</span></div>
+<div class="line"><span class="num">77</span><span class="code">1. Include a **Heads up** note at the top of your review comment (before any other feedback):</span></div>
+<div class="line same"><span class="num">78</span><span class="code">   ```</span></div>
+<div class="line"><span class="num">79</span><span class="code">   **Heads up for the team:** PR #&lt;other_number&gt; also references issue #&lt;issue_number&gt;. Please coordinate to avoid duplicated work.</span></div>
+<div class="line same"><span class="num">80</span><span class="code">   ```</span></div>
+<div class="line"><span class="num">81</span><span class="code">2. This note is **informational only** — it does not change the label outcome. Continue the rest of the review as normal.</span></div>
+<div class="line"><span class="num">82</span><span class="code"> </span></div>
+<div class="line"><span class="num">83</span><span class="code">If the PR doesn&#x27;t link an issue, skip this step.</span></div>
+<div class="line"><span class="num">84</span><span class="code"> </span></div>
+<div class="line"><span class="num">85</span><span class="code">&gt; **CRITICAL:** Do not block or close the PR solely because a duplicate was found. Only flag it so the team or author can decide how to proceed.</span></div>
+<div class="line"><span class="num">86</span><span class="code"> </span></div>
+<div class="line"><span class="num">87</span><span class="code">### Step 3 — Review Prior Comments</span></div>
+<div class="line"><span class="num">88</span><span class="code"> </span></div>
+<div class="line"><span class="num">89</span><span class="code">Read the existing comments fetched in Step 1. Identify any previous bot review comments (comments from this automation) that raised issues or made requests.</span></div>
+<div class="line"><span class="num">90</span><span class="code"> </span></div>
+<div class="line"><span class="num">91</span><span class="code">For each previously raised issue or remark, determine whether it has been addressed in the current state of the PR:</span></div>
+<div class="line"><span class="num">92</span><span class="code"> </span></div>
+<div class="line"><span class="num">93</span><span class="code">- If **all prior issues are resolved** — acknowledge the progress in the new review comment and focus only on any remaining or new issues.</span></div>
+<div class="line"><span class="num">94</span><span class="code">- If **some prior issues remain unresolved** — carry them forward into the new review. Do not re-explain them in detail; reference them briefly (e.g., *&quot;The changeset message format is still incorrect&quot;*).</span></div>
+<div class="line"><span class="num">95</span><span class="code">- If **this is the first review** (no prior bot comments) — skip this step.</span></div>
+<div class="line"><span class="num">96</span><span class="code">- If **there is a prior review and nothing has changed** — no new issues, no resolved issues, no new concerns — **do not post a new comment**. Stop here.</span></div>
+<div class="line"><span class="num">97</span><span class="code"> </span></div>
+<div class="line"><span class="num">98</span><span class="code">&gt; **CRITICAL:** Do not repeat the full explanation for issues already raised in a previous comment. Keep follow-up reviews concise — assume the contributor has read the prior feedback.</span></div>
+<div class="line"><span class="num">99</span><span class="code"> </span></div>
+<div class="line"><span class="num">100</span><span class="code">### Step 4 — Check Team Membership</span></div>
+<div class="line"><span class="num">101</span><span class="code"> </span></div>
+<div class="line"><span class="num">102</span><span class="code">Read `.github/teams.yml`. If the PR author&#x27;s login appears in the list, they are a **team member** — **skip steps 4 and 5** entirely and proceed directly to step 6.</span></div>
+<div class="line"><span class="num">103</span><span class="code"> </span></div>
+<div class="line"><span class="num">104</span><span class="code">### Step 5 — Template Compliance (non-team members only)</span></div>
+<div class="line"><span class="num">105</span><span class="code"> </span></div>
+<div class="line"><span class="num">106</span><span class="code">The PR body must follow `.github/pull_request_template.md`. It requires these sections to be filled in (not left as placeholder text):</span></div>
+<div class="line"><span class="num">107</span><span class="code"> </span></div>
+<div class="line"><span class="num">108</span><span class="code">- **What** — description of the changes</span></div>
+<div class="line"><span class="num">109</span><span class="code">- **Why** — reason for the changes</span></div>
+<div class="line"><span class="num">110</span><span class="code">- **How** — implementation approach</span></div>
+<div class="line"><span class="num">111</span><span class="code">- **Testing** — how to verify the changes</span></div>
+<div class="line"><span class="num">112</span><span class="code"> </span></div>
+<div class="line"><span class="num">113</span><span class="code">If any section is missing or contains only the placeholder (*&quot;Please provide answer here&quot;*), post a comment requesting it be filled out, apply `requires-more`, and **stop**.</span></div>
+<div class="line"><span class="num">114</span><span class="code"> </span></div>
+<div class="line"><span class="num">115</span><span class="code">**Comment template — incomplete template:**</span></div>
+<div class="line same"><span class="num">116</span><span class="code">```</span></div>
+<div class="line"><span class="num">117</span><span class="code">Thank you for your contribution, @&lt;author&gt;!</span></div>
+<div class="line"><span class="num">118</span><span class="code"> </span></div>
+<div class="line"><span class="num">119</span><span class="code">Could you please fill in the PR description following our [pull request template](https://github.com/medusajs/medusa/blob/develop/.github/pull_request_template.md)? We need the **What**, **Why**, **How**, and **Testing** sections completed so we can review your PR efficiently.</span></div>
+<div class="line"><span class="num">120</span><span class="code"> </span></div>
+<div class="line"><span class="num">121</span><span class="code">Once you&#x27;ve updated the description, another review will be triggered automatically.</span></div>
+<div class="line"><span class="num">122</span><span class="code"> </span></div>
+<div class="line"><span class="num">123</span><span class="code">Thanks!</span></div>
+<div class="line same"><span class="num">124</span><span class="code">```</span></div>
+<div class="line"><span class="num">125</span><span class="code"> </span></div>
+<div class="line"><span class="num">126</span><span class="code">### Step 6 — Non-Member Checks (skip if team member)</span></div>
+<div class="line"><span class="num">127</span><span class="code"> </span></div>
+<div class="line"><span class="num">128</span><span class="code">**4a. Massive changes:**</span></div>
+<div class="line"><span class="num">129</span><span class="code"> </span></div>
+<div class="line"><span class="num">130</span><span class="code">If the PR has more than 500 changed lines (additions + deletions) **or** more than 20 changed files:</span></div>
+<div class="line same"><span class="num">131</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">132</span><span class="code">bash scripts/get_linked_issues.sh &lt;pr_number&gt;</span></div>
+<div class="line same"><span class="num">133</span><span class="code">```</span></div>
+<div class="line"><span class="num">134</span><span class="code">Check whether any linked issue carries a `help-wanted` label. If not, apply `requires-more` and comment explaining that large contributions should be scoped and pre-approved via an issue first (reference `CONTRIBUTING.md`).</span></div>
+<div class="line"><span class="num">135</span><span class="code"> </span></div>
+<div class="line"><span class="num">136</span><span class="code">### Step 7 — Fetch Linked Issues</span></div>
+<div class="line"><span class="num">137</span><span class="code"> </span></div>
+<div class="line same"><span class="num">138</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">139</span><span class="code">bash scripts/get_linked_issues.sh &lt;pr_number&gt;</span></div>
+<div class="line same"><span class="num">140</span><span class="code">```</span></div>
+<div class="line"><span class="num">141</span><span class="code"> </span></div>
+<div class="line"><span class="num">142</span><span class="code">Look for closing keywords (`closes`, `fixes`, `resolves` + `#&lt;number&gt;`) in the PR body. Note whether a verified, open issue is linked.</span></div>
+<div class="line"><span class="num">143</span><span class="code"> </span></div>
+<div class="line"><span class="num">144</span><span class="code">### Step 8 — Determine Contribution Type</span></div>
+<div class="line"><span class="num">145</span><span class="code"> </span></div>
+<div class="line"><span class="num">146</span><span class="code">Inspect the changed file paths and load the relevant reference section:</span></div>
+<div class="line"><span class="num">147</span><span class="code"> </span></div>
+<div class="line"><span class="num">148</span><span class="code">| Paths changed | Contribution type |</span></div>
+<div class="line"><span class="num">149</span><span class="code">|--------------|-------------------|</span></div>
+<div class="line"><span class="num">150</span><span class="code">| `www/apps/` or `www/packages/docs-ui/` | Docs → load `reference/contribution-types.md` Docs section |</span></div>
+<div class="line"><span class="num">151</span><span class="code">| `packages/admin/dashboard/src/i18n/translations/` | Admin translation → load `reference/contribution-types.md` Admin Translations section |</span></div>
+<div class="line"><span class="num">152</span><span class="code">| `packages/`, `integration-tests/`, or other | Code → load `reference/contribution-types.md` Code section |</span></div>
+<div class="line"><span class="num">153</span><span class="code"> </span></div>
+<div class="line"><span class="num">154</span><span class="code">For mixed PRs, apply all relevant types.</span></div>
+<div class="line"><span class="num">155</span><span class="code"> </span></div>
+<div class="line"><span class="num">156</span><span class="code">### Step 9 — Check Conventions</span></div>
+<div class="line"><span class="num">157</span><span class="code"> </span></div>
+<div class="line"><span class="num">158</span><span class="code">Load `reference/conventions.md` and verify the changed files follow Medusa&#x27;s conventions. Focus on the areas most relevant to the contribution type (e.g., API conventions for code changes, MDX structure for docs changes).</span></div>
+<div class="line"><span class="num">159</span><span class="code"> </span></div>
+<div class="line"><span class="num">160</span><span class="code">&gt; **CRITICAL — Read full file context:** For every file you intend to flag an issue in, read the **entire file** (not just the diff lines) before raising a concern. A pattern that looks wrong in isolation may be handled correctly later in the file, overridden by a wrapper, or follow an established project convention. Only flag an issue after confirming it is not resolved elsewhere in the file.</span></div>
+<div class="line"><span class="num">161</span><span class="code"> </span></div>
+<div class="line"><span class="num">162</span><span class="code">&gt; **CRITICAL — Only flag new code:** The diff contains both removed lines (prefixed `-`) and added lines (prefixed `+`). **Only raise issues about added/new lines.** Never request changes to lines that were already modified as part of this PR — the new version of those lines is what matters, not the old one.</span></div>
+<div class="line"><span class="num">163</span><span class="code"> </span></div>
+<div class="line"><span class="num">164</span><span class="code">### Step 10 — Security Analysis (ALL PRs)</span></div>
+<div class="line"><span class="num">165</span><span class="code"> </span></div>
+<div class="line"><span class="num">166</span><span class="code">&gt; **CRITICAL:** This step applies to **all PRs**, including team members. Read the actual diff — do not rely only on file path inspection. Before flagging any issue, read the full file to confirm the concern is not already handled elsewhere. Only flag issues present in the new (added) lines of the diff, not in lines that were removed or already changed by this PR.</span></div>
+<div class="line"><span class="num">167</span><span class="code"> </span></div>
+<div class="line"><span class="num">168</span><span class="code">Check for the following security issues:</span></div>
+<div class="line"><span class="num">169</span><span class="code"> </span></div>
+<div class="line"><span class="num">170</span><span class="code">**Authentication &amp; Authorization:**</span></div>
+<div class="line"><span class="num">171</span><span class="code">- Missing or bypassed authentication middleware on new routes</span></div>
+<div class="line"><span class="num">172</span><span class="code">- Authorization checks missing — any route that accesses or mutates data scoped to a user/store must verify ownership</span></div>
+<div class="line"><span class="num">173</span><span class="code">- Privilege escalation — e.g., a non-admin route accepting admin-level operations</span></div>
+<div class="line"><span class="num">174</span><span class="code"> </span></div>
+<div class="line"><span class="num">175</span><span class="code">**Injection &amp; Execution:**</span></div>
+<div class="line"><span class="num">176</span><span class="code">- Raw SQL constructed from user input (SQL injection)</span></div>
+<div class="line"><span class="num">177</span><span class="code">- Use of `eval()`, `new Function()`, or `vm.runInContext()` with untrusted data</span></div>
+<div class="line"><span class="num">178</span><span class="code">- Dynamic `require()`/`import()` with user-controlled paths</span></div>
+<div class="line"><span class="num">179</span><span class="code">- Shell command construction with user input (`exec`, `spawn`, `execSync`)</span></div>
+<div class="line"><span class="num">180</span><span class="code"> </span></div>
+<div class="line"><span class="num">181</span><span class="code">**Input Validation:**</span></div>
+<div class="line"><span class="num">182</span><span class="code">- User-controlled input passed to filesystem operations (`fs.readFile`, `path.join`) without sanitization → path traversal</span></div>
+<div class="line"><span class="num">183</span><span class="code">- Missing size/length limits on inputs that could cause DoS</span></div>
+<div class="line"><span class="num">184</span><span class="code">- Unvalidated external URLs used in server-side fetches → SSRF</span></div>
+<div class="line"><span class="num">185</span><span class="code"> </span></div>
+<div class="line"><span class="num">186</span><span class="code">**Data Exposure:**</span></div>
+<div class="line"><span class="num">187</span><span class="code">- Sensitive fields (passwords, secrets, internal IDs, PII) included in API responses or logs</span></div>
+<div class="line"><span class="num">188</span><span class="code">- Error messages leaking internal stack traces, SQL queries, or file paths to the client</span></div>
+<div class="line"><span class="num">189</span><span class="code">- Credentials, API keys, or secrets hardcoded or committed in any file</span></div>
+<div class="line"><span class="num">190</span><span class="code"> </span></div>
+<div class="line"><span class="num">191</span><span class="code">**Dependencies &amp; Supply Chain:**</span></div>
+<div class="line"><span class="num">192</span><span class="code">- New packages added to `package.json` — verify they&#x27;re well-known, not typosquats, and have a clear purpose</span></div>
+<div class="line"><span class="num">193</span><span class="code">- Unusual `scripts` entries in `package.json` (e.g., `postinstall`, `preinstall`) that execute commands</span></div>
+<div class="line"><span class="num">194</span><span class="code">- Lock file changes inconsistent with `package.json` changes</span></div>
+<div class="line"><span class="num">195</span><span class="code"> </span></div>
+<div class="line"><span class="num">196</span><span class="code">**Malicious code:**</span></div>
+<div class="line"><span class="num">197</span><span class="code">If clearly malicious code is found → close the PR immediately:</span></div>
+<div class="line same"><span class="num">198</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">199</span><span class="code">bash scripts/close_issue.sh &lt;pr_number&gt;</span></div>
+<div class="line same"><span class="num">200</span><span class="code">```</span></div>
+<div class="line"><span class="num">201</span><span class="code"> </span></div>
+<div class="line"><span class="num">202</span><span class="code">For each confirmed or suspected security issue:</span></div>
+<div class="line"><span class="num">203</span><span class="code">- Note the **file, line/function, and the exact vulnerability class**</span></div>
+<div class="line"><span class="num">204</span><span class="code">- Explain the **attack scenario** in one sentence</span></div>
+<div class="line"><span class="num">205</span><span class="code">- Suggest a **concrete fix**</span></div>
+<div class="line"><span class="num">206</span><span class="code"> </span></div>
+<div class="line"><span class="num">207</span><span class="code">Security issues are always **blocking** — apply `requires-more` even if everything else looks good. Load `reference/comment-guidelines.md` for the Security Issues comment format.</span></div>
+<div class="line"><span class="num">208</span><span class="code"> </span></div>
+<div class="line"><span class="num">209</span><span class="code">### Step 11 — Performance Analysis (ALL PRs)</span></div>
+<div class="line"><span class="num">210</span><span class="code"> </span></div>
+<div class="line"><span class="num">211</span><span class="code">&gt; **CRITICAL:** This step applies to **all PRs**. Only flag issues that would plausibly cause measurable degradation in production — not theoretical micro-optimizations. Before flagging, read the full file to confirm the issue is not already handled elsewhere. Only flag issues in the new (added) lines of the diff.</span></div>
+<div class="line"><span class="num">212</span><span class="code"> </span></div>
+<div class="line"><span class="num">213</span><span class="code">Check for:</span></div>
+<div class="line"><span class="num">214</span><span class="code"> </span></div>
+<div class="line"><span class="num">215</span><span class="code">**Database / Query Performance:**</span></div>
+<div class="line"><span class="num">216</span><span class="code">- **N+1 queries** — a `query.graph()`, `query.index()`, or service call inside a loop over a result set. Flag the loop location and the repeated call.</span></div>
+<div class="line"><span class="num">217</span><span class="code">- **Unbounded queries** — `query.graph()` / `remoteQueryObjectFromString()` / service list calls missing `pagination: req.queryConfig.pagination`. A missing pagination object means a full-table scan.</span></div>
+<div class="line"><span class="num">218</span><span class="code">- **Missing pagination in response** — list routes that omit `count`, `offset` (`metadata.skip`), and `limit` (`metadata.take`) from the response body, breaking client-side pagination.</span></div>
+<div class="line"><span class="num">219</span><span class="code">- **Missing database indexes** — new fields used in `filters` or `order` in a query call without a corresponding index in the entity decorator or migration.</span></div>
+<div class="line"><span class="num">220</span><span class="code"> </span></div>
+<div class="line"><span class="num">221</span><span class="code">**Async &amp; Concurrency:**</span></div>
+<div class="line"><span class="num">222</span><span class="code">- Sequential `await` in a loop where `Promise.all()` would work</span></div>
+<div class="line"><span class="num">223</span><span class="code">- Heavy synchronous computation (sorting, transforming large arrays) on the main event loop in a hot path</span></div>
+<div class="line"><span class="num">224</span><span class="code">- Unthrottled parallel operations that could overwhelm the DB connection pool</span></div>
+<div class="line"><span class="num">225</span><span class="code"> </span></div>
+<div class="line"><span class="num">226</span><span class="code">**Memory &amp; Payload:**</span></div>
+<div class="line"><span class="num">227</span><span class="code">- Loading large datasets entirely into memory before filtering/transforming</span></div>
+<div class="line"><span class="num">228</span><span class="code">- API responses including deeply nested or large objects that could be paginated or trimmed</span></div>
+<div class="line"><span class="num">229</span><span class="code">- Accumulating results in memory across paginated batches without streaming</span></div>
+<div class="line"><span class="num">230</span><span class="code"> </span></div>
+<div class="line"><span class="num">231</span><span class="code">For each performance issue found:</span></div>
+<div class="line"><span class="num">232</span><span class="code">- Note the **file and function/line**</span></div>
+<div class="line"><span class="num">233</span><span class="code">- Explain **why it&#x27;s a problem** (e.g., &quot;this query runs once per order item, which means N DB roundtrips for a cart with N items&quot;)</span></div>
+<div class="line"><span class="num">234</span><span class="code">- Suggest a **concrete fix**</span></div>
+<div class="line"><span class="num">235</span><span class="code"> </span></div>
+<div class="line"><span class="num">236</span><span class="code">Performance issues severity:</span></div>
+<div class="line"><span class="num">237</span><span class="code">- **Blocking (requires-more):** N+1 queries, unbounded queries on large tables, missing pagination on list endpoints</span></div>
+<div class="line"><span class="num">238</span><span class="code">- **Non-blocking (note only):** Suggestions that are improvements but don&#x27;t introduce clear production risk</span></div>
+<div class="line"><span class="num">239</span><span class="code"> </span></div>
+<div class="line"><span class="num">240</span><span class="code">### Step 12 — Bug Detection (ALL PRs)</span></div>
+<div class="line"><span class="num">241</span><span class="code"> </span></div>
+<div class="line"><span class="num">242</span><span class="code">&gt; **CRITICAL:** This step applies to **all PRs** including team members. Any potential bug — confirmed or suspected — is a **required change** and must result in `requires-more`. Do not leave bugs as notes.</span></div>
+<div class="line"><span class="num">243</span><span class="code"> </span></div>
+<div class="line"><span class="num">244</span><span class="code">&gt; **CRITICAL — Read full file before flagging:** For every file where you intend to flag a bug, read the entire file first. A bug in the diff may be handled by a guard, a wrapper, or a caller further in the file. Only flag a bug after confirming it is not already handled in the full file context.</span></div>
+<div class="line"><span class="num">245</span><span class="code"> </span></div>
+<div class="line"><span class="num">246</span><span class="code">&gt; **CRITICAL — Only flag new code:** Only raise bugs against lines that were **added** in this PR (diff lines prefixed `+`). Do not flag lines that were removed (`-`) or lines that are unchanged context. Do not request changes to code that was already changed by this PR.</span></div>
+<div class="line"><span class="num">247</span><span class="code"> </span></div>
+<div class="line"><span class="num">248</span><span class="code">Read the actual code diff carefully. Flag anything that would plausibly cause incorrect runtime behaviour. Focus on:</span></div>
+<div class="line"><span class="num">249</span><span class="code"> </span></div>
+<div class="line"><span class="num">250</span><span class="code">- **Logic errors** — off-by-one, wrong conditionals, inverted boolean checks</span></div>
+<div class="line"><span class="num">251</span><span class="code">- **Null / undefined access** — accessing properties on values that may be null/undefined without guards</span></div>
+<div class="line"><span class="num">252</span><span class="code">- **Async issues** — missing `await`, unhandled promise rejections, race conditions</span></div>
+<div class="line"><span class="num">253</span><span class="code">- **Type mismatches** — passing wrong types, unsafe casts, implicit coercions</span></div>
+<div class="line"><span class="num">254</span><span class="code">- **Resource leaks** — unclosed DB connections, missing transaction rollbacks, unhandled errors in cleanup paths</span></div>
+<div class="line"><span class="num">255</span><span class="code">- **Edge cases not handled** — empty arrays, zero values, missing input validation</span></div>
+<div class="line"><span class="num">256</span><span class="code">- **Mutation side-effects** — mutating shared state or function arguments unexpectedly</span></div>
+<div class="line"><span class="num">257</span><span class="code">- **Incorrect error handling** — swallowed errors, rethrowing without context, wrong error types</span></div>
+<div class="line"><span class="num">258</span><span class="code">- **Wrong HTTP status codes** — returning 200 for errors, 201 for non-creation responses, etc.</span></div>
+<div class="line"><span class="num">259</span><span class="code">- **Workflow compensation gaps** — `createStep` with side effects but no compensation function, meaning failed workflows leave orphaned data</span></div>
+<div class="line"><span class="num">260</span><span class="code"> </span></div>
+<div class="line"><span class="num">261</span><span class="code">For each potential bug found:</span></div>
+<div class="line"><span class="num">262</span><span class="code">- Note the **file and approximate location**</span></div>
+<div class="line"><span class="num">263</span><span class="code">- Quote the **relevant code snippet** in a fenced code block</span></div>
+<div class="line"><span class="num">264</span><span class="code">- Briefly explain **why it&#x27;s a bug or risk** — describe the failure scenario specifically</span></div>
+<div class="line"><span class="num">265</span><span class="code">- Suggest a **concrete fix**</span></div>
+<div class="line"><span class="num">266</span><span class="code"> </span></div>
+<div class="line"><span class="num">267</span><span class="code">&gt; Do NOT flag style issues, code smell, or naming preferences here. Only flag things that would plausibly cause incorrect behaviour at runtime. If you&#x27;re uncertain, phrase it as a question but still add it to **Required changes** — it is the author&#x27;s responsibility to confirm or disprove it.</span></div>
+<div class="line"><span class="num">268</span><span class="code"> </span></div>
+<div class="line"><span class="num">269</span><span class="code">### Step 13 — Contextual Assessment</span></div>
+<div class="line"><span class="num">270</span><span class="code"> </span></div>
+<div class="line"><span class="num">271</span><span class="code">Before writing the review, assess whether the changes make sense in the broader context of the PR. Load `reference/comment-guidelines.md` (Contextual Assessment section) for the full checklist. Key questions:</span></div>
+<div class="line"><span class="num">272</span><span class="code"> </span></div>
+<div class="line"><span class="num">273</span><span class="code">- Does the implementation actually solve the problem in the PR/linked issue?</span></div>
+<div class="line"><span class="num">274</span><span class="code">- Could the change break or alter behaviour in other parts of the codebase?</span></div>
+<div class="line"><span class="num">275</span><span class="code">- Is the scope right — no unrelated changes included?</span></div>
+<div class="line"><span class="num">276</span><span class="code">- Are edge cases and potential regressions covered?</span></div>
+<div class="line"><span class="num">277</span><span class="code"> </span></div>
+<div class="line"><span class="num">278</span><span class="code">Note any concerns to include in the review comment.</span></div>
+<div class="line"><span class="num">279</span><span class="code"> </span></div>
+<div class="line"><span class="num">280</span><span class="code">### Step 14 — Compose and Post Review</span></div>
+<div class="line"><span class="num">281</span><span class="code"> </span></div>
+<div class="line"><span class="num">282</span><span class="code">Load `reference/comment-guidelines.md` for comment templates and tone guidance.</span></div>
+<div class="line"><span class="num">283</span><span class="code"> </span></div>
+<div class="line"><span class="num">284</span><span class="code">Decide the outcome:</span></div>
+<div class="line"><span class="num">285</span><span class="code"> </span></div>
+<div class="line"><span class="num">286</span><span class="code">| Label | When |</span></div>
+<div class="line"><span class="num">287</span><span class="code">|-------|------|</span></div>
+<div class="line"><span class="num">288</span><span class="code">| `initial-approval` | PR follows all guidelines, no security/performance blockers; team will do the final review |</span></div>
+<div class="line"><span class="num">289</span><span class="code">| `requires-more` | PR needs changes — list exactly what must change |</span></div>
+<div class="line"><span class="num">290</span><span class="code"> </span></div>
+<div class="line"><span class="num">291</span><span class="code">&gt; **CRITICAL:** Any security issue, any potential bug, or any blocking performance issue (N+1, unbounded query) **must** result in `requires-more`, even if all other checks pass. Do not apply `initial-approval` with bugs or security issues as notes — they are always required changes.</span></div>
+<div class="line"><span class="num">292</span><span class="code"> </span></div>
+<div class="line"><span class="num">293</span><span class="code">Post the comment, apply the label, and remove the opposite label:</span></div>
+<div class="line same"><span class="num">294</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">295</span><span class="code">bash scripts/add_comment.sh &lt;pr_number&gt; &quot;&lt;body&gt;&quot;</span></div>
+<div class="line"><span class="num">296</span><span class="code">bash scripts/labels.sh &lt;pr_number&gt; add initial-approval</span></div>
+<div class="line"><span class="num">297</span><span class="code">bash scripts/labels.sh &lt;pr_number&gt; remove requires-more</span></div>
+<div class="line same"><span class="num">298</span><span class="code">```</span></div>
+<div class="line"><span class="num">299</span><span class="code">or</span></div>
+<div class="line same"><span class="num">300</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">301</span><span class="code">bash scripts/add_comment.sh &lt;pr_number&gt; &quot;&lt;body&gt;&quot;</span></div>
+<div class="line"><span class="num">302</span><span class="code">bash scripts/labels.sh &lt;pr_number&gt; add requires-more</span></div>
+<div class="line"><span class="num">303</span><span class="code">bash scripts/labels.sh &lt;pr_number&gt; remove initial-approval</span></div>
+<div class="line same"><span class="num">304</span><span class="code">```</span></div>
+<div class="line"><span class="num">305</span><span class="code"> </span></div>
+<div class="line"><span class="num">306</span><span class="code">&gt; **CRITICAL:** A PR must never have both `initial-approval` and `requires-more` at the same time. Whenever you add one, always remove the other — even if the other label wasn&#x27;t set by you.</span></div>
+<div class="line"><span class="num">307</span><span class="code"> </span></div>
+<div class="line"><span class="num">308</span><span class="code">## Common Mistakes</span></div>
+<div class="line"><span class="num">309</span><span class="code"> </span></div>
+<div class="line"><span class="num">310</span><span class="code">- [ ] Checking template compliance for team members — skip for team members</span></div>
+<div class="line"><span class="num">311</span><span class="code">- [ ] Being vague about required changes — always list exactly what needs to change and why</span></div>
+<div class="line"><span class="num">312</span><span class="code">- [ ] Approving a PR that changes behavior documented as intentional — always check the docs when a PR modifies existing behavior; if the docs describe it as by design, flag it as `requires-more`</span></div>
+<div class="line"><span class="num">313</span><span class="code">- [ ] Closing a PR without a clear explanation</span></div>
+<div class="line"><span class="num">314</span><span class="code">- [ ] Forgetting the docs-ui test requirement for `www/packages/docs-ui/` changes</span></div>
+<div class="line"><span class="num">315</span><span class="code">- [ ] Skipping the integration test check for API route changes in `packages/medusa/src/api/`</span></div>
+<div class="line"><span class="num">316</span><span class="code">- [ ] Not fetching PR details when they weren&#x27;t passed as arguments</span></div>
+<div class="line"><span class="num">317</span><span class="code">- [ ] Skipping security analysis for team member PRs — security analysis applies to ALL PRs</span></div>
+<div class="line"><span class="num">318</span><span class="code">- [ ] Skipping performance analysis — always check for N+1 queries and unbounded queries</span></div>
+<div class="line"><span class="num">319</span><span class="code">- [ ] Applying `initial-approval` when a confirmed security or blocking performance issue was found</span></div>
+<div class="line"><span class="num">320</span><span class="code">- [ ] Flagging style/code smell as bugs — only flag correctness/runtime issues in the Potential Bugs section</span></div>
+<div class="line"><span class="num">321</span><span class="code">- [ ] Omitting the code snippet when flagging a bug, security issue, or performance issue — always quote the relevant code</span></div>
+<div class="line"><span class="num">322</span><span class="code">- [ ] Flagging issues without reading the full file — always read the entire file before raising a concern to ensure it isn&#x27;t already handled elsewhere</span></div>
+<div class="line"><span class="num">323</span><span class="code">- [ ] Flagging issues in removed (`-`) or unchanged context lines — only flag issues in the new added (`+`) lines of the diff</span></div>
+<div class="line"><span class="num">324</span><span class="code">- [ ] Requesting a change that the PR already makes — verify the current state of the code, not the old state</span></div>
+<div class="line"><span class="num">325</span><span class="code">- [ ] Not mentioning the PR author in the review comment — always `@mention` the author</span></div>
+<div class="line"><span class="num">326</span><span class="code">- [ ] Leaving both `initial-approval` and `requires-more` on a PR — always remove the opposite label when adding one</span></div>
+<div class="line"><span class="num">327</span><span class="code">- [ ] Skipping the duplicate PR check — always check for other open PRs linked to the same issue</span></div>
+<div class="line"><span class="num">328</span><span class="code">- [ ] Blocking or closing a PR solely because a duplicate was found — flag it as an informational note only</span></div>
+<div class="line"><span class="num">329</span><span class="code"> </span></div>
+<div class="line"><span class="num">330</span><span class="code">## Reference Files</span></div>
+<div class="line"><span class="num">331</span><span class="code"> </span></div>
+<div class="line same"><span class="num">332</span><span class="code">```</span></div>
+<div class="line"><span class="num">333</span><span class="code">reference/conventions.md           - Medusa coding conventions to verify</span></div>
+<div class="line"><span class="num">334</span><span class="code">reference/contribution-types.md    - How to verify code, docs, and admin translation contributions</span></div>
+<div class="line"><span class="num">335</span><span class="code">reference/comment-guidelines.md    - Comment writing rules and templates</span></div>
+<div class="line same"><span class="num">336</span><span class="code">```</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

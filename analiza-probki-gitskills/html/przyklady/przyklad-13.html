@@ -1,0 +1,521 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go · TypeScript</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Go · TypeScript</h1><div class="repo"><strong>zickrian/Greybeard</strong><br>Liczba skilli w repozytorium: <strong>29</strong> w pełnym zbiorze GitSkills; <strong>2</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · go</strong><div class="path">skills/super-code/go/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: go</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: &quot;Language-specific super-code guidelines for go.&quot;</span></div>
+<div class="line same"><span class="num">4</span><span class="code">risk: safe</span></div>
+<div class="line same"><span class="num">5</span><span class="code">source: community</span></div>
+<div class="line same"><span class="num">6</span><span class="code">date_added: &quot;2026-06-16&quot;</span></div>
+<div class="line same"><span class="num">7</span><span class="code">---</span></div>
+<div class="line"><span class="num">8</span><span class="code"># Go: Idiomatic Efficiency Reference</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line same"><span class="num">10</span><span class="code">## Table of Contents</span></div>
+<div class="line"><span class="num">11</span><span class="code">1. [Error Handling](#errors)</span></div>
+<div class="line"><span class="num">12</span><span class="code">2. [Slices &amp; Maps](#slices)</span></div>
+<div class="line"><span class="num">13</span><span class="code">3. [Goroutines &amp; Channels](#concurrency)</span></div>
+<div class="line"><span class="num">14</span><span class="code">4. [Structs &amp; Interfaces](#structs)</span></div>
+<div class="line"><span class="num">15</span><span class="code">5. [Functions &amp; Closures](#functions)</span></div>
+<div class="line"><span class="num">16</span><span class="code">6. [Anti-patterns specific to Go](#antipatterns)</span></div>
+<div class="line"><span class="num">17</span><span class="code"> </span></div>
+<div class="line same"><span class="num">18</span><span class="code">---</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line"><span class="num">20</span><span class="code">## 1. Error Handling {#errors}</span></div>
+<div class="line"><span class="num">21</span><span class="code"> </span></div>
+<div class="line"><span class="num">22</span><span class="code">```go</span></div>
+<div class="line"><span class="num">23</span><span class="code">// ❌ Ignoring errors</span></div>
+<div class="line"><span class="num">24</span><span class="code">result, _ := os.Open(path)</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line"><span class="num">26</span><span class="code">// ✅ — always handle; only use _ when error is provably irrelevant</span></div>
+<div class="line"><span class="num">27</span><span class="code">result, err := os.Open(path)</span></div>
+<div class="line"><span class="num">28</span><span class="code">if err != nil {</span></div>
+<div class="line"><span class="num">29</span><span class="code">    return fmt.Errorf(&quot;open %s: %w&quot;, path, err)</span></div>
+<div class="line same"><span class="num">30</span><span class="code">}</span></div>
+<div class="line same"><span class="num">31</span><span class="code">```</span></div>
+<div class="line"><span class="num">32</span><span class="code"> </span></div>
+<div class="line"><span class="num">33</span><span class="code">```go</span></div>
+<div class="line"><span class="num">34</span><span class="code">// ❌ Redundant error variable</span></div>
+<div class="line"><span class="num">35</span><span class="code">err := doA()</span></div>
+<div class="line"><span class="num">36</span><span class="code">if err != nil { return err }</span></div>
+<div class="line"><span class="num">37</span><span class="code">err = doB()</span></div>
+<div class="line"><span class="num">38</span><span class="code">if err != nil { return err }</span></div>
+<div class="line"><span class="num">39</span><span class="code"> </span></div>
+<div class="line"><span class="num">40</span><span class="code">// ✅ — each :=/:  is fine; this is idiomatic Go. Don&#x27;t try to &quot;fix&quot; it.</span></div>
+<div class="line"><span class="num">41</span><span class="code">// What you CAN simplify: collapsing to one-liners where the if body is a single return</span></div>
+<div class="line"><span class="num">42</span><span class="code">if err := doA(); err != nil { return err }</span></div>
+<div class="line"><span class="num">43</span><span class="code">if err := doB(); err != nil { return err }</span></div>
+<div class="line same"><span class="num">44</span><span class="code">```</span></div>
+<div class="line"><span class="num">45</span><span class="code"> </span></div>
+<div class="line"><span class="num">46</span><span class="code">```go</span></div>
+<div class="line"><span class="num">47</span><span class="code">// ❌ Custom error type with no added value</span></div>
+<div class="line"><span class="num">48</span><span class="code">type MyError struct{ msg string }</span></div>
+<div class="line"><span class="num">49</span><span class="code">func (e MyError) Error() string { return e.msg }</span></div>
+<div class="line"><span class="num">50</span><span class="code"> </span></div>
+<div class="line"><span class="num">51</span><span class="code">// ✅ — use errors.New or fmt.Errorf unless callers need to inspect type</span></div>
+<div class="line"><span class="num">52</span><span class="code">var ErrNotFound = errors.New(&quot;not found&quot;)</span></div>
+<div class="line"><span class="num">53</span><span class="code">return fmt.Errorf(&quot;lookup %q: %w&quot;, key, ErrNotFound)</span></div>
+<div class="line same"><span class="num">54</span><span class="code">```</span></div>
+<div class="line"><span class="num">55</span><span class="code"> </span></div>
+<div class="line"><span class="num">56</span><span class="code">**Wrap errors with `%w` (not `%v`) so callers can use `errors.Is` / `errors.As`.**</span></div>
+<div class="line"><span class="num">57</span><span class="code"> </span></div>
+<div class="line same"><span class="num">58</span><span class="code">---</span></div>
+<div class="line"><span class="num">59</span><span class="code"> </span></div>
+<div class="line"><span class="num">60</span><span class="code">## 2. Slices &amp; Maps {#slices}</span></div>
+<div class="line"><span class="num">61</span><span class="code"> </span></div>
+<div class="line"><span class="num">62</span><span class="code">```go</span></div>
+<div class="line"><span class="num">63</span><span class="code">// ❌ Growing a slice without pre-allocation when size is known</span></div>
+<div class="line"><span class="num">64</span><span class="code">var result []string</span></div>
+<div class="line"><span class="num">65</span><span class="code">for _, item := range items {</span></div>
+<div class="line"><span class="num">66</span><span class="code">    result = append(result, item.Name)</span></div>
+<div class="line same"><span class="num">67</span><span class="code">}</span></div>
+<div class="line"><span class="num">68</span><span class="code"> </span></div>
+<div class="line same"><span class="num">69</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">70</span><span class="code">result := make([]string, 0, len(items))</span></div>
+<div class="line"><span class="num">71</span><span class="code">for _, item := range items {</span></div>
+<div class="line"><span class="num">72</span><span class="code">    result = append(result, item.Name)</span></div>
+<div class="line same"><span class="num">73</span><span class="code">}</span></div>
+<div class="line same"><span class="num">74</span><span class="code">```</span></div>
+<div class="line"><span class="num">75</span><span class="code"> </span></div>
+<div class="line"><span class="num">76</span><span class="code">```go</span></div>
+<div class="line"><span class="num">77</span><span class="code">// ❌ Manual existence check before map write</span></div>
+<div class="line"><span class="num">78</span><span class="code">if _, ok := m[key]; !ok {</span></div>
+<div class="line"><span class="num">79</span><span class="code">    m[key] = []string{}</span></div>
+<div class="line same"><span class="num">80</span><span class="code">}</span></div>
+<div class="line"><span class="num">81</span><span class="code">m[key] = append(m[key], value)</span></div>
+<div class="line"><span class="num">82</span><span class="code"> </span></div>
+<div class="line"><span class="num">83</span><span class="code">// ✅ — append to nil slice is valid Go</span></div>
+<div class="line"><span class="num">84</span><span class="code">m[key] = append(m[key], value)</span></div>
+<div class="line same"><span class="num">85</span><span class="code">```</span></div>
+<div class="line"><span class="num">86</span><span class="code"> </span></div>
+<div class="line"><span class="num">87</span><span class="code">```go</span></div>
+<div class="line"><span class="num">88</span><span class="code">// ❌ Copying a map by assignment (copies reference)</span></div>
+<div class="line"><span class="num">89</span><span class="code">copy := original</span></div>
+<div class="line"><span class="num">90</span><span class="code"> </span></div>
+<div class="line same"><span class="num">91</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">92</span><span class="code">copy := make(map[K]V, len(original))</span></div>
+<div class="line"><span class="num">93</span><span class="code">for k, v := range original { copy[k] = v }</span></div>
+<div class="line same"><span class="num">94</span><span class="code">```</span></div>
+<div class="line"><span class="num">95</span><span class="code"> </span></div>
+<div class="line same"><span class="num">96</span><span class="code">---</span></div>
+<div class="line"><span class="num">97</span><span class="code"> </span></div>
+<div class="line"><span class="num">98</span><span class="code">## 3. Goroutines &amp; Channels {#concurrency}</span></div>
+<div class="line"><span class="num">99</span><span class="code"> </span></div>
+<div class="line"><span class="num">100</span><span class="code">```go</span></div>
+<div class="line"><span class="num">101</span><span class="code">// ❌ Fire-and-forget goroutine with no lifecycle</span></div>
+<div class="line"><span class="num">102</span><span class="code">go doWork()</span></div>
+<div class="line"><span class="num">103</span><span class="code"> </span></div>
+<div class="line"><span class="num">104</span><span class="code">// ✅ — use errgroup or WaitGroup to track completion</span></div>
+<div class="line"><span class="num">105</span><span class="code">var wg sync.WaitGroup</span></div>
+<div class="line"><span class="num">106</span><span class="code">wg.Add(1)</span></div>
+<div class="line"><span class="num">107</span><span class="code">go func() {</span></div>
+<div class="line"><span class="num">108</span><span class="code">    defer wg.Done()</span></div>
+<div class="line"><span class="num">109</span><span class="code">    doWork()</span></div>
+<div class="line"><span class="num">110</span><span class="code">}()</span></div>
+<div class="line"><span class="num">111</span><span class="code">wg.Wait()</span></div>
+<div class="line same"><span class="num">112</span><span class="code">```</span></div>
+<div class="line"><span class="num">113</span><span class="code"> </span></div>
+<div class="line"><span class="num">114</span><span class="code">```go</span></div>
+<div class="line"><span class="num">115</span><span class="code">// ❌ Unbuffered channel causing unnecessary goroutine block</span></div>
+<div class="line"><span class="num">116</span><span class="code">ch := make(chan Result)</span></div>
+<div class="line"><span class="num">117</span><span class="code">go func() { ch &lt;- compute() }()</span></div>
+<div class="line"><span class="num">118</span><span class="code">result := &lt;-ch</span></div>
+<div class="line"><span class="num">119</span><span class="code"> </span></div>
+<div class="line"><span class="num">120</span><span class="code">// ✅ — for single-result, buffered channel avoids goroutine leak if receiver exits early</span></div>
+<div class="line"><span class="num">121</span><span class="code">ch := make(chan Result, 1)</span></div>
+<div class="line"><span class="num">122</span><span class="code">go func() { ch &lt;- compute() }()</span></div>
+<div class="line"><span class="num">123</span><span class="code">result := &lt;-ch</span></div>
+<div class="line same"><span class="num">124</span><span class="code">```</span></div>
+<div class="line"><span class="num">125</span><span class="code"> </span></div>
+<div class="line"><span class="num">126</span><span class="code">```go</span></div>
+<div class="line"><span class="num">127</span><span class="code">// ❌ select with a busy-wait default</span></div>
+<div class="line"><span class="num">128</span><span class="code">for {</span></div>
+<div class="line"><span class="num">129</span><span class="code">    select {</span></div>
+<div class="line"><span class="num">130</span><span class="code">    case v := &lt;-ch:</span></div>
+<div class="line"><span class="num">131</span><span class="code">        process(v)</span></div>
+<div class="line"><span class="num">132</span><span class="code">    default:</span></div>
+<div class="line"><span class="num">133</span><span class="code">        // spin</span></div>
+<div class="line same"><span class="num">134</span><span class="code">    }</span></div>
+<div class="line same"><span class="num">135</span><span class="code">}</span></div>
+<div class="line"><span class="num">136</span><span class="code"> </span></div>
+<div class="line"><span class="num">137</span><span class="code">// ✅ — blocking select unless you genuinely need non-blocking</span></div>
+<div class="line"><span class="num">138</span><span class="code">for v := range ch {</span></div>
+<div class="line"><span class="num">139</span><span class="code">    process(v)</span></div>
+<div class="line same"><span class="num">140</span><span class="code">}</span></div>
+<div class="line same"><span class="num">141</span><span class="code">```</span></div>
+<div class="line"><span class="num">142</span><span class="code"> </span></div>
+<div class="line"><span class="num">143</span><span class="code">**Use `golang.org/x/sync/errgroup` for fan-out with error collection.**</span></div>
+<div class="line"><span class="num">144</span><span class="code"> </span></div>
+<div class="line same"><span class="num">145</span><span class="code">---</span></div>
+<div class="line"><span class="num">146</span><span class="code"> </span></div>
+<div class="line"><span class="num">147</span><span class="code">## 4. Structs &amp; Interfaces {#structs}</span></div>
+<div class="line"><span class="num">148</span><span class="code"> </span></div>
+<div class="line"><span class="num">149</span><span class="code">```go</span></div>
+<div class="line"><span class="num">150</span><span class="code">// ❌ Large interface</span></div>
+<div class="line"><span class="num">151</span><span class="code">type Storage interface {</span></div>
+<div class="line"><span class="num">152</span><span class="code">    Get(key string) ([]byte, error)</span></div>
+<div class="line"><span class="num">153</span><span class="code">    Set(key string, val []byte) error</span></div>
+<div class="line"><span class="num">154</span><span class="code">    Delete(key string) error</span></div>
+<div class="line"><span class="num">155</span><span class="code">    List(prefix string) ([]string, error)</span></div>
+<div class="line"><span class="num">156</span><span class="code">    // ... 10 more methods</span></div>
+<div class="line same"><span class="num">157</span><span class="code">}</span></div>
+<div class="line"><span class="num">158</span><span class="code"> </span></div>
+<div class="line"><span class="num">159</span><span class="code">// ✅ — small, composable interfaces</span></div>
+<div class="line"><span class="num">160</span><span class="code">type Getter interface { Get(key string) ([]byte, error) }</span></div>
+<div class="line"><span class="num">161</span><span class="code">type Setter interface { Set(key string, val []byte) error }</span></div>
+<div class="line"><span class="num">162</span><span class="code">type Storage interface { Getter; Setter }</span></div>
+<div class="line same"><span class="num">163</span><span class="code">```</span></div>
+<div class="line"><span class="num">164</span><span class="code"> </span></div>
+<div class="line"><span class="num">165</span><span class="code">```go</span></div>
+<div class="line"><span class="num">166</span><span class="code">// ✅ Accept interfaces, return structs (idiomatic Go).</span></div>
+<div class="line"><span class="num">167</span><span class="code">//    Returning the concrete type lets callers use all its methods and</span></div>
+<div class="line"><span class="num">168</span><span class="code">//    keeps the constructor honest about what it builds.</span></div>
+<div class="line"><span class="num">169</span><span class="code">func NewStore() *RedisStore { return &amp;RedisStore{...} }</span></div>
+<div class="line"><span class="num">170</span><span class="code"> </span></div>
+<div class="line"><span class="num">171</span><span class="code">// Let the CONSUMER define the narrow interface it needs:</span></div>
+<div class="line"><span class="num">172</span><span class="code">func Handler(s Storage) { ... } // Storage declared where it&#x27;s used</span></div>
+<div class="line same"><span class="num">173</span><span class="code">```</span></div>
+<div class="line"><span class="num">174</span><span class="code"> </span></div>
+<div class="line"><span class="num">175</span><span class="code">```go</span></div>
+<div class="line"><span class="num">176</span><span class="code">// ❌ Pointer receiver for tiny value types</span></div>
+<div class="line"><span class="num">177</span><span class="code">func (p *Point) X() float64 { return p.x }</span></div>
+<div class="line"><span class="num">178</span><span class="code"> </span></div>
+<div class="line"><span class="num">179</span><span class="code">// ✅ — value receiver for small immutable types</span></div>
+<div class="line"><span class="num">180</span><span class="code">func (p Point) X() float64 { return p.x }</span></div>
+<div class="line same"><span class="num">181</span><span class="code">```</span></div>
+<div class="line"><span class="num">182</span><span class="code"> </span></div>
+<div class="line"><span class="num">183</span><span class="code">**Rule: pointer receiver when method mutates state OR struct is large (&gt;3 fields of non-trivial size). Value receiver otherwise.**</span></div>
+<div class="line"><span class="num">184</span><span class="code"> </span></div>
+<div class="line same"><span class="num">185</span><span class="code">---</span></div>
+<div class="line"><span class="num">186</span><span class="code"> </span></div>
+<div class="line"><span class="num">187</span><span class="code">## 5. Functions &amp; Closures {#functions}</span></div>
+<div class="line"><span class="num">188</span><span class="code"> </span></div>
+<div class="line"><span class="num">189</span><span class="code">```go</span></div>
+<div class="line"><span class="num">190</span><span class="code">// ❌ Named return values used just to avoid a variable declaration</span></div>
+<div class="line"><span class="num">191</span><span class="code">func divide(a, b float64) (result float64, err error) {</span></div>
+<div class="line"><span class="num">192</span><span class="code">    result = a / b</span></div>
+<div class="line"><span class="num">193</span><span class="code">    return</span></div>
+<div class="line same"><span class="num">194</span><span class="code">}</span></div>
+<div class="line"><span class="num">195</span><span class="code"> </span></div>
+<div class="line"><span class="num">196</span><span class="code">// ✅ — named returns are worth it only for deferred mutation or documentation</span></div>
+<div class="line"><span class="num">197</span><span class="code">func divide(a, b float64) (float64, error) {</span></div>
+<div class="line"><span class="num">198</span><span class="code">    if b == 0 { return 0, errors.New(&quot;division by zero&quot;) }</span></div>
+<div class="line"><span class="num">199</span><span class="code">    return a / b, nil</span></div>
+<div class="line same"><span class="num">200</span><span class="code">}</span></div>
+<div class="line same"><span class="num">201</span><span class="code">```</span></div>
+<div class="line"><span class="num">202</span><span class="code"> </span></div>
+<div class="line"><span class="num">203</span><span class="code">```go</span></div>
+<div class="line"><span class="num">204</span><span class="code">// ❌ Closure capturing loop variable (classic Go bug, fixed in Go 1.22+)</span></div>
+<div class="line"><span class="num">205</span><span class="code">// Pre-1.22: each goroutine captures the same i</span></div>
+<div class="line"><span class="num">206</span><span class="code">for i := 0; i &lt; n; i++ {</span></div>
+<div class="line"><span class="num">207</span><span class="code">    go func() { use(i) }()</span></div>
+<div class="line same"><span class="num">208</span><span class="code">}</span></div>
+<div class="line"><span class="num">209</span><span class="code"> </span></div>
+<div class="line"><span class="num">210</span><span class="code">// ✅ (Go &lt;1.22 — pass as parameter)</span></div>
+<div class="line"><span class="num">211</span><span class="code">for i := 0; i &lt; n; i++ {</span></div>
+<div class="line"><span class="num">212</span><span class="code">    go func(i int) { use(i) }(i)</span></div>
+<div class="line same"><span class="num">213</span><span class="code">}</span></div>
+<div class="line"><span class="num">214</span><span class="code">// Go 1.22+: loop variable scoped per iteration, so the original is safe</span></div>
+<div class="line same"><span class="num">215</span><span class="code">```</span></div>
+<div class="line"><span class="num">216</span><span class="code"> </span></div>
+<div class="line same"><span class="num">217</span><span class="code">---</span></div>
+<div class="line"><span class="num">218</span><span class="code"> </span></div>
+<div class="line"><span class="num">219</span><span class="code">## 6. Anti-patterns specific to Go {#antipatterns}</span></div>
+<div class="line"><span class="num">220</span><span class="code"> </span></div>
+<div class="line same"><span class="num">221</span><span class="code">| Anti-pattern | Preferred |</span></div>
+<div class="line same"><span class="num">222</span><span class="code">|---|---|</span></div>
+<div class="line"><span class="num">223</span><span class="code">| `if err != nil { return err }` repeated 5+ times | acceptable — it&#x27;s idiomatic Go |</span></div>
+<div class="line"><span class="num">224</span><span class="code">| `panic` for expected errors | `return err` |</span></div>
+<div class="line"><span class="num">225</span><span class="code">| `init()` with side effects | explicit initialization in `main` or constructors |</span></div>
+<div class="line"><span class="num">226</span><span class="code">| `interface{}` / `any` without generics | use generics (Go 1.18+) or typed interfaces |</span></div>
+<div class="line"><span class="num">227</span><span class="code">| Mutex field not adjacent to the data it protects | put `mu` directly above the field it guards |</span></div>
+<div class="line"><span class="num">228</span><span class="code">| Channel of channels | usually a sign of over-engineering; redesign |</span></div>
+<div class="line"><span class="num">229</span><span class="code">| `time.Sleep` in tests | use `testing` hooks or channels for synchronization |</span></div>
+<div class="line"><span class="num">230</span><span class="code">| Exported types with unexported fields (when fields are the whole point) | `record`-style structs with all-exported fields |</span></div>
+<div class="line"><span class="num">231</span><span class="code">| `log.Fatal` outside `main` | return errors up the stack |</span></div>
+<div class="line"><span class="num">232</span><span class="code"> </span></div>
+<div class="line"><span class="num">233</span><span class="code"> </span></div>
+<div class="line same"><span class="num">234</span><span class="code">## Limitations</span></div>
+<div class="line same"><span class="num">235</span><span class="code">- These are language-specific guidelines and do not cover overall architectural decisions.</span></div>
+<div class="line same"><span class="num">236</span><span class="code">- Over-compression might reduce readability; apply judgement.</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · typescript</strong><div class="path">skills/super-code/typescript/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: typescript</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: &quot;Language-specific super-code guidelines for typescript.&quot;</span></div>
+<div class="line same"><span class="num">4</span><span class="code">risk: safe</span></div>
+<div class="line same"><span class="num">5</span><span class="code">source: community</span></div>
+<div class="line same"><span class="num">6</span><span class="code">date_added: &quot;2026-06-16&quot;</span></div>
+<div class="line same"><span class="num">7</span><span class="code">---</span></div>
+<div class="line"><span class="num">8</span><span class="code"># TypeScript / JavaScript: Idiomatic Efficiency Reference</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line same"><span class="num">10</span><span class="code">## Table of Contents</span></div>
+<div class="line"><span class="num">11</span><span class="code">1. [Array &amp; Object Operations](#arrays)</span></div>
+<div class="line"><span class="num">12</span><span class="code">2. [Destructuring &amp; Spread](#destructuring)</span></div>
+<div class="line"><span class="num">13</span><span class="code">3. [Async / Promises](#async)</span></div>
+<div class="line"><span class="num">14</span><span class="code">4. [Functions &amp; Closures](#functions)</span></div>
+<div class="line"><span class="num">15</span><span class="code">5. [TypeScript Types](#types)</span></div>
+<div class="line"><span class="num">16</span><span class="code">6. [React (if applicable)](#react)</span></div>
+<div class="line"><span class="num">17</span><span class="code">7. [Anti-patterns specific to TS/JS](#antipatterns)</span></div>
+<div class="line"><span class="num">18</span><span class="code"> </span></div>
+<div class="line same"><span class="num">19</span><span class="code">---</span></div>
+<div class="line"><span class="num">20</span><span class="code"> </span></div>
+<div class="line"><span class="num">21</span><span class="code">## 1. Array &amp; Object Operations {#arrays}</span></div>
+<div class="line"><span class="num">22</span><span class="code"> </span></div>
+<div class="line"><span class="num">23</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">24</span><span class="code">// ❌ Imperative push loop</span></div>
+<div class="line"><span class="num">25</span><span class="code">const result: string[] = []</span></div>
+<div class="line"><span class="num">26</span><span class="code">for (const item of items) {</span></div>
+<div class="line"><span class="num">27</span><span class="code">    if (item.active) result.push(item.name.toUpperCase())</span></div>
+<div class="line same"><span class="num">28</span><span class="code">}</span></div>
+<div class="line"><span class="num">29</span><span class="code"> </span></div>
+<div class="line same"><span class="num">30</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">31</span><span class="code">const result = items.filter(i =&gt; i.active).map(i =&gt; i.name.toUpperCase())</span></div>
+<div class="line same"><span class="num">32</span><span class="code">```</span></div>
+<div class="line"><span class="num">33</span><span class="code"> </span></div>
+<div class="line"><span class="num">34</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">35</span><span class="code">// ❌ Manual reduce for sum</span></div>
+<div class="line"><span class="num">36</span><span class="code">let total = 0</span></div>
+<div class="line"><span class="num">37</span><span class="code">for (const o of orders) total += o.amount</span></div>
+<div class="line"><span class="num">38</span><span class="code"> </span></div>
+<div class="line same"><span class="num">39</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">40</span><span class="code">const total = orders.reduce((sum, o) =&gt; sum + o.amount, 0)</span></div>
+<div class="line same"><span class="num">41</span><span class="code">```</span></div>
+<div class="line"><span class="num">42</span><span class="code"> </span></div>
+<div class="line"><span class="num">43</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">44</span><span class="code">// ❌ Manual object copy + override</span></div>
+<div class="line"><span class="num">45</span><span class="code">const updated = Object.assign({}, user)</span></div>
+<div class="line"><span class="num">46</span><span class="code">updated.name = &quot;Alice&quot;</span></div>
+<div class="line"><span class="num">47</span><span class="code"> </span></div>
+<div class="line same"><span class="num">48</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">49</span><span class="code">const updated = { ...user, name: &quot;Alice&quot; }</span></div>
+<div class="line same"><span class="num">50</span><span class="code">```</span></div>
+<div class="line"><span class="num">51</span><span class="code"> </span></div>
+<div class="line"><span class="num">52</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">53</span><span class="code">// ❌ Existence check before property access</span></div>
+<div class="line"><span class="num">54</span><span class="code">const city = user.address ? user.address.city : undefined</span></div>
+<div class="line"><span class="num">55</span><span class="code"> </span></div>
+<div class="line same"><span class="num">56</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">57</span><span class="code">const city = user.address?.city</span></div>
+<div class="line same"><span class="num">58</span><span class="code">```</span></div>
+<div class="line"><span class="num">59</span><span class="code"> </span></div>
+<div class="line same"><span class="num">60</span><span class="code">---</span></div>
+<div class="line"><span class="num">61</span><span class="code"> </span></div>
+<div class="line"><span class="num">62</span><span class="code">## 2. Destructuring &amp; Spread {#destructuring}</span></div>
+<div class="line"><span class="num">63</span><span class="code"> </span></div>
+<div class="line"><span class="num">64</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">65</span><span class="code">// ❌ Separate variable assignments</span></div>
+<div class="line"><span class="num">66</span><span class="code">const name = user.name</span></div>
+<div class="line"><span class="num">67</span><span class="code">const age = user.age</span></div>
+<div class="line"><span class="num">68</span><span class="code"> </span></div>
+<div class="line same"><span class="num">69</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">70</span><span class="code">const { name, age } = user</span></div>
+<div class="line same"><span class="num">71</span><span class="code">```</span></div>
+<div class="line"><span class="num">72</span><span class="code"> </span></div>
+<div class="line"><span class="num">73</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">74</span><span class="code">// ❌ Index access for array elements</span></div>
+<div class="line"><span class="num">75</span><span class="code">const first = arr[0]</span></div>
+<div class="line"><span class="num">76</span><span class="code">const second = arr[1]</span></div>
+<div class="line"><span class="num">77</span><span class="code"> </span></div>
+<div class="line same"><span class="num">78</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">79</span><span class="code">const [first, second] = arr</span></div>
+<div class="line same"><span class="num">80</span><span class="code">```</span></div>
+<div class="line"><span class="num">81</span><span class="code"> </span></div>
+<div class="line"><span class="num">82</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">83</span><span class="code">// ❌ Merging arrays with concat</span></div>
+<div class="line"><span class="num">84</span><span class="code">const merged = a.concat(b).concat(c)</span></div>
+<div class="line"><span class="num">85</span><span class="code"> </span></div>
+<div class="line same"><span class="num">86</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">87</span><span class="code">const merged = [...a, ...b, ...c]</span></div>
+<div class="line same"><span class="num">88</span><span class="code">```</span></div>
+<div class="line"><span class="num">89</span><span class="code"> </span></div>
+<div class="line"><span class="num">90</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">91</span><span class="code">// ❌ Omitting a key by delete (mutates)</span></div>
+<div class="line"><span class="num">92</span><span class="code">const copy = { ...obj }</span></div>
+<div class="line"><span class="num">93</span><span class="code">delete copy.password</span></div>
+<div class="line"><span class="num">94</span><span class="code"> </span></div>
+<div class="line"><span class="num">95</span><span class="code">// ✅ — destructure to omit</span></div>
+<div class="line"><span class="num">96</span><span class="code">const { password, ...safe } = obj</span></div>
+<div class="line same"><span class="num">97</span><span class="code">```</span></div>
+<div class="line"><span class="num">98</span><span class="code"> </span></div>
+<div class="line same"><span class="num">99</span><span class="code">---</span></div>
+<div class="line"><span class="num">100</span><span class="code"> </span></div>
+<div class="line"><span class="num">101</span><span class="code">## 3. Async / Promises {#async}</span></div>
+<div class="line"><span class="num">102</span><span class="code"> </span></div>
+<div class="line"><span class="num">103</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">104</span><span class="code">// ❌ Promise chain when async/await is cleaner</span></div>
+<div class="line"><span class="num">105</span><span class="code">fetchUser(id)</span></div>
+<div class="line"><span class="num">106</span><span class="code">    .then(user =&gt; fetchOrders(user.id))</span></div>
+<div class="line"><span class="num">107</span><span class="code">    .then(orders =&gt; process(orders))</span></div>
+<div class="line"><span class="num">108</span><span class="code">    .catch(handleError)</span></div>
+<div class="line"><span class="num">109</span><span class="code"> </span></div>
+<div class="line same"><span class="num">110</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">111</span><span class="code">try {</span></div>
+<div class="line"><span class="num">112</span><span class="code">    const user = await fetchUser(id)</span></div>
+<div class="line"><span class="num">113</span><span class="code">    const orders = await fetchOrders(user.id)</span></div>
+<div class="line"><span class="num">114</span><span class="code">    process(orders)</span></div>
+<div class="line"><span class="num">115</span><span class="code">} catch (e) {</span></div>
+<div class="line"><span class="num">116</span><span class="code">    handleError(e)</span></div>
+<div class="line same"><span class="num">117</span><span class="code">}</span></div>
+<div class="line same"><span class="num">118</span><span class="code">```</span></div>
+<div class="line"><span class="num">119</span><span class="code"> </span></div>
+<div class="line"><span class="num">120</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">121</span><span class="code">// ❌ Sequential awaits for independent operations</span></div>
+<div class="line"><span class="num">122</span><span class="code">const user = await fetchUser(id)</span></div>
+<div class="line"><span class="num">123</span><span class="code">const config = await fetchConfig()</span></div>
+<div class="line"><span class="num">124</span><span class="code"> </span></div>
+<div class="line"><span class="num">125</span><span class="code">// ✅ — run in parallel</span></div>
+<div class="line"><span class="num">126</span><span class="code">const [user, config] = await Promise.all([fetchUser(id), fetchConfig()])</span></div>
+<div class="line same"><span class="num">127</span><span class="code">```</span></div>
+<div class="line"><span class="num">128</span><span class="code"> </span></div>
+<div class="line"><span class="num">129</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">130</span><span class="code">// ❌ Wrapping already-async function in new Promise</span></div>
+<div class="line"><span class="num">131</span><span class="code">const result = await new Promise((resolve) =&gt; {</span></div>
+<div class="line"><span class="num">132</span><span class="code">    someAsyncFn().then(resolve)</span></div>
+<div class="line"><span class="num">133</span><span class="code">})</span></div>
+<div class="line"><span class="num">134</span><span class="code"> </span></div>
+<div class="line same"><span class="num">135</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">136</span><span class="code">const result = await someAsyncFn()</span></div>
+<div class="line same"><span class="num">137</span><span class="code">```</span></div>
+<div class="line"><span class="num">138</span><span class="code"> </span></div>
+<div class="line"><span class="num">139</span><span class="code">**Don&#x27;t `await` inside a `.map()` without `Promise.all` — it sequences what should be parallel.**</span></div>
+<div class="line"><span class="num">140</span><span class="code"> </span></div>
+<div class="line same"><span class="num">141</span><span class="code">---</span></div>
+<div class="line"><span class="num">142</span><span class="code"> </span></div>
+<div class="line"><span class="num">143</span><span class="code">## 4. Functions &amp; Closures {#functions}</span></div>
+<div class="line"><span class="num">144</span><span class="code"> </span></div>
+<div class="line"><span class="num">145</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">146</span><span class="code">// ❌ Arrow function with unnecessary block body</span></div>
+<div class="line"><span class="num">147</span><span class="code">const double = (x: number) =&gt; { return x * 2 }</span></div>
+<div class="line"><span class="num">148</span><span class="code"> </span></div>
+<div class="line same"><span class="num">149</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">150</span><span class="code">const double = (x: number) =&gt; x * 2</span></div>
+<div class="line same"><span class="num">151</span><span class="code">```</span></div>
+<div class="line"><span class="num">152</span><span class="code"> </span></div>
+<div class="line"><span class="num">153</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">154</span><span class="code">// ❌ Default parameter with if-guard</span></div>
+<div class="line"><span class="num">155</span><span class="code">function greet(name?: string) {</span></div>
+<div class="line"><span class="num">156</span><span class="code">    if (!name) name = &quot;World&quot;</span></div>
+<div class="line"><span class="num">157</span><span class="code">    return `Hello, ${name}`</span></div>
+<div class="line same"><span class="num">158</span><span class="code">}</span></div>
+<div class="line"><span class="num">159</span><span class="code"> </span></div>
+<div class="line same"><span class="num">160</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">161</span><span class="code">function greet(name = &quot;World&quot;) {</span></div>
+<div class="line"><span class="num">162</span><span class="code">    return `Hello, ${name}`</span></div>
+<div class="line same"><span class="num">163</span><span class="code">}</span></div>
+<div class="line same"><span class="num">164</span><span class="code">```</span></div>
+<div class="line"><span class="num">165</span><span class="code"> </span></div>
+<div class="line"><span class="num">166</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">167</span><span class="code">// ❌ IIFE for no reason in module scope</span></div>
+<div class="line"><span class="num">168</span><span class="code">;(function() {</span></div>
+<div class="line"><span class="num">169</span><span class="code">    const x = compute()</span></div>
+<div class="line"><span class="num">170</span><span class="code">    doSomething(x)</span></div>
+<div class="line"><span class="num">171</span><span class="code">})()</span></div>
+<div class="line"><span class="num">172</span><span class="code"> </span></div>
+<div class="line"><span class="num">173</span><span class="code">// ✅ — just top-level statements in a module</span></div>
+<div class="line"><span class="num">174</span><span class="code">const x = compute()</span></div>
+<div class="line"><span class="num">175</span><span class="code">doSomething(x)</span></div>
+<div class="line same"><span class="num">176</span><span class="code">```</span></div>
+<div class="line"><span class="num">177</span><span class="code"> </span></div>
+<div class="line same"><span class="num">178</span><span class="code">---</span></div>
+<div class="line"><span class="num">179</span><span class="code"> </span></div>
+<div class="line"><span class="num">180</span><span class="code">## 5. TypeScript Types {#types}</span></div>
+<div class="line"><span class="num">181</span><span class="code"> </span></div>
+<div class="line"><span class="num">182</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">183</span><span class="code">// ❌ Explicit return type when inference is obvious</span></div>
+<div class="line"><span class="num">184</span><span class="code">function add(a: number, b: number): number {</span></div>
+<div class="line"><span class="num">185</span><span class="code">    return a + b</span></div>
+<div class="line same"><span class="num">186</span><span class="code">}</span></div>
+<div class="line"><span class="num">187</span><span class="code"> </span></div>
+<div class="line"><span class="num">188</span><span class="code">// ✅ — let TS infer simple return types</span></div>
+<div class="line"><span class="num">189</span><span class="code">function add(a: number, b: number) {</span></div>
+<div class="line"><span class="num">190</span><span class="code">    return a + b</span></div>
+<div class="line same"><span class="num">191</span><span class="code">}</span></div>
+<div class="line same"><span class="num">192</span><span class="code">```</span></div>
+<div class="line"><span class="num">193</span><span class="code"> </span></div>
+<div class="line"><span class="num">194</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">195</span><span class="code">// ❌ any</span></div>
+<div class="line"><span class="num">196</span><span class="code">function process(data: any) { ... }</span></div>
+<div class="line"><span class="num">197</span><span class="code"> </span></div>
+<div class="line"><span class="num">198</span><span class="code">// ✅ — use unknown + type guard, or a proper type/generic</span></div>
+<div class="line"><span class="num">199</span><span class="code">function process&lt;T extends Record&lt;string, unknown&gt;&gt;(data: T) { ... }</span></div>
+<div class="line same"><span class="num">200</span><span class="code">```</span></div>
+<div class="line"><span class="num">201</span><span class="code"> </span></div>
+<div class="line"><span class="num">202</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">203</span><span class="code">// ❌ Redundant interface for single-use inline shape</span></div>
+<div class="line"><span class="num">204</span><span class="code">interface UserNameProps { name: string }</span></div>
+<div class="line"><span class="num">205</span><span class="code">function UserName({ name }: UserNameProps) { ... }</span></div>
+<div class="line"><span class="num">206</span><span class="code"> </span></div>
+<div class="line"><span class="num">207</span><span class="code">// ✅ — inline for single-use</span></div>
+<div class="line"><span class="num">208</span><span class="code">function UserName({ name }: { name: string }) { ... }</span></div>
+<div class="line"><span class="num">209</span><span class="code">// Extract interface when reused in 2+ places</span></div>
+<div class="line same"><span class="num">210</span><span class="code">```</span></div>
+<div class="line"><span class="num">211</span><span class="code"> </span></div>
+<div class="line"><span class="num">212</span><span class="code">```ts</span></div>
+<div class="line"><span class="num">213</span><span class="code">// ❌ Type assertion (as) to silence a real type error</span></div>
+<div class="line"><span class="num">214</span><span class="code">const el = document.getElementById(&quot;app&quot;) as HTMLDivElement</span></div>
+<div class="line"><span class="num">215</span><span class="code">el.innerText = &quot;hi&quot; // crashes if el is null</span></div>
+<div class="line"><span class="num">216</span><span class="code"> </span></div>
+<div class="line same"><span class="num">217</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">218</span><span class="code">const el = document.getElementById(&quot;app&quot;)</span></div>
+<div class="line"><span class="num">219</span><span class="code">if (!(el instanceof HTMLDivElement)) throw new Error(&quot;Missing #app&quot;)</span></div>
+<div class="line"><span class="num">220</span><span class="code">el.innerText = &quot;hi&quot;</span></div>
+<div class="line same"><span class="num">221</span><span class="code">```</span></div>
+<div class="line"><span class="num">222</span><span class="code"> </span></div>
+<div class="line"><span class="num">223</span><span class="code">**Prefer `type` for unions/intersections/aliases; `interface` for extensible object shapes.**</span></div>
+<div class="line"><span class="num">224</span><span class="code"> </span></div>
+<div class="line same"><span class="num">225</span><span class="code">---</span></div>
+<div class="line"><span class="num">226</span><span class="code"> </span></div>
+<div class="line"><span class="num">227</span><span class="code">## 6. React (if applicable) {#react}</span></div>
+<div class="line"><span class="num">228</span><span class="code"> </span></div>
+<div class="line"><span class="num">229</span><span class="code">```tsx</span></div>
+<div class="line"><span class="num">230</span><span class="code">// ❌ Effect for derived state</span></div>
+<div class="line"><span class="num">231</span><span class="code">const [doubled, setDoubled] = useState(0)</span></div>
+<div class="line"><span class="num">232</span><span class="code">useEffect(() =&gt; { setDoubled(count * 2) }, [count])</span></div>
+<div class="line"><span class="num">233</span><span class="code"> </span></div>
+<div class="line"><span class="num">234</span><span class="code">// ✅ — compute during render</span></div>
+<div class="line"><span class="num">235</span><span class="code">const doubled = count * 2</span></div>
+<div class="line same"><span class="num">236</span><span class="code">```</span></div>
+<div class="line"><span class="num">237</span><span class="code"> </span></div>
+<div class="line"><span class="num">238</span><span class="code">```tsx</span></div>
+<div class="line"><span class="num">239</span><span class="code">// ❌ useCallback everywhere by default</span></div>
+<div class="line"><span class="num">240</span><span class="code">const handler = useCallback(() =&gt; doSomething(id), [id])</span></div>
+<div class="line"><span class="num">241</span><span class="code"> </span></div>
+<div class="line"><span class="num">242</span><span class="code">// ✅ — only when passed to memoized child or used as effect dep</span></div>
+<div class="line"><span class="num">243</span><span class="code">// Otherwise: const handler = () =&gt; doSomething(id)</span></div>
+<div class="line same"><span class="num">244</span><span class="code">```</span></div>
+<div class="line"><span class="num">245</span><span class="code"> </span></div>
+<div class="line"><span class="num">246</span><span class="code">```tsx</span></div>
+<div class="line"><span class="num">247</span><span class="code">// ❌ Passing object literal as prop (new reference each render)</span></div>
+<div class="line"><span class="num">248</span><span class="code">&lt;Component config={{ debug: true }} /&gt;</span></div>
+<div class="line"><span class="num">249</span><span class="code"> </span></div>
+<div class="line same"><span class="num">250</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">251</span><span class="code">const config = useMemo(() =&gt; ({ debug: true }), [])</span></div>
+<div class="line"><span class="num">252</span><span class="code">&lt;Component config={config} /&gt;</span></div>
+<div class="line"><span class="num">253</span><span class="code">// Or if truly static: define outside component</span></div>
+<div class="line"><span class="num">254</span><span class="code">const CONFIG = { debug: true }</span></div>
+<div class="line same"><span class="num">255</span><span class="code">```</span></div>
+<div class="line"><span class="num">256</span><span class="code"> </span></div>
+<div class="line"><span class="num">257</span><span class="code">```tsx</span></div>
+<div class="line"><span class="num">258</span><span class="code">// ❌ Index as key in list that can reorder/filter</span></div>
+<div class="line"><span class="num">259</span><span class="code">items.map((item, i) =&gt; &lt;Row key={i} {...item} /&gt;)</span></div>
+<div class="line"><span class="num">260</span><span class="code"> </span></div>
+<div class="line same"><span class="num">261</span><span class="code">// ✅</span></div>
+<div class="line"><span class="num">262</span><span class="code">items.map(item =&gt; &lt;Row key={item.id} {...item} /&gt;)</span></div>
+<div class="line same"><span class="num">263</span><span class="code">```</span></div>
+<div class="line"><span class="num">264</span><span class="code"> </span></div>
+<div class="line same"><span class="num">265</span><span class="code">---</span></div>
+<div class="line"><span class="num">266</span><span class="code"> </span></div>
+<div class="line"><span class="num">267</span><span class="code">## 7. Anti-patterns specific to TS/JS {#antipatterns}</span></div>
+<div class="line"><span class="num">268</span><span class="code"> </span></div>
+<div class="line same"><span class="num">269</span><span class="code">| Anti-pattern | Preferred |</span></div>
+<div class="line same"><span class="num">270</span><span class="code">|---|---|</span></div>
+<div class="line"><span class="num">271</span><span class="code">| `== null` (loose) | `=== null` or `?? / ?.` |</span></div>
+<div class="line"><span class="num">272</span><span class="code">| `typeof x === &quot;undefined&quot;` | `x === undefined` or `x == null` (when both null/undefined ok) |</span></div>
+<div class="line"><span class="num">273</span><span class="code">| `!!x` when boolean coercion is implied | `Boolean(x)` for clarity, or just `x` in conditionals |</span></div>
+<div class="line"><span class="num">274</span><span class="code">| `var` | `const` by default, `let` when reassigned |</span></div>
+<div class="line"><span class="num">275</span><span class="code">| `for...in` on arrays | `for...of` or array methods |</span></div>
+<div class="line"><span class="num">276</span><span class="code">| String template literal with no interpolation | plain string `&#x27;...&#x27;` |</span></div>
+<div class="line"><span class="num">277</span><span class="code">| `console.log` left in production code | remove or use a logger |</span></div>
+<div class="line"><span class="num">278</span><span class="code">| `Object.keys(obj).forEach(...)` | `for (const [k, v] of Object.entries(obj))` |</span></div>
+<div class="line"><span class="num">279</span><span class="code">| Nested ternaries beyond 2 levels | if/else or early return |</span></div>
+<div class="line"><span class="num">280</span><span class="code">| `try { ... } catch (e) {}` (silent swallow) | log or rethrow |</span></div>
+<div class="line"><span class="num">281</span><span class="code"> </span></div>
+<div class="line"><span class="num">282</span><span class="code"> </span></div>
+<div class="line"><span class="num">283</span><span class="code"> </span></div>
+<div class="line same"><span class="num">284</span><span class="code">## Limitations</span></div>
+<div class="line same"><span class="num">285</span><span class="code">- These are language-specific guidelines and do not cover overall architectural decisions.</span></div>
+<div class="line same"><span class="num">286</span><span class="code">- Over-compression might reduce readability; apply judgement.</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>

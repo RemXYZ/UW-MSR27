@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="590" viewBox="0 0 1250 590" role="img" aria-label="Kompletność metadanych skilli">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="58" font-size="28" font-weight="700" fill="#19263c">Ile skilli ma name i description?</text>
+<text x="60" y="92" font-size="16" fill="#596a80">Oba pola muszą być niepuste w danych GitSkills.</text>
+<text x="340" y="150" text-anchor="middle" font-size="19" font-weight="700" fill="#19263c">Wszystkie wystąpienia</text>
+<circle cx="340" cy="300" r="100" fill="none" stroke="#e9a658" stroke-width="42"/>
+<circle cx="340" cy="300" r="100" fill="none" stroke="#168f93" stroke-width="42" pathLength="100" stroke-dasharray="90.98570 9.01430" transform="rotate(-90 340 300)"/>
+<text x="340" y="295" text-anchor="middle" font-size="32" font-weight="700" fill="#19263c">91.0%</text>
+<text x="340" y="321" text-anchor="middle" font-size="14" fill="#596a80">ma oba pola</text>
+<text x="340" y="454" text-anchor="middle" font-size="16" fill="#168f93">Oba pola: 27,101 z 29,786</text>
+<text x="340" y="481" text-anchor="middle" font-size="15" fill="#9c5e1c">Brak co najmniej jednego: 2,685</text>
+<text x="910" y="150" text-anchor="middle" font-size="19" font-weight="700" fill="#19263c">Bez duplikatów treści</text>
+<circle cx="910" cy="300" r="100" fill="none" stroke="#e9a658" stroke-width="42"/>
+<circle cx="910" cy="300" r="100" fill="none" stroke="#168f93" stroke-width="42" pathLength="100" stroke-dasharray="86.85385 13.14615" transform="rotate(-90 910 300)"/>
+<text x="910" y="295" text-anchor="middle" font-size="32" font-weight="700" fill="#19263c">86.9%</text>
+<text x="910" y="321" text-anchor="middle" font-size="14" fill="#596a80">ma oba pola</text>
+<text x="910" y="454" text-anchor="middle" font-size="16" fill="#168f93">Oba pola: 11,291 z 13,000</text>
+<text x="910" y="481" text-anchor="middle" font-size="15" fill="#9c5e1c">Brak co najmniej jednego: 1,709</text>
+<text x="60" y="553" font-size="14" fill="#596a80">Unikalność oznacza różny hash treści w całej próbce, nie tylko wewnątrz jednego repozytorium.</text>
+</svg>

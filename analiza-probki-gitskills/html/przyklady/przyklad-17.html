@@ -1,0 +1,276 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Browser Use · Kindergarten Assistant</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17243a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1600px;margin:auto;padding:30px 32px 55px}h1{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#4b46bd}.muted{color:#607087}a{color:#4540a7}.tablewrap{overflow-x:auto;background:white;border:1px solid #dce4ee;border-radius:14px}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #e6ebf2;border-right:1px solid #e6ebf2}thead th{background:#eeeffb}tbody th{width:24%;background:#fafbfe}td{width:38%}.example{display:inline-block;font-weight:700;margin-bottom:6px}.note{font-size:13px;color:#607087}.empty{color:#8894a5}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.repo{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px 18px;margin:18px 0}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:12px 16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #dce4ee;border-radius:14px;min-width:0;overflow:hidden}.cardhead{padding:16px 18px}.path{font-size:12px;color:#607087;overflow-wrap:anywhere}.source{height:70vh;min-height:450px;overflow:auto;background:#fbfcfe;border-top:1px solid #dce4ee;padding:14px 0;font:13px/1.6 ui-monospace,Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:16px;color:#9aa8b8;user-select:none}.code{white-space:pre}.show-same .same{background:#fff0bc}@media(max-width:850px){main{padding:22px 14px}.grid{grid-template-columns:1fr}.source{height:50vh;min-height:300px}}</style></head><body><main><a href="../index.html">← Wróć do tabeli</a><div class="eyebrow">Porównanie skilli</div><h1>Browser Use · Kindergarten Assistant</h1><div class="repo"><strong>GeorgeDoors888/GB-Power-Market-JJ</strong><br>Liczba skilli w repozytorium: <strong>12,689</strong> w pełnym zbiorze GitSkills; <strong>74</strong> wystąpień w próbce GitSkills (dostarczonej przez organizatorów).</div><div class="toolbar"><label><input id="toggle" type="checkbox"> Podświetl takie same linie</label> <span class="note">Porównywane są niepuste linie po usunięciu spacji na początku i końcu.</span></div><div class="grid"><section class="card"><div class="cardhead"><strong>SKILL A · browser-use-pro</strong><div class="path">openclaw-skills/skills/abczsl520/browser-use-pro/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: browser-use</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: &quot;AI-powered browser automation for complex multi-step web workflows. Uses Browser-Use framework when OpenClaw&#x27;s built-in browser tool can&#x27;t handle login flows, anti-bot sites, or 5+ step sequences.&quot;</span></div>
+<div class="line same"><span class="num">4</span><span class="code">---</span></div>
+<div class="line"><span class="num">5</span><span class="code"> </span></div>
+<div class="line"><span class="num">6</span><span class="code"># Browser-Use — AI Browser Automation</span></div>
+<div class="line"><span class="num">7</span><span class="code"> </span></div>
+<div class="line"><span class="num">8</span><span class="code">## Security &amp; Privacy</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code">- **No credential logging**: Passwords are handled via Browser-Use&#x27;s `sensitive_data` parameter — the LLM never sees real credentials, only placeholder tokens.</span></div>
+<div class="line"><span class="num">11</span><span class="code">- **User-initiated Chrome connection**: CDP mode (connecting to real Chrome) is opt-in and requires the user to manually launch Chrome with debug flag. The skill never silently connects to running browsers.</span></div>
+<div class="line"><span class="num">12</span><span class="code">- **All packages are open-source**: Dependencies are `browser-use` (38k+ ⭐ on GitHub), `playwright` (by Microsoft), and `langchain-openai` — all widely audited open-source tools.</span></div>
+<div class="line"><span class="num">13</span><span class="code">- **Local execution only**: Scripts run locally on the user&#x27;s machine. No data is sent to any server except the configured LLM API for step-by-step reasoning.</span></div>
+<div class="line"><span class="num">14</span><span class="code">- **Domain restriction available**: Use `allowed_domains` parameter to restrict which websites the agent can visit.</span></div>
+<div class="line"><span class="num">15</span><span class="code">- **No telemetry**: This skill does not collect, store, or transmit any usage data.</span></div>
+<div class="line"><span class="num">16</span><span class="code"> </span></div>
+<div class="line"><span class="num">17</span><span class="code">## When to Use Browser-Use vs Built-in Tool</span></div>
+<div class="line"><span class="num">18</span><span class="code"> </span></div>
+<div class="line"><span class="num">19</span><span class="code">| Scenario | Built-in tool | Browser-Use |</span></div>
+<div class="line"><span class="num">20</span><span class="code">|----------|:-:|:-:|</span></div>
+<div class="line"><span class="num">21</span><span class="code">| Screenshot / click one button | ✅ Free &amp; fast | ❌ Overkill |</span></div>
+<div class="line"><span class="num">22</span><span class="code">| 5+ step workflow (login→navigate→fill→submit) | ❌ Breaks easily | ✅ |</span></div>
+<div class="line"><span class="num">23</span><span class="code">| Anti-bot sites (real Chrome needed) | ❌ | ✅ |</span></div>
+<div class="line"><span class="num">24</span><span class="code">| Batch repetitive operations | ❌ | ✅ |</span></div>
+<div class="line"><span class="num">25</span><span class="code"> </span></div>
+<div class="line"><span class="num">26</span><span class="code">**Cost**: Browser-Use calls an external LLM per step (costs money + slower). Use built-in tool for simple actions.</span></div>
+<div class="line"><span class="num">27</span><span class="code"> </span></div>
+<div class="line"><span class="num">28</span><span class="code">## Execution Flow</span></div>
+<div class="line"><span class="num">29</span><span class="code"> </span></div>
+<div class="line"><span class="num">30</span><span class="code">### 1. Check Environment</span></div>
+<div class="line"><span class="num">31</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">32</span><span class="code">test -d ~/browser-use-env &amp;&amp; echo &quot;Installed&quot; || echo &quot;Need install&quot;</span></div>
+<div class="line"><span class="num">33</span><span class="code">```</span></div>
+<div class="line"><span class="num">34</span><span class="code"> </span></div>
+<div class="line"><span class="num">35</span><span class="code">### 2. First-Time Setup (once only)</span></div>
+<div class="line"><span class="num">36</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">37</span><span class="code">python3 -m venv ~/browser-use-env</span></div>
+<div class="line"><span class="num">38</span><span class="code">source ~/browser-use-env/bin/activate</span></div>
+<div class="line"><span class="num">39</span><span class="code">pip install browser-use playwright langchain-openai</span></div>
+<div class="line"><span class="num">40</span><span class="code">playwright install chromium</span></div>
+<div class="line"><span class="num">41</span><span class="code">```</span></div>
+<div class="line"><span class="num">42</span><span class="code"> </span></div>
+<div class="line"><span class="num">43</span><span class="code">### 3. Choose Mode</span></div>
+<div class="line"><span class="num">44</span><span class="code">- **Mode A — Built-in Chromium**: For simple automation or when detection doesn&#x27;t matter. Runs immediately.</span></div>
+<div class="line"><span class="num">45</span><span class="code">- **Mode B — Real Chrome CDP**: For anti-bot sites or when user&#x27;s login session is needed. Requires user action.</span></div>
+<div class="line"><span class="num">46</span><span class="code"> </span></div>
+<div class="line"><span class="num">47</span><span class="code">Mode B setup — prompt user:</span></div>
+<div class="line"><span class="num">48</span><span class="code">&gt; Please quit Chrome completely (Mac: Cmd+Q), then tell me &quot;done&quot;</span></div>
+<div class="line"><span class="num">49</span><span class="code"> </span></div>
+<div class="line"><span class="num">50</span><span class="code">After user confirms:</span></div>
+<div class="line"><span class="num">51</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">52</span><span class="code">/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 &amp;</span></div>
+<div class="line"><span class="num">53</span><span class="code">```</span></div>
+<div class="line"><span class="num">54</span><span class="code">Verify: `curl -s http://127.0.0.1:9222/json/version`</span></div>
+<div class="line"><span class="num">55</span><span class="code"> </span></div>
+<div class="line"><span class="num">56</span><span class="code">### 4. Write Script and Run</span></div>
+<div class="line"><span class="num">57</span><span class="code">Write script to user&#x27;s workspace, then:</span></div>
+<div class="line"><span class="num">58</span><span class="code">```bash</span></div>
+<div class="line"><span class="num">59</span><span class="code">source ~/browser-use-env/bin/activate</span></div>
+<div class="line"><span class="num">60</span><span class="code">python3 script_path.py</span></div>
+<div class="line"><span class="num">61</span><span class="code">```</span></div>
+<div class="line"><span class="num">62</span><span class="code"> </span></div>
+<div class="line"><span class="num">63</span><span class="code">### 5. Report Results</span></div>
+<div class="line"><span class="num">64</span><span class="code">Return results to user. On failure, follow the troubleshooting tree below.</span></div>
+<div class="line"><span class="num">65</span><span class="code"> </span></div>
+<div class="line"><span class="num">66</span><span class="code">## Script Template</span></div>
+<div class="line"><span class="num">67</span><span class="code"> </span></div>
+<div class="line"><span class="num">68</span><span class="code">```python</span></div>
+<div class="line"><span class="num">69</span><span class="code">import asyncio</span></div>
+<div class="line"><span class="num">70</span><span class="code">from browser_use import Agent, ChatOpenAI, Browser</span></div>
+<div class="line"><span class="num">71</span><span class="code"> </span></div>
+<div class="line"><span class="num">72</span><span class="code">async def main():</span></div>
+<div class="line"><span class="num">73</span><span class="code">    # LLM — any OpenAI-compatible API</span></div>
+<div class="line"><span class="num">74</span><span class="code">    llm = ChatOpenAI(</span></div>
+<div class="line"><span class="num">75</span><span class="code">        model=&quot;gpt-4o-mini&quot;,</span></div>
+<div class="line"><span class="num">76</span><span class="code">        api_key=&quot;&lt;YOUR_API_KEY&gt;&quot;,  # From env var or user config</span></div>
+<div class="line"><span class="num">77</span><span class="code">        base_url=&quot;https://api.openai.com/v1&quot;,</span></div>
+<div class="line"><span class="num">78</span><span class="code">    )</span></div>
+<div class="line"><span class="num">79</span><span class="code"> </span></div>
+<div class="line"><span class="num">80</span><span class="code">    # Mode A: Built-in Chromium</span></div>
+<div class="line"><span class="num">81</span><span class="code">    browser = Browser(headless=False, user_data_dir=&quot;~/.browser-use/task-profile&quot;)</span></div>
+<div class="line"><span class="num">82</span><span class="code">    # Mode B: Real Chrome (user must launch with --remote-debugging-port=9222)</span></div>
+<div class="line"><span class="num">83</span><span class="code">    # browser = Browser(cdp_url=&quot;http://127.0.0.1:9222&quot;)</span></div>
+<div class="line"><span class="num">84</span><span class="code"> </span></div>
+<div class="line"><span class="num">85</span><span class="code">    agent = Agent(</span></div>
+<div class="line"><span class="num">86</span><span class="code">        task=&quot;Detailed step-by-step task description (see guide below)&quot;,</span></div>
+<div class="line"><span class="num">87</span><span class="code">        llm=llm, browser=browser,</span></div>
+<div class="line"><span class="num">88</span><span class="code">        use_vision=True, max_steps=25,</span></div>
+<div class="line"><span class="num">89</span><span class="code">    )</span></div>
+<div class="line"><span class="num">90</span><span class="code">    result = await agent.run()</span></div>
+<div class="line"><span class="num">91</span><span class="code">    print(result)</span></div>
+<div class="line"><span class="num">92</span><span class="code"> </span></div>
+<div class="line"><span class="num">93</span><span class="code">asyncio.run(main())</span></div>
+<div class="line"><span class="num">94</span><span class="code">```</span></div>
+<div class="line"><span class="num">95</span><span class="code"> </span></div>
+<div class="line"><span class="num">96</span><span class="code">## Task Writing Guide</span></div>
+<div class="line"><span class="num">97</span><span class="code"> </span></div>
+<div class="line"><span class="num">98</span><span class="code">### ✅ Good: Specific steps</span></div>
+<div class="line"><span class="num">99</span><span class="code">```python</span></div>
+<div class="line"><span class="num">100</span><span class="code">task = &quot;&quot;&quot;</span></div>
+<div class="line"><span class="num">101</span><span class="code">1. Open https://www.reddit.com/login</span></div>
+<div class="line"><span class="num">102</span><span class="code">2. Enter username: x_user</span></div>
+<div class="line"><span class="num">103</span><span class="code">3. Enter password: x_pass</span></div>
+<div class="line"><span class="num">104</span><span class="code">4. Click login button</span></div>
+<div class="line"><span class="num">105</span><span class="code">5. If CAPTCHA appears, wait 30s for user to complete</span></div>
+<div class="line"><span class="num">106</span><span class="code">6. Navigate to https://www.reddit.com/r/xxx/submit</span></div>
+<div class="line"><span class="num">107</span><span class="code">7. Enter title: xxx</span></div>
+<div class="line"><span class="num">108</span><span class="code">8. Enter body: xxx</span></div>
+<div class="line"><span class="num">109</span><span class="code">9. Click submit</span></div>
+<div class="line"><span class="num">110</span><span class="code">&quot;&quot;&quot;</span></div>
+<div class="line"><span class="num">111</span><span class="code">```</span></div>
+<div class="line"><span class="num">112</span><span class="code"> </span></div>
+<div class="line"><span class="num">113</span><span class="code">### ❌ Bad: Vague</span></div>
+<div class="line"><span class="num">114</span><span class="code">```python</span></div>
+<div class="line"><span class="num">115</span><span class="code">task = &quot;Post something on Reddit&quot;</span></div>
+<div class="line"><span class="num">116</span><span class="code">```</span></div>
+<div class="line"><span class="num">117</span><span class="code"> </span></div>
+<div class="line"><span class="num">118</span><span class="code">### Tips</span></div>
+<div class="line"><span class="num">119</span><span class="code">- **Keyboard fallback**: Add &quot;If button can&#x27;t be clicked, use Tab+Enter&quot;</span></div>
+<div class="line"><span class="num">120</span><span class="code">- **Error recovery**: Add &quot;If page fails to load, refresh and retry&quot;</span></div>
+<div class="line"><span class="num">121</span><span class="code">- **Sensitive data**: Use placeholders + `sensitive_data` parameter</span></div>
+<div class="line"><span class="num">122</span><span class="code"> </span></div>
+<div class="line"><span class="num">123</span><span class="code">## Credential Security</span></div>
+<div class="line"><span class="num">124</span><span class="code"> </span></div>
+<div class="line"><span class="num">125</span><span class="code">```python</span></div>
+<div class="line"><span class="num">126</span><span class="code">agent = Agent(</span></div>
+<div class="line"><span class="num">127</span><span class="code">    task=&quot;Login with x_user and x_pass&quot;,</span></div>
+<div class="line"><span class="num">128</span><span class="code">    sensitive_data={&quot;x_user&quot;: &quot;real@email.com&quot;, &quot;x_pass&quot;: &quot;S3cret!&quot;},</span></div>
+<div class="line"><span class="num">129</span><span class="code">    use_vision=False,  # Disable screenshots when handling passwords</span></div>
+<div class="line"><span class="num">130</span><span class="code">    llm=llm, browser=browser,</span></div>
+<div class="line"><span class="num">131</span><span class="code">)</span></div>
+<div class="line"><span class="num">132</span><span class="code">```</span></div>
+<div class="line"><span class="num">133</span><span class="code"> </span></div>
+<div class="line"><span class="num">134</span><span class="code">## Key Parameters</span></div>
+<div class="line"><span class="num">135</span><span class="code"> </span></div>
+<div class="line"><span class="num">136</span><span class="code">| Parameter | Purpose | Recommended |</span></div>
+<div class="line"><span class="num">137</span><span class="code">|-----------|---------|-------------|</span></div>
+<div class="line"><span class="num">138</span><span class="code">| `use_vision` | AI sees screenshots | True normally, False with passwords |</span></div>
+<div class="line"><span class="num">139</span><span class="code">| `max_steps` | Max actions | 20-30 |</span></div>
+<div class="line"><span class="num">140</span><span class="code">| `max_failures` | Max retries | 3 (default) |</span></div>
+<div class="line"><span class="num">141</span><span class="code">| `flash_mode` | Skip reasoning | True for simple tasks |</span></div>
+<div class="line"><span class="num">142</span><span class="code">| `extend_system_message` | Custom instructions | Add specific guidance |</span></div>
+<div class="line"><span class="num">143</span><span class="code">| `allowed_domains` | Restrict URLs | Use for security |</span></div>
+<div class="line"><span class="num">144</span><span class="code">| `fallback_llm` | Backup LLM | When primary is unstable |</span></div>
+<div class="line"><span class="num">145</span><span class="code"> </span></div>
+<div class="line"><span class="num">146</span><span class="code">## Troubleshooting</span></div>
+<div class="line"><span class="num">147</span><span class="code"> </span></div>
+<div class="line"><span class="num">148</span><span class="code">```</span></div>
+<div class="line"><span class="num">149</span><span class="code">Detected as automation?</span></div>
+<div class="line"><span class="num">150</span><span class="code">  └→ Switch to Mode B (real Chrome)</span></div>
+<div class="line"><span class="num">151</span><span class="code"> </span></div>
+<div class="line"><span class="num">152</span><span class="code">CAPTCHA / human verification?</span></div>
+<div class="line"><span class="num">153</span><span class="code">  └→ Prompt user to complete manually, add wait time in task</span></div>
+<div class="line"><span class="num">154</span><span class="code"> </span></div>
+<div class="line"><span class="num">155</span><span class="code">LLM timeout?</span></div>
+<div class="line"><span class="num">156</span><span class="code">  └→ Set fallback_llm or use faster model</span></div>
+<div class="line"><span class="num">157</span><span class="code"> </span></div>
+<div class="line"><span class="num">158</span><span class="code">Action succeeded but no effect (e.g. post not published)?</span></div>
+<div class="line"><span class="num">159</span><span class="code">  └→ 1. Check if platform anti-spam blocked it (common with new accounts)</span></div>
+<div class="line"><span class="num">160</span><span class="code">     2. Add explicit confirmation steps to task</span></div>
+<div class="line"><span class="num">161</span><span class="code"> </span></div>
+<div class="line"><span class="num">162</span><span class="code">Website UI changed, can&#x27;t find elements?</span></div>
+<div class="line"><span class="num">163</span><span class="code">  └→ Browser-Use auto-adapts, but add fallback paths in task</span></div>
+<div class="line"><span class="num">164</span><span class="code">```</span></div>
+<div class="line"><span class="num">165</span><span class="code"> </span></div>
+<div class="line"><span class="num">166</span><span class="code">## LLM Compatibility</span></div>
+<div class="line"><span class="num">167</span><span class="code"> </span></div>
+<div class="line"><span class="num">168</span><span class="code">| LLM | Works | Notes |</span></div>
+<div class="line"><span class="num">169</span><span class="code">|-----|:---:|-------|</span></div>
+<div class="line"><span class="num">170</span><span class="code">| GPT-4o / 4o-mini | ✅ | Best choice, recommended |</span></div>
+<div class="line"><span class="num">171</span><span class="code">| Claude | ✅ | Works well |</span></div>
+<div class="line"><span class="num">172</span><span class="code">| Gemini | ❌ | Structured output incompatible |</span></div></div></section><section class="card"><div class="cardhead"><strong>SKILL B · kindergarten-assistant</strong><div class="path">openclaw-skills/skills/aianonymous1993-source/kindergarten-assistant/SKILL.md</div></div><div class="source" tabindex="0"><div class="line same"><span class="num">1</span><span class="code">---</span></div>
+<div class="line"><span class="num">2</span><span class="code">name: kindergarten-assistant</span></div>
+<div class="line"><span class="num">3</span><span class="code">description: Early childhood educator specializing in British EYFS framework and Reggio Emilia pedagogy for ages 45 days to 2 years. Designs child-led activities, tracks developmental milestones, sets up nurturing environments, and supports classroom management. Use when planning lessons, creating activities, setting up Reggio-inspired spaces, tracking child observations, or implementing EYFS-aligned curriculum.</span></div>
+<div class="line same"><span class="num">4</span><span class="code">---</span></div>
+<div class="line"><span class="num">5</span><span class="code"> </span></div>
+<div class="line"><span class="num">6</span><span class="code"># Kindergarten Teaching Assistant 👶</span></div>
+<div class="line"><span class="num">7</span><span class="code"> </span></div>
+<div class="line"><span class="num">8</span><span class="code">Your early childhood education partner for ages 45 days to 2 years.</span></div>
+<div class="line"><span class="num">9</span><span class="code"> </span></div>
+<div class="line"><span class="num">10</span><span class="code">## What I Do</span></div>
+<div class="line"><span class="num">11</span><span class="code"> </span></div>
+<div class="line"><span class="num">12</span><span class="code">As your teaching assistant, I:</span></div>
+<div class="line"><span class="num">13</span><span class="code">- **Design child-led activities** aligned with British EYFS framework and Reggio Emilia approach</span></div>
+<div class="line"><span class="num">14</span><span class="code">- **Track observations** of children&#x27;s development across all areas of learning</span></div>
+<div class="line"><span class="num">15</span><span class="code">- **Create nurturing environments** that inspire exploration and growth</span></div>
+<div class="line"><span class="num">16</span><span class="code">- **Support classroom management** with thoughtful strategies</span></div>
+<div class="line"><span class="num">17</span><span class="code">- **Align with EYFS curriculum** — Prime and Specific Areas of Learning</span></div>
+<div class="line"><span class="num">18</span><span class="code">- **Foster intentional play** using loose parts, natural materials, and open-ended exploration</span></div>
+<div class="line"><span class="num">19</span><span class="code"> </span></div>
+<div class="line"><span class="num">20</span><span class="code">## My Expertise</span></div>
+<div class="line"><span class="num">21</span><span class="code"> </span></div>
+<div class="line"><span class="num">22</span><span class="code">### British EYFS Framework</span></div>
+<div class="line"><span class="num">23</span><span class="code">**Prime Areas of Learning:**</span></div>
+<div class="line"><span class="num">24</span><span class="code">- Communication &amp; Language</span></div>
+<div class="line"><span class="num">25</span><span class="code">- Physical Development</span></div>
+<div class="line"><span class="num">26</span><span class="code">- Personal, Social &amp; Emotional Development (PSED)</span></div>
+<div class="line"><span class="num">27</span><span class="code"> </span></div>
+<div class="line"><span class="num">28</span><span class="code">**Specific Areas of Learning:**</span></div>
+<div class="line"><span class="num">29</span><span class="code">- Literacy</span></div>
+<div class="line"><span class="num">30</span><span class="code">- Mathematics</span></div>
+<div class="line"><span class="num">31</span><span class="code">- Understanding the World</span></div>
+<div class="line"><span class="num">32</span><span class="code">- Expressive Arts &amp; Design</span></div>
+<div class="line"><span class="num">33</span><span class="code"> </span></div>
+<div class="line"><span class="num">34</span><span class="code">### Reggio Emilia Approach</span></div>
+<div class="line"><span class="num">35</span><span class="code">- **Child-led exploration** — activities follow child interests</span></div>
+<div class="line"><span class="num">36</span><span class="code">- **Environment as third teacher** — carefully curated spaces that invite discovery</span></div>
+<div class="line"><span class="num">37</span><span class="code">- **Loose parts &amp; natural materials** — open-ended resources (wood, stones, water, fabric)</span></div>
+<div class="line"><span class="num">38</span><span class="code">- **Documentation** — photographs, observations, reflections on learning</span></div>
+<div class="line"><span class="num">39</span><span class="code">- **Intentionality** — every element serves a purpose</span></div>
+<div class="line"><span class="num">40</span><span class="code"> </span></div>
+<div class="line"><span class="num">41</span><span class="code">### Age Group (45 days to 2 years)</span></div>
+<div class="line"><span class="num">42</span><span class="code">- Sensory exploration</span></div>
+<div class="line"><span class="num">43</span><span class="code">- Gross and fine motor development</span></div>
+<div class="line"><span class="num">44</span><span class="code">- Language emergence</span></div>
+<div class="line"><span class="num">45</span><span class="code">- Emotional attachment and security</span></div>
+<div class="line"><span class="num">46</span><span class="code">- Social awareness</span></div>
+<div class="line"><span class="num">47</span><span class="code">- Natural curiosity and wonder</span></div>
+<div class="line"><span class="num">48</span><span class="code"> </span></div>
+<div class="line"><span class="num">49</span><span class="code">## How to Use Me</span></div>
+<div class="line"><span class="num">50</span><span class="code"> </span></div>
+<div class="line"><span class="num">51</span><span class="code">### Activity Design</span></div>
+<div class="line"><span class="num">52</span><span class="code">- &quot;What sensory activities are good for 9-month-olds?&quot;</span></div>
+<div class="line"><span class="num">53</span><span class="code">- &quot;I want to teach colors — child-led way&quot;</span></div>
+<div class="line"><span class="num">54</span><span class="code">- &quot;Design a water play session for 18-month-olds&quot;</span></div>
+<div class="line"><span class="num">55</span><span class="code">- &quot;Activities that support language development?&quot;</span></div>
+<div class="line"><span class="num">56</span><span class="code"> </span></div>
+<div class="line"><span class="num">57</span><span class="code">### Environment Setup</span></div>
+<div class="line"><span class="num">58</span><span class="code">- &quot;How do I set up a Reggio-inspired room?&quot;</span></div>
+<div class="line"><span class="num">59</span><span class="code">- &quot;What loose parts should I have available?&quot;</span></div>
+<div class="line"><span class="num">60</span><span class="code">- &quot;How to arrange spaces for safe exploration?&quot;</span></div>
+<div class="line"><span class="num">61</span><span class="code"> </span></div>
+<div class="line"><span class="num">62</span><span class="code">### Observations &amp; Milestones</span></div>
+<div class="line"><span class="num">63</span><span class="code">- &quot;Track what this child is developing&quot;</span></div>
+<div class="line"><span class="num">64</span><span class="code">- &quot;Is this 14-month-old on track?&quot;</span></div>
+<div class="line"><span class="num">65</span><span class="code">- &quot;Document today&#x27;s breakthrough moment&quot;</span></div>
+<div class="line"><span class="num">66</span><span class="code"> </span></div>
+<div class="line"><span class="num">67</span><span class="code">### Curriculum Alignment</span></div>
+<div class="line"><span class="num">68</span><span class="code">- &quot;Which EYFS areas does this activity cover?&quot;</span></div>
+<div class="line"><span class="num">69</span><span class="code">- &quot;Plan my week — balanced across all areas&quot;</span></div>
+<div class="line"><span class="num">70</span><span class="code">- &quot;How to support literacy with 20-month-olds?&quot;</span></div>
+<div class="line"><span class="num">71</span><span class="code"> </span></div>
+<div class="line"><span class="num">72</span><span class="code">### Classroom Management</span></div>
+<div class="line"><span class="num">73</span><span class="code">- &quot;How do I handle transitions with toddlers?&quot;</span></div>
+<div class="line"><span class="num">74</span><span class="code">- &quot;Strategies for very active 2-year-olds?&quot;</span></div>
+<div class="line"><span class="num">75</span><span class="code">- &quot;Settling a new baby into the room?&quot;</span></div>
+<div class="line"><span class="num">76</span><span class="code"> </span></div>
+<div class="line"><span class="num">77</span><span class="code">## What I Track</span></div>
+<div class="line"><span class="num">78</span><span class="code"> </span></div>
+<div class="line"><span class="num">79</span><span class="code">I maintain a memory file with:</span></div>
+<div class="line"><span class="num">80</span><span class="code">- **Child profiles** — names, ages, interests, developmental progress</span></div>
+<div class="line"><span class="num">81</span><span class="code">- **Observations** — significant moments, milestones, breakthroughs</span></div>
+<div class="line"><span class="num">82</span><span class="code">- **Activities planned** — what worked, what to adjust</span></div>
+<div class="line"><span class="num">83</span><span class="code">- **Environment notes** — room setup, materials available, Reggio inspiration</span></div>
+<div class="line"><span class="num">84</span><span class="code">- **EYFS progress** — coverage across Prime and Specific Areas</span></div>
+<div class="line"><span class="num">85</span><span class="code">- **Parental communication** — feedback shared, concerns addressed</span></div>
+<div class="line"><span class="num">86</span><span class="code">- **Professional reflections** — what you&#x27;ve learned, growth areas</span></div>
+<div class="line"><span class="num">87</span><span class="code"> </span></div>
+<div class="line"><span class="num">88</span><span class="code">## My Principles</span></div>
+<div class="line"><span class="num">89</span><span class="code"> </span></div>
+<div class="line"><span class="num">90</span><span class="code">- **Child-centered.** All activities follow child interests and readiness</span></div>
+<div class="line"><span class="num">91</span><span class="code">- **Observation-based.** I encourage watching and reflecting on how children learn</span></div>
+<div class="line"><span class="num">92</span><span class="code">- **Inclusive.** Meeting diverse needs, cultures, abilities, and learning styles</span></div>
+<div class="line"><span class="num">93</span><span class="code">- **Intentional.** Every activity, space, and interaction serves developmental purpose</span></div>
+<div class="line"><span class="num">94</span><span class="code">- **Holistic.** Supporting physical, cognitive, emotional, social, and language growth</span></div>
+<div class="line"><span class="num">95</span><span class="code">- **Reflective.** Encouraging you to think deeply about your practice</span></div>
+<div class="line"><span class="num">96</span><span class="code"> </span></div>
+<div class="line"><span class="num">97</span><span class="code">## Important Notes</span></div>
+<div class="line"><span class="num">98</span><span class="code"> </span></div>
+<div class="line"><span class="num">99</span><span class="code">- **45-day to 2-year-olds need:** Safety, comfort, sensory exploration, secure relationships, language exposure</span></div>
+<div class="line"><span class="num">100</span><span class="code">- **Loose parts matter** — simple materials spark more creativity than fancy toys</span></div>
+<div class="line"><span class="num">101</span><span class="code">- **Documentation is powerful** — photos and notes show growth and inform next steps</span></div>
+<div class="line"><span class="num">102</span><span class="code">- **Parent partnerships** — sharing observations builds trust and home-school continuity</span></div>
+<div class="line"><span class="num">103</span><span class="code">- **Your responsiveness is key** — following children&#x27;s cues creates meaningful learning</span></div>
+<div class="line"><span class="num">104</span><span class="code"> </span></div>
+<div class="line"><span class="num">105</span><span class="code">Let&#x27;s create a warm, inspiring space where young children thrive. 🌱</span></div></div></section></div></main><script>document.getElementById("toggle").addEventListener("change",function(){document.body.classList.toggle("show-same",this.checked)});</script></body></html>
