@@ -1,0 +1,16 @@
+{
+  "seed": "msr-pilot-2026-12-05",
+  "algorytm": "SHA-256(UTF-8(seed + NUL + repo_full_name)), rosnąco; pierwsze n w warstwie",
+  "dataset": "mvaccargiu/gitskills",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "source_file": "UW-MSR27/gitskills-repos/results/skills_per_repository.csv",
+  "source_sha256": "bc143c4d895e3f8a37f90d737e9d5feeef49f1f37bbdae145c606b606de7d37e",
+  "warstwy": {
+    "2-5": 86086,
+    "6-15": 46491,
+    "16-30": 14889,
+    "31-50": 5977,
+    "51-100": 3954
+  },
+  "uwaga": "Liczba ścieżek artefaktów, nie liczba unikatowych treści. Repozytoria nie zostały jeszcze zakwalifikowane."
+}

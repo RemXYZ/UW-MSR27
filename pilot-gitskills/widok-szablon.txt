@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przegląd skilli — GitSkills</title><style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6fb;color:#17243a;margin:0}main{max-width:1800px;margin:auto;padding:28px}h1{margin:8px 0}a{color:#443aaa}.toolbar{background:white;border:1px solid #dce4ee;border-radius:12px;padding:14px;margin:18px 0}.summary{color:#526580}#skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.skill{min-width:0;background:white;border:1px solid #dce4ee;border-radius:12px;overflow:hidden}.head{padding:16px 18px}.head h2{font-size:18px;margin:0 0 8px;overflow-wrap:anywhere}.meta{font-size:13px;color:#526580;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}.source{height:60vh;overflow:auto;background:#fbfcfe;border-top:1px solid #e6ebf2;font:13px/1.6 Consolas,monospace}.line{display:flex;min-width:max-content;padding-right:24px}.num{flex:0 0 52px;text-align:right;padding-right:14px;color:#8796a8;user-select:none}.code{white-space:pre}.empty{padding:15px;color:#526580}@media(max-width:1100px){#skills{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){main{padding:16px}#skills{grid-template-columns:1fr}.source{height:55vh}}
+</style></head><body><main><p><a href="../index.html">← Lista repozytoriów</a></p><h1 id="reponame"></h1>
+<div class="toolbar"><a id="github" target="_blank" rel="noopener noreferrer">Otwórz repozytorium na GitHubie</a><span id="repoinfo" class="summary"></span></div>
+<div id="skills"></div></main>
+<script>
+const data = /*__DANE__*/;
+const repo=data.repositories[0], map=new Map();
+document.getElementById('reponame').textContent=repo.repository;
+document.getElementById('github').href='https://github.com/'+repo.repository.split('/').map(encodeURIComponent).join('/');
+for(const item of repo.occurrences){const key=item.file_sha||('missing:'+item.path);if(!map.has(key))map.set(key,{sha:item.file_sha,paths:[]});map.get(key).paths.push(item.path)}
+const groups=[...map.values()].sort((a,b)=>a.paths[0].localeCompare(b.paths[0]));
+document.getElementById('repoinfo').textContent=`  · ${repo.occurrences.length} ścieżek · ${groups.length} różnych treści`;
+const container=document.getElementById('skills');
+groups.forEach((g,index)=>{const entry=data.contents[g.sha], card=document.createElement('section'),head=document.createElement('div'),title=document.createElement('h2'),meta=document.createElement('p'),paths=document.createElement('p'),source=document.createElement('div');
+ card.className='skill';head.className='head';meta.className=paths.className='meta';source.className='source';
+ title.textContent=`${index+1}. ${entry?.name || g.paths[0]}`;
+ meta.textContent=`${g.paths.length} wystąpień · ${g.paths.length-1} identycznych dodatkowych kopii`;
+ paths.textContent='Ścieżki: '+g.paths.join(' | ');
+ head.append(title,meta,paths);card.append(head,source);container.append(card);
+ if(!entry){source.className='empty';source.textContent='Brak treści w zbiorze.';return}
+ entry.text.split(/\r\n|\n|\r/).forEach((line,n)=>{const row=document.createElement('div'),num=document.createElement('span'),txt=document.createElement('span');row.className='line';num.className='num';num.textContent=String(n+1);txt.className='code';txt.textContent=line;row.append(num,txt);source.append(row)})
+});
+</script></body></html>

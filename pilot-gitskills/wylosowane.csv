@@ -1,0 +1,21 @@
+﻿warstwa,losowanie_pozycja,repozytorium,liczba_sciezek,status_kwalifikacji,prawdopodobienstwo_doboru
+2-5,1,GinoCanessa/dotnet-fhir-packages,5,nie sprawdzono,5.808145343029064e-05
+2-5,2,Ikki-Group/erp,3,nie sprawdzono,5.808145343029064e-05
+2-5,3,SebastianWebdev/procwire-rust,5,nie sprawdzono,5.808145343029064e-05
+2-5,4,Cuncis/wedding-invitation,2,nie sprawdzono,5.808145343029064e-05
+2-5,5,pensarai/skills,3,nie sprawdzono,5.808145343029064e-05
+6-15,1,zhaoyan42/pets-shop,12,nie sprawdzono,0.00010754769740379859
+6-15,2,PulsarMoney/pulsar-skills,6,nie sprawdzono,0.00010754769740379859
+6-15,3,chattocorp/chatto,12,nie sprawdzono,0.00010754769740379859
+6-15,4,frankxai/claude-code-oracle-skills,15,nie sprawdzono,0.00010754769740379859
+6-15,5,dial9-rs/dial9,10,nie sprawdzono,0.00010754769740379859
+16-30,1,SuuTTT/autosota-lite,28,nie sprawdzono,0.00033581838941500435
+16-30,2,nimbalyst/skills,26,nie sprawdzono,0.00033581838941500435
+16-30,3,weisberg/dotclaude,23,nie sprawdzono,0.00033581838941500435
+16-30,4,pachca/openapi,27,nie sprawdzono,0.00033581838941500435
+16-30,5,utexasscott/claude-assistant,17,nie sprawdzono,0.00033581838941500435
+31-50,1,jaksa76/agentize,45,nie sprawdzono,0.0005019240421616195
+31-50,2,ansible-community/ai-forge,33,nie sprawdzono,0.0005019240421616195
+31-50,3,cano721/ai-harness,47,nie sprawdzono,0.0005019240421616195
+51-100,1,Kaakati/rails-enterprise-dev,77,nie sprawdzono,0.0005058168942842691
+51-100,2,lbouriez/Squad-Templates,92,nie sprawdzono,0.0005058168942842691
