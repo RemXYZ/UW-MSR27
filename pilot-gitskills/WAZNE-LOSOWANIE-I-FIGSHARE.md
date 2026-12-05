@@ -25,5 +25,5 @@ zachowaj też:
 - ewentualne inne seedy użyte później, np. przy losowaniu par do ręcznej oceny.
 
 Obecna lista to kandydaci: kwalifikacja według kryteriów Stencla jest do
-wykonania. `losowanie.json` znajduje się również w `paczka-dla-rema.zip`.
+wykonania. Szczegóły losowania znajdują się w `losowanie.json`.
 Przed umieszczeniem paczki na Figshare trzeba przygotować anonimową wersję.

@@ -3,7 +3,6 @@ import csv
 import hashlib
 import html
 import json
-import zipfile
 from collections import defaultdict
 from pathlib import Path
 import pyarrow as pa
@@ -103,9 +102,6 @@ zakres artifacts, nie tylko dokładnie SKILL.md. Repozytoria nie zostały jeszcz
 według reguł Stencla. Puste treści lub wątpliwości co do oryginalnych bajtów są oznaczone w JSON.
 '''
 (BASE / 'README-dla-rema.txt').write_text(notes, encoding='utf-8')
-with zipfile.ZipFile(BASE / 'paczka-dla-rema.zip', 'w', compression=zipfile.ZIP_DEFLATED) as z:
-    for name in ['dane-dla-rema.json', 'lista_repozytoriow.csv', 'losowanie.json', 'README-dla-rema.txt']:
-        z.write(BASE / name, name)
 print(json.dumps({'repositories':len(catalog), 'occurrences':sum(x['skille_wystapienia'] for x in catalog),
                   'unique_hashes_global':len(hashes), 'missing_hashes':[h for h in hashes if h not in contents],
                   'unverified_hashes':[h for h in hashes if h in contents and not data['contents'][h]['git_blob_verified']],
