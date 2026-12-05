@@ -6,10 +6,8 @@ Stan: wyodrębniono dane 20 wylosowanych kandydatów z pełnej tabeli GitSkills.
 
 - `index.html` — lista repozytoriów z odnośnikami do przeglądów w folderze `przeglady/`.
 - `lista_repozytoriow.csv` — liczby wystąpień i różnych treści na repozytorium.
-- `dane-dla-rema.json` — dane dla Rema: repozytoria, ścieżki i treści skilli.
-- `README-dla-rema.txt` — opis danych dla Rema.
-- `przygotuj_probke.py` — odtworzenie eksportu z tabeli artifacts w cache.
-- `generuj_przeglady.py` — odtworzenie stron przeglądu z zapisanego JSON.
+- `dla-rema/` — dane dla Rema i ich opis.
+- `skrypty/` — kod losowania, przygotowania danych i tworzenia przeglądów.
 
 Eksport obejmuje 488 wystąpień i 382 różne hashe łącznie we wszystkich
 repozytoriach. Wszystkie treści są dostępne i zgodne z Git blob SHA.

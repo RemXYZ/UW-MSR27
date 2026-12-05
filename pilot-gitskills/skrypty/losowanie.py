@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parent.parent
 SOURCE = BASE.parent / 'gitskills-repos/results/skills_per_repository.csv'
 if not SOURCE.exists():
     SOURCE = BASE.parent / 'UW-MSR27/gitskills-repos/results/skills_per_repository.csv'

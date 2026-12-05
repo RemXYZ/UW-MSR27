@@ -7,7 +7,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.ipc as ipc
 
-base = Path(__file__).resolve().parent
+base = Path(__file__).resolve().parent.parent
 workspace = base.parent if (base.parent / 'gitskills-cache').exists() else base.parent.parent
 root = workspace / 'gitskills-cache/mvaccargiu___gitskills/artifacts/0.0.0/ebab17454a7c236f8f26b183567f1a126f42e3f8'
 files = sorted(root.glob('gitskills-train-*-of-00031.arrow'))

@@ -9,7 +9,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.ipc as ipc
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parent.parent
 REV = 'ebab17454a7c236f8f26b183567f1a126f42e3f8'
 WORKSPACE = BASE.parent if (BASE.parent / 'gitskills-cache').exists() else BASE.parent.parent
 ROOT = WORKSPACE / 'gitskills-cache/mvaccargiu___gitskills/artifacts/0.0.0' / REV
@@ -77,8 +77,10 @@ for entry in selected:
 with (BASE / 'lista_repozytoriow.csv').open('w', encoding='utf-8-sig', newline='') as f:
     out = csv.DictWriter(f, fieldnames=catalog[0].keys()); out.writeheader(); out.writerows(catalog)
 raw_json = json.dumps(data, ensure_ascii=False, indent=2)
-(BASE / 'dane-dla-rema.json').write_text(raw_json + '\n', encoding='utf-8')
-template = (BASE / 'widok-szablon.txt').read_text(encoding='utf-8')
+rema = BASE / 'dla-rema'
+rema.mkdir(exist_ok=True)
+(rema / 'dane-dla-rema.json').write_text(raw_json + '\n', encoding='utf-8')
+template = (BASE / 'skrypty' / 'widok-szablon.txt').read_text(encoding='utf-8')
 views = BASE / 'przeglady'
 views.mkdir(exist_ok=True)
 for i, repo in enumerate(data['repositories'], 1):
@@ -101,7 +103,7 @@ Nie pobierano plików pomocniczych ani repozytoriów GitHub. Liczby ścieżek ob
 zakres artifacts, nie tylko dokładnie SKILL.md. Repozytoria nie zostały jeszcze zakwalifikowane
 według reguł Stencla. Puste treści lub wątpliwości co do oryginalnych bajtów są oznaczone w JSON.
 '''
-(BASE / 'README-dla-rema.txt').write_text(notes, encoding='utf-8')
+(rema / 'README.md').write_text(notes, encoding='utf-8')
 print(json.dumps({'repositories':len(catalog), 'occurrences':sum(x['skille_wystapienia'] for x in catalog),
                   'unique_hashes_global':len(hashes), 'missing_hashes':[h for h in hashes if h not in contents],
                   'unverified_hashes':[h for h in hashes if h in contents and not data['contents'][h]['git_blob_verified']],

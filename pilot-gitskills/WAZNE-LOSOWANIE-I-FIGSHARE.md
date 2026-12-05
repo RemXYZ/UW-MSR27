@@ -17,7 +17,7 @@ jest w `wylosowane.csv` i `lista_repozytoriow.csv`.
 Do odtworzenia wyniku nie wystarcza sam seed. W przyszłej paczce badawczej
 zachowaj też:
 
-- `losowanie.json`, `losowanie.py`, `wylosowane.csv` i listę repozytoriów;
+- `losowanie.json`, `skrypty/losowanie.py`, `wylosowane.csv` i listę repozytoriów;
 - wejściowe `skills_per_repository.csv`, którego hash zapisano w `losowanie.json`,
   albo sposób odtworzenia tej listy z przypiętej wersji GitSkills;
 - kod przygotowania danych, wersje zależności i instrukcję uruchomienia;

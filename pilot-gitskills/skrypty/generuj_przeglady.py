@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 
-base = Path(__file__).resolve().parent
-data = json.loads((base / 'dane-dla-rema.json').read_text(encoding='utf-8'))
-template = (base / 'widok-szablon.txt').read_text(encoding='utf-8')
+base = Path(__file__).resolve().parent.parent
+data = json.loads((base / 'dla-rema' / 'dane-dla-rema.json').read_text(encoding='utf-8'))
+template = (base / 'skrypty' / 'widok-szablon.txt').read_text(encoding='utf-8')
 out = base / 'przeglady'
 out.mkdir(exist_ok=True)
 for i, repo in enumerate(data['repositories'], 1):
