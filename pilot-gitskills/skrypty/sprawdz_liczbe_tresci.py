@@ -13,7 +13,7 @@ root = workspace / 'gitskills-cache/mvaccargiu___gitskills/artifacts/0.0.0/ebab1
 files = sorted(root.glob('gitskills-train-*-of-00031.arrow'))
 if len(files) != 31:
     raise SystemExit(f'Niekompletny cache: znaleziono {len(files)} z 31 części.')
-with (base / 'wylosowane.csv').open(encoding='utf-8-sig', newline='') as f:
+with (base / 'dane' / 'wylosowane.csv').open(encoding='utf-8-sig', newline='') as f:
     selected = list(csv.DictReader(f))
 names = [r['repozytorium'] for r in selected]
 sets = defaultdict(set)
@@ -46,6 +46,6 @@ for row in selected:
                     'liczba_sciezek_w_cache': counts[name], 'rozne_hashe': distinct,
                     'brak_hasha': missing[name],
                     'w_zadanym_przedziale': not missing[name] and lo <= distinct <= hi})
-with (base / 'sprawdzenie_unikalnych_tresci.csv').open('w', encoding='utf-8-sig', newline='') as f:
+with (base / 'dane' / 'sprawdzenie_unikalnych_tresci.csv').open('w', encoding='utf-8-sig', newline='') as f:
     writer = csv.DictWriter(f, fieldnames=results[0].keys()); writer.writeheader(); writer.writerows(results)
 print(json.dumps({'liczba_rekordow': total, 'wyniki': results}, ensure_ascii=False, indent=2))

@@ -16,7 +16,7 @@ ROOT = WORKSPACE / 'gitskills-cache/mvaccargiu___gitskills/artifacts/0.0.0' / RE
 FILES = sorted(ROOT.glob('gitskills-train-*-of-00031.arrow'))
 if len(FILES) != 31:
     raise SystemExit(f'Niekompletny cache: {len(FILES)}/31 plików')
-with (BASE / 'wylosowane.csv').open(encoding='utf-8-sig', newline='') as f:
+with (BASE / 'dane' / 'wylosowane.csv').open(encoding='utf-8-sig', newline='') as f:
     selected = list(csv.DictReader(f))
 names = [r['repozytorium'] for r in selected]
 occurrences = defaultdict(list)
@@ -74,7 +74,7 @@ for entry in selected:
     data['repositories'].append({'repository': name, 'stratum_by_occurrences': entry['warstwa'],
                                  'eligibility': 'not_reviewed', 'occurrences': rows})
 
-with (BASE / 'lista_repozytoriow.csv').open('w', encoding='utf-8-sig', newline='') as f:
+with (BASE / 'dane' / 'lista_repozytoriow.csv').open('w', encoding='utf-8-sig', newline='') as f:
     out = csv.DictWriter(f, fieldnames=catalog[0].keys()); out.writeheader(); out.writerows(catalog)
 raw_json = json.dumps(data, ensure_ascii=False, indent=2)
 rema = BASE / 'dla-rema'

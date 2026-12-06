@@ -5,7 +5,7 @@
 Stan: wyodrębniono dane 20 wylosowanych kandydatów z pełnej tabeli GitSkills.
 
 - `index.html` — lista repozytoriów z odnośnikami do przeglądów w folderze `przeglady/`.
-- `lista_repozytoriow.csv` — liczby wystąpień i różnych treści na repozytorium.
+- `dane/` — lista repozytoriów, komentarze i informacje o losowaniu.
 - `dla-rema/` — dane dla Rema i ich opis.
 - `skrypty/` — kod losowania, przygotowania danych i tworzenia przeglądów.
 
