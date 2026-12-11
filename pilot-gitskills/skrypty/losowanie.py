@@ -9,8 +9,6 @@ BASE = Path(__file__).resolve().parent.parent
 DANE = BASE / 'dane'
 DANE.mkdir(exist_ok=True)
 SOURCE = BASE.parent / 'gitskills-repos/results/skills_per_repository.csv'
-if not SOURCE.exists():
-    SOURCE = BASE.parent / 'UW-MSR27/gitskills-repos/results/skills_per_repository.csv'
 SEED = 'msr-pilot-2026-12-05'
 REVISION = 'ebab17454a7c236f8f26b183567f1a126f42e3f8'
 STRATA = [(2, 5, 5), (6, 15, 5), (16, 30, 5), (31, 50, 3), (51, 100, 2)]
@@ -35,7 +33,7 @@ with (DANE / 'wylosowane.csv').open('w', encoding='utf-8-sig', newline='') as f:
     w = csv.DictWriter(f, fieldnames=chosen[0].keys()); w.writeheader(); w.writerows(chosen)
 metadata = {'seed': SEED, 'algorytm': 'SHA-256(UTF-8(seed + NUL + repo_full_name)), rosnąco; pierwsze n w warstwie',
             'dataset': 'mvaccargiu/gitskills', 'revision': REVISION,
-            'source_file': 'UW-MSR27/gitskills-repos/results/skills_per_repository.csv',
+            'source_file': 'gitskills-repos/results/skills_per_repository.csv',
             'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
             'warstwy': populations, 'uwaga': 'Liczba ścieżek artefaktów, nie liczba unikatowych treści. Repozytoria nie zostały jeszcze zakwalifikowane.'}
 (DANE / 'losowanie.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

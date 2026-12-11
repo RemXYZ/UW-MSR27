@@ -1,43 +1,51 @@
 # Odwołania do plików: pilotaż 20 repozytoriów
 
-Analiza obejmuje 20 repozytoriów z `pilot-gitskills/lista_repozytoriow.csv`, oraz plików pomocniczych tych repozytorów z datasetu GitSkills. Jednostką jest repozytorium i ścieżka; identyczne skille pod różnymi ścieżkami liczą się osobno.
+Badamy 488 wystąpień skilli, odpowiadających 382 różnym treściom w obrębie repozytoriów. Repozytoria są wylosowanymi kandydatami i nie zostały jeszcze zakwalifikowane według uzgodnionych kryteriów.
 
-W pierwszym etapie w treściach skilli zostały znalezione odwołania do plików. Wyszukiwanie odbywało się po ustalonej liście rozszerzeń (np. .json, .cpp) i kilku popularnych nazwach plików (np. README). Nazwy zostawały następnie przycięte w celu zostawienia jedynie nazwy pliku, ścieżka i inne symbole wynikające z redakcji tekstu usuwane. Występowały również zapisy listowe, np. `{decode,trace_parser,trace_analysis,flamegraph,format,panel_layout}.js`. Te mające więcej niż 2 elementy rozbiłam. Pojedynczy element w nawiasach w nazwie, np. `{entity}.service.ts`, jest traktowany jako szablon.
+Ekstraktor szuka nazw plików według listy rozszerzeń i wybranych nazw bez rozszerzeń, pomija adresy internetowe oraz rozwija listy w nawiasach. Samodzielne zapisy `Node.js` i `Next.js`, niezależnie od wielkości liter, są odrzucane jako nazwy technologii; jawne ścieżki, np. `./Node.js`, pozostają kandydatami. Ta reguła może pominąć rzeczywisty plik podany bez ścieżki. Wykryte szablony są uwzględnione w miarach. Zapis, kontekst i numer linii zachowujemy w `wyniki/odwolania.csv`.
 
-Pliki pomocnicze wyodrębniono dodatkowo z pełnej tabeli `artifact_siblings` GitSkills. W widoku HTML podano liczbę i listę odrębnych ścieżek plików przy reprezentatywnych skillach oraz liczbę skilli objętych tymi danymi. Są to dane o plikach zaobserwowanych przez GitSkills, a nie pełny spis repozytorium.
+## Gdzie znaleźć wyniki
 
-Co znajduje się w artifact_siblings:
+**W głównej tabeli `html/index.html`**, osobno dla każdego repozytorium, znajdują się:
 
-```text
-repo/
-├── src/
-│   └── main.py                  ← poza zakresem artifact_siblings
-└── skills/
-    └── analyze/
-        ├── SKILL.md
-        ├── references/
-        │   └── guide.md         ← może być w artifact_siblings
-        └── scripts/
-            └── check.py         ← może być w artifact_siblings
-```
+- metryki A, B i C dotyczące wspólnych **nazw** — dla wszystkich wystąpień oraz po zredukowaniu identycznych kopii;
+- liczba różnych nazw podanych bez ścieżki oraz liczba takich odwołań — dla wszystkich wystąpień;
+- liczba wspólnych wyliczonych **ścieżek** — dla obu wariantów;
+- liczba plików pomocniczych i pokrycie danych `artifact_siblings`.
 
-Skill może odwoływać się do `src/main.py`, którego nie ma w tabeli `artifact_siblings`, chociaż plik znajduje się w repozytorium. Tabela obejmuje pliki przy reprezentatywnych skillach i w podfolderach ich katalogów, z ograniczeniami zbierania, a nie pełne drzewa repozytoriów. Aby zweryfikować pełną listę plików, trzeba sprawdzić same repozytoria.
+**Na stronie danego repozytorium**, po kliknięciu „Otwórz analizę”, znajdują się:
 
-W tabeli liczba unikalnych skilli oznacza liczbę różnych hashy treści. Dopasowanie odwołania do pliku pomocniczego opiera się wyłącznie na identycznej nazwie pliku w tym samym repozytorium, bez porównania ścieżek; dopasowanie nie potwierdza, że chodzi o ten sam plik. Liczba odwołań zlicza wystąpienia kandydatów po rozwinięciu list, także wielokrotne w jednym skillu. Kolumna „plik pomocniczy w ≥ 2 skillach” liczy różne nazwy plików pomocniczych, które występują w co najmniej dwóch ścieżkach skilli. Liczba plików pomocniczych liczy ścieżki, więc kilka plików o tej samej nazwie może dać jeden dopasowany wynik. Występujące nazwy obejmują również szablony. Przy braku reprezentatywnych skilli wynik dopasowania jest oznaczony jako brak danych.
+- ranking wspólnych nazw dla obu wariantów oraz lista plików pomocniczych;
+- w sekcji „Analiza ścieżek” liczby odwołań bez ścieżki, z wyliczoną ścieżką i ze ścieżką nierozstrzygniętą, a także listy nazw bez ścieżki i nierozstrzygniętych zapisów;
+- w tej samej sekcji trzy miary współwystępowania **wyliczonych ścieżek** oraz lista wspólnych wyliczonych ścieżek i skilli, które je wymieniają, osobno dla obu wariantów;
+- treści skilli i wykryte w nich nazwy z numerami linii.
 
-## Wstępne wyniki
+**W plikach CSV** zapisano dane do dalszej analizy i sprawdzania wyników. `wyniki/odwolania.csv` oraz `wyniki/analiza-sciezek.csv` zawierają poszczególne wykrycia z kontekstem; `wyniki/miary.csv` i `wyniki/ranking.csv` dotyczą nazw, a `wyniki/podsumowanie-sciezek.csv`, `wyniki/miary-sciezek.csv` i `wyniki/wspolne-sciezki.csv` — analizy ścieżek. Szczegółowa lista wszystkich wykryć z kontekstem nie jest osobną tabelą w indeksie. Próbka z ocenami w `wyniki/probka-do-weryfikacji.csv` jest lokalna, nie jest dołączona do repozytorium ani wyświetlana w indeksie.
 
-W 20 repozytoriach przeanalizowano 488 wystąpień skilli, odpowiadających 382 różnym treściom w obrębie repozytoriów. Skrypt wykrył 3806 wystąpień kandydatów na nazwy plików, w tym 35 wystąpień szablonów.
+## Miary i ranking
 
-W 19 repozytoriach wystąpiła co najmniej jedna nazwa wykryta w dwóch lub więcej skillach. Łącznie takich par repozytorium–nazwa było 361. Wynik obejmuje szablony i identyczne kopie skilli pod różnymi ścieżkami; powtórzenie nazwy nie dowodzi odwołania do tego samego pliku.
+W `wyniki/miary.csv` i tabeli indeksu każde repozytorium ma dwa wiersze: wszystkie wystąpienia (ścieżki) oraz różne treści według `file_sha` w tym repozytorium. Dla każdej jednostki dana nazwa jest liczona tylko raz. Podane są liczniki i mianowniki trzech miar:
 
-W tabeli `artifact_siblings` znaleziono 525 różnych ścieżek plików pomocniczych dla tych repozytoriów; dla dwóch repozytoriów żaden skill nie był reprezentantem, więc oznaczono brak danych. Są to wyniki automatyczne do wstępnej oceny, wymagające dalszej weryfikacji.
+- skille mające przynajmniej jedną nazwę w innym skillu / wszystkie skille, także bez trafień;
+- nazwy wykryte w co najmniej dwóch skillach / wszystkie różne wykryte nazwy;
+- pary skilli z przynajmniej jedną wspólną nazwą / wszystkie możliwe pary skilli.
 
-## Pliki do wstępnego przeglądu
+Mianownik zero oznacza brak wartości, nie 0%. `wyniki/ranking.csv` i widok repozytorium przedstawiają wspólne nazwy według liczby skilli, osobno dla obu wariantów. Nazwy porównujemy dokładnie, z uwzględnieniem wielkości liter, po usunięciu katalogu. Zgodność nazwy nie dowodzi odwołania do tego samego pliku ani redundancji instrukcji.
 
-- `html/index.html` i folder `html/przyklady/` — strona z zestawieniem repozytoriów i widokami skilli.
-- `analiza.py` — wykrywanie nazw i przygotowanie wyników analizy.
-- `pliki_pomocnicze.py` — wyodrębnienie plików pomocniczych z lokalnego cache GitSkills.
-- `generuj_html.py` — generowanie stron na podstawie przygotowanych danych.
+Przed filtrowaniem liczby par repozytorium–wspólna nazwa wynosiły 361 i 261, odpowiednio dla wystąpień i unikalnych treści. Po filtrowaniu jest to 355 i 255; pozostało 3757 wystąpień kandydatów po rozwinięciu list. Są to wyniki automatyczne, wymagające weryfikacji.
 
-Do obejrzenia gotowej strony wystarczy folder `html` oraz ten opis. Uruchomienie skryptów wymaga dodatkowo danych wejściowych i lokalnego cache opisanych w `README.md`; odnośniki do wcześniejszych widoków skilli na stronie wymagają również folderu `pilot-gitskills/przeglady/`.
+## Ręczna weryfikacja
+
+`wyniki/probka-do-weryfikacji.csv` to 100 losowych wierszy z wykrytych wystąpień po filtrowaniu; ziarno `msr-shared-files-review-2026-12-11`, `random.Random(...).sample` w Pythonie, kolejność danych jak w `wyniki/odwolania.csv`. Rozwinięte elementy list są osobnymi kandydatami, a kopie skilli mogą pojawić się więcej niż raz. Wstępny przegląd kontekstu wykonany przez asystenta oznaczył 96 trafień jako nazwy plików lub ich przykłady, a 4 jako błędne: trzy niepełne nazwy z dłuższym rozszerzeniem oraz wywołanie metody `format.html`. Oceny są zapisane w polach `ocena` i `uwagi` i warto je niezależnie sprawdzić. Obecność przykładowej nazwy traktowano jako poprawne wykrycie nazwy, bez potwierdzania istnienia pliku. Przegląd pozwoli ocenić trafność próby wykryć, ale nie wykrywa przeoczonych odwołań. Skrypt nie nadpisuje istniejącej próbki, by zachować oceny; po zmianie ekstraktora należy ją świadomie zarchiwizować i wylosować ponownie.
+
+## Pliki pomocnicze
+
+`artifact_siblings` obejmuje wybrane pliki przy reprezentatywnych skillach, nie pełne drzewa repozytoriów. Zestawienie pokazuje liczbę ścieżek i pokrycie wystąpień skilli; brak danych różni się od zera. Dopasowanie do nazwy pliku pomocniczego jest oparte tylko na nazwie. `wyniki/wspolne.csv` zawiera dodatkowo kandydatów o zgodnych wyliczonych ścieżkach względnych, bez sprawdzenia istnienia lub sposobu interpretacji ścieżki w repozytorium.
+
+## Osobna analiza ścieżek
+
+Każde wykryte odwołanie klasyfikujemy w `wyniki/analiza-sciezek.csv` do jednej z trzech kategorii: sama nazwa bez katalogu; jawna ścieżka względna rozpoczynająca się od `./` albo `../`, którą można znormalizować względem katalogu skilla bez wyjścia poza repozytorium; lub pozostała, nierozstrzygnięta ścieżka, w tym zapisy takie jak `docs/plik.md` oraz ścieżki zawierające szablony. Nie ustalamy, czy plik istnieje ani czy ścieżkę należy interpretować względem katalogu skilla. Liczby opisują wykryte odwołania, nie faktyczną liczbę plików. Po rozwinięciu list każdy element jest osobnym odwołaniem.
+
+`wyniki/podsumowanie-sciezek.csv` zawiera trzy liczby dla wszystkich wystąpień oraz liczbę różnych nazw bez ścieżki, osobno w każdym repozytorium. Kategorie dotyczą zapisów: ta sama nazwa może występować zarówno ze ścieżką, jak i bez niej. W pilotażu wśród 3757 odwołań 2146 podaje samą nazwę, 122 ma wyliczoną ścieżkę względną, a 1489 ma ścieżkę nierozstrzygniętą.
+
+`wyniki/miary-sciezek.csv` zawiera analogiczne trzy miary współwystępowania dla każdej jednostki i obu wariantów. Liczymy wyłącznie skille z co najmniej jedną wyliczoną ścieżką, różne wyliczone ścieżki oraz pary takich skilli; jest to analiza dostępnej części danych, a nie odsetek wszystkich skilli lub wszystkich rzeczywistych plików. `wyniki/wspolne-sciezki.csv` podaje wspólne ścieżki, liczbę skilli i ich ścieżki. Identyczne treści mogą znajdować się w różnych katalogach: w wariancie po scaleniu ich ścieżki docelowe stanowią sumę ścieżek wyliczonych dla poszczególnych kopii. W próbie znaleziono po 7 par repozytorium–wspólna wyliczona ścieżka w każdym z wariantów. Są to kandydaci do weryfikacji, nie potwierdzone wspólne pliki.

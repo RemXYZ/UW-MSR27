@@ -24,6 +24,6 @@ zachowaj też:
 - decyzje o kwalifikacji i odrzuceniach, powody oraz kolejność zastępczych kandydatów;
 - ewentualne inne seedy użyte później, np. przy losowaniu par do ręcznej oceny.
 
-Obecna lista to kandydaci: kwalifikacja według kryteriów Stencla jest do
+Obecna lista to kandydaci: kwalifikacja według uzgodnionych kryteriów jest do
 wykonania. Szczegóły losowania znajdują się w `dane/losowanie.json`.
 Przed umieszczeniem paczki na Figshare trzeba przygotować anonimową wersję.

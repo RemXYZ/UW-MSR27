@@ -7,8 +7,8 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.ipc as ipc
 
-base = Path(__file__).resolve().parent
-source = json.loads((base.parent / 'pilot-gitskills/dla-rema/dane-dla-rema.json').read_text(encoding='utf-8'))
+base = Path(__file__).resolve().parent.parent
+source = json.loads((base.parent / 'pilot-gitskills/eksport/dane-skilli.json').read_text(encoding='utf-8'))
 repos = source['repositories'][:20]
 names = [r['repository'] for r in repos]
 cache = base.parent.parent / 'gitskills-cache/mvaccargiu___gitskills'
@@ -49,6 +49,6 @@ for repo in repos:
     item['representatives'].sort(key=lambda x: x['path'])
     item['non_representatives'].sort(key=lambda x: x['path'])
     assert len(item['representatives']) + len(item['non_representatives']) == len(repo['occurrences'])
-(base / 'pliki-pomocnicze.json').write_text(json.dumps({'revision': revision, 'repos': result}, ensure_ascii=False, indent=2), encoding='utf-8')
+(base / 'wyniki' / 'pliki-pomocnicze.json').write_text(json.dumps({'revision': revision, 'repos': result}, ensure_ascii=False, indent=2), encoding='utf-8')
 for name, item in result.items():
     print(name, len(item['files']), 'representatives', len(item['representatives']), 'nonrepresentatives', len(item['non_representatives']), 'other', len(item['other_entries']))

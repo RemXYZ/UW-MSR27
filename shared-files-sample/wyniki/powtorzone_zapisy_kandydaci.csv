@@ -124,10 +124,8 @@ Kaakati/rails-enterprise-dev,views.ar.yml,2,2,plugins/rails-enterprise-dev/skill
 Kaakati/rails-enterprise-dev,views.en.yml,2,2,plugins/rails-enterprise-dev/skills/localization/SKILL.md | plugins/reactree-rails-dev/skills/localization/SKILL.md
 Kaakati/rails-enterprise-dev,vnd.turbo-stream.html,2,2,plugins/rails-enterprise-dev/skills/hotwire-patterns/SKILL.md | plugins/rails-enterprise-dev/skills/rspec-testing-patterns/SKILL.md
 Kaakati/rails-enterprise-dev,{component}_component.rb,2,2,plugins/rails-enterprise-dev/skills/rails-error-prevention/SKILL.md | plugins/reactree-rails-dev/skills/rails-error-prevention/SKILL.md
-PulsarMoney/pulsar-skills,Next.js,2,7,skills/design-motion-principles/SKILL.md | skills/react-best-practices/SKILL.md
 SebastianWebdev/procwire-rust,01-PROTOCOL-SPEC.md,3,4,.claude/skills/procwire-control-plane/SKILL.md | .claude/skills/procwire-msgpack-interop/SKILL.md | .claude/skills/procwire-wire-protocol/SKILL.md
 SebastianWebdev/procwire-rust,CLAUDE.md,2,6,.claude/skills/procwire-msgpack-interop/SKILL.md | .claude/skills/procwire-testing/SKILL.md
-SebastianWebdev/procwire-rust,Node.js,2,6,.claude/skills/procwire-msgpack-interop/SKILL.md | .claude/skills/procwire-testing/SKILL.md
 SebastianWebdev/procwire-rust,client.rs,4,7,.claude/skills/procwire-client-api/SKILL.md | .claude/skills/procwire-control-plane/SKILL.md | .claude/skills/procwire-testing/SKILL.md | .claude/skills/procwire-wire-protocol/SKILL.md
 SebastianWebdev/procwire-rust,writer.rs,2,6,.claude/skills/procwire-testing/SKILL.md | .claude/skills/procwire-wire-protocol/SKILL.md
 SuuTTT/autosota-lite,.env,5,19,plugins/autosota-lite/skills/paper-result-aggregator/SKILL.md | plugins/autosota-lite/skills/util-gpu-scheduler/SKILL.md | plugins/autosota-lite/skills/util-hf-dataset/SKILL.md | plugins/autosota-lite/skills/util-key-manager/SKILL.md | plugins/autosota-lite/skills/util-notifier/SKILL.md
@@ -189,7 +187,7 @@ ansible-community/ai-forge,tests.yml,2,4,ansible-collection-sdlc/module/skills/c
 ansible-community/ai-forge,tox.ini,3,18,ansible-collection-sdlc/module/skills/docs-generate/SKILL.md | ansible-collection-sdlc/module/skills/stable-release/SKILL.md | ansible-collection-sdlc/module/skills/tox-lint/SKILL.md
 cano721/ai-harness,CLAUDE.md,2,13,skills/harness-init/SKILL.md | skills/harness-team/SKILL.md
 cano721/ai-harness,MASTER.md,2,6,teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
-cano721/ai-harness,Next.js,3,7,skills/harness-init/SKILL.md | teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
+cano721/ai-harness,Next.js,3,3,skills/harness-init/SKILL.md | teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
 cano721/ai-harness,b.pdf,2,2,teams/planning/bundle-claude/skills/markitdown-converter/SKILL.md | teams/planning/bundle-codex/skills/markitdown-converter/SKILL.md
 cano721/ai-harness,checkout.md,2,2,teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
 cano721/ai-harness,config.toml,2,2,teams/planning/bundle-codex/skills/figma-implement-design/SKILL.md | teams/planning/bundle-codex/skills/playwright-interactive/SKILL.md
@@ -231,7 +229,6 @@ chattocorp/chatto,projection_subjects_test.go,2,5,.agents/skills/chatto-architec
 chattocorp/chatto,realtime.go,2,3,.agents/skills/chatto-release-checklist/SKILL.md | .agents/skills/chatto-security-review/SKILL.md
 chattocorp/chatto,server.go,2,3,.agents/skills/chatto-release-checklist/SKILL.md | .agents/skills/chatto-security-review/SKILL.md
 chattocorp/chatto,subjects.go,2,3,.agents/skills/chatto-architecture-inventory/SKILL.md | .agents/skills/chatto-event-sourcing/SKILL.md
-dial9-rs/dial9,Node.js,2,3,dial9-viewer/skills/dial9-s3-analysis/SKILL.md | dial9-viewer/skills/dial9-trace-analysis/SKILL.md
 dial9-rs/dial9,analyze.js,6,26,dial9-viewer/skills/dial9-diagnose-long-poll/SKILL.md | dial9-viewer/skills/dial9-s3-analysis/SKILL.md | dial9-viewer/skills/dial9-toolkit/SKILL.md | dial9-viewer/skills/dial9-trace-analysis/SKILL.md | dial9-viewer/skills/dial9-trace-recipes/SKILL.md | dial9-viewer/skills/dial9-zoom-window/SKILL.md
 dial9-rs/dial9,decode.js,2,4,dial9-viewer/skills/dial9-html-report/SKILL.md | dial9-viewer/skills/dial9-toolkit/SKILL.md
 dial9-rs/dial9,dispatch.rs,2,3,dial9-viewer/skills/dial9-html-report/SKILL.md | dial9-viewer/skills/dial9-trace-loading/SKILL.md
@@ -240,7 +237,6 @@ dial9-rs/dial9,red_flag_scan.js,3,6,dial9-viewer/skills/dial9-diagnose-long-poll
 dial9-rs/dial9,trace_analysis.js,4,16,dial9-viewer/skills/dial9-html-report/SKILL.md | dial9-viewer/skills/dial9-toolkit/SKILL.md | dial9-viewer/skills/dial9-trace-analysis/SKILL.md | dial9-viewer/skills/dial9-trace-recipes/SKILL.md
 dial9-rs/dial9,trace_parser.js,5,18,dial9-viewer/skills/dial9-html-report/SKILL.md | dial9-viewer/skills/dial9-toolkit/SKILL.md | dial9-viewer/skills/dial9-trace-analysis/SKILL.md | dial9-viewer/skills/dial9-trace-loading/SKILL.md | dial9-viewer/skills/dial9-trace-recipes/SKILL.md
 frankxai/claude-code-oracle-skills,Mermaid.js,2,8,plugins/oracle-diagram-generator/skills/SKILL.md | skills/oracle-diagram-generator/SKILL.md
-frankxai/claude-code-oracle-skills,Next.js,2,3,plugins/oci-services-expert/skills/SKILL.md | skills/oracle-diagram-generator/SKILL.md
 frankxai/claude-code-oracle-skills,agent.yaml,2,2,plugins/oracle-agent-spec/skills/SKILL.md | skills/oracle-agent-spec/SKILL.md
 frankxai/claude-code-oracle-skills,my_agent.yaml,2,4,plugins/oracle-agent-spec/skills/SKILL.md | skills/oracle-agent-spec/SKILL.md
 frankxai/claude-code-oracle-skills,nim-setup.sh,2,2,plugins/oracle-ai-architect/skills/SKILL.md | skills/oracle-ai-architect/SKILL.md
@@ -253,7 +249,6 @@ jaksa76/agentize,CLAUDE.md,17,66,.claude/skills/do-next-task/SKILL.md | .claude/
 jaksa76/agentize,CONTRIBUTING.md,2,4,.claude/skills/improve-c6-1/SKILL.md | .claude/skills/verify-c6-1/SKILL.md
 jaksa76/agentize,GOALS.md,2,2,.claude/skills/verify-c4-1/SKILL.md | plugins/agentize/skills/verify-c4-1/SKILL.md
 jaksa76/agentize,Makefile,4,5,.claude/skills/improve-c1-1/SKILL.md | .claude/skills/improve-c2-1/SKILL.md | .claude/skills/verify-c5-1/SKILL.md | plugins/agentize/skills/verify-c5-1/SKILL.md
-jaksa76/agentize,Node.js,5,9,.claude/skills/improve-a7/SKILL.md | .claude/skills/improve-c2-1/SKILL.md | .claude/skills/improve-c6-1/SKILL.md | .claude/skills/improve-c7-1/SKILL.md | .claude/skills/improve-c8-2/SKILL.md
 jaksa76/agentize,README,16,42,.claude/skills/improve-c1-1/SKILL.md | .claude/skills/improve-c2-1/SKILL.md | .claude/skills/improve-c3-1/SKILL.md | .claude/skills/improve-c4-1/SKILL.md | .claude/skills/verify-a1/SKILL.md | .claude/skills/verify-c1-1/SKILL.md | .claude/skills/verify-c2-1/SKILL.md | .claude/skills/verify-c3-1/SKILL.md | .claude/skills/verify-c4-1/SKILL.md | .claude/skills/verify-c5-1/SKILL.md | plugins/agentize/skills/assess-readiness/SKILL.md | plugins/agentize/skills/verify-c1-1/SKILL.md | plugins/agentize/skills/verify-c2-1/SKILL.md | plugins/agentize/skills/verify-c3-1/SKILL.md | plugins/agentize/skills/verify-c4-1/SKILL.md | plugins/agentize/skills/verify-c5-1/SKILL.md
 jaksa76/agentize,README.md,6,9,.claude/skills/improve-c1-1/SKILL.md | .claude/skills/improve-c2-1/SKILL.md | .claude/skills/improve-c4-1/SKILL.md | .claude/skills/verify-a1/SKILL.md | .claude/skills/verify-c1-1/SKILL.md | plugins/agentize/skills/verify-c1-1/SKILL.md
 jaksa76/agentize,REQUIREMENTS.md,2,2,.claude/skills/verify-c4-1/SKILL.md | plugins/agentize/skills/verify-c4-1/SKILL.md
@@ -269,7 +264,6 @@ jaksa76/agentize,ruff.toml,2,2,.claude/skills/improve-c6-1/SKILL.md | .claude/sk
 jaksa76/agentize,settings.json,8,9,.claude/skills/improve-a5/SKILL.md | .claude/skills/improve-a8/SKILL.md | .claude/skills/improve-c4-1/SKILL.md | .claude/skills/improve-c8-1/SKILL.md | .claude/skills/verify-a1/SKILL.md | .claude/skills/verify-a3/SKILL.md | .claude/skills/verify-a6/SKILL.md | .claude/skills/verify-a8/SKILL.md
 jaksa76/agentize,setup.sh,3,6,.claude/skills/improve-c2-1/SKILL.md | .claude/skills/verify-c2-1/SKILL.md | plugins/agentize/skills/verify-c2-1/SKILL.md
 lbouriez/Squad-Templates,.env,5,30,Expo-Squad/.copilot/skills/gh-auth-isolation/SKILL.md | Expo-Squad/.copilot/skills/secret-handling/SKILL.md | Expo-Squad/.squad/templates/skills/gh-auth-isolation/SKILL.md | Nectari-Devops-Squad/.copilot/skills/gh-auth-isolation/SKILL.md | Nectari-Devops-Squad/.squad/templates/skills/gh-auth-isolation/SKILL.md
-lbouriez/Squad-Templates,Node.js,10,16,Expo-Squad/.copilot/skills/git-workflow/SKILL.md | Expo-Squad/.copilot/skills/windows-compatibility/SKILL.md | Expo-Squad/.squad/templates/skills/git-workflow/SKILL.md | Expo-Squad/.squad/templates/skills/squad-conventions/SKILL.md | Expo-Squad/.squad/templates/skills/windows-compatibility/SKILL.md | Nectari-Devops-Squad/.copilot/skills/git-workflow/SKILL.md | Nectari-Devops-Squad/.copilot/skills/squad-conventions/SKILL.md | Nectari-Devops-Squad/.copilot/skills/windows-compatibility/SKILL.md | Nectari-Devops-Squad/.squad/templates/skills/git-workflow/SKILL.md | Nectari-Devops-Squad/.squad/templates/skills/windows-compatibility/SKILL.md
 lbouriez/Squad-Templates,README,4,8,Expo-Squad/.copilot/skills/distributed-mesh/SKILL.md | Expo-Squad/.squad/templates/skills/distributed-mesh/SKILL.md | Nectari-Devops-Squad/.copilot/skills/distributed-mesh/SKILL.md | Nectari-Devops-Squad/.squad/templates/skills/distributed-mesh/SKILL.md
 lbouriez/Squad-Templates,SKILL.md,5,5,Expo-Squad/.copilot/skills/reskill/SKILL.md | Expo-Squad/.squad/templates/skills/squad-conventions/SKILL.md | Nectari-Devops-Squad/.copilot/skills/reskill/SKILL.md | Nectari-Devops-Squad/.copilot/skills/squad-conventions/SKILL.md | Nectari-Devops-Squad/.squad/templates/skills/reskill/SKILL.md
 lbouriez/Squad-Templates,SUMMARY.md,4,20,Expo-Squad/.copilot/skills/distributed-mesh/SKILL.md | Expo-Squad/.squad/templates/skills/distributed-mesh/SKILL.md | Nectari-Devops-Squad/.copilot/skills/distributed-mesh/SKILL.md | Nectari-Devops-Squad/.squad/templates/skills/distributed-mesh/SKILL.md

@@ -6,7 +6,7 @@ Stan: wyodrębniono dane 20 wylosowanych kandydatów z pełnej tabeli GitSkills.
 
 - `index.html` — lista repozytoriów z odnośnikami do przeglądów w folderze `przeglady/`.
 - `dane/` — lista repozytoriów, komentarze i informacje o losowaniu.
-- `dla-rema/` — dane dla Rema i ich opis.
+- `eksport/` — dane skilli i ich opis.
 - `skrypty/` — kod losowania, przygotowania danych i tworzenia przeglądów.
 
 Eksport obejmuje 488 wystąpień i 382 różne hashe łącznie we wszystkich

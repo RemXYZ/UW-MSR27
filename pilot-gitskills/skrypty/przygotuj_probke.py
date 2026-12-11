@@ -77,9 +77,9 @@ for entry in selected:
 with (BASE / 'dane' / 'lista_repozytoriow.csv').open('w', encoding='utf-8-sig', newline='') as f:
     out = csv.DictWriter(f, fieldnames=catalog[0].keys()); out.writeheader(); out.writerows(catalog)
 raw_json = json.dumps(data, ensure_ascii=False, indent=2)
-rema = BASE / 'dla-rema'
-rema.mkdir(exist_ok=True)
-(rema / 'dane-dla-rema.json').write_text(raw_json + '\n', encoding='utf-8')
+eksport = BASE / 'eksport'
+eksport.mkdir(exist_ok=True)
+(eksport / 'dane-skilli.json').write_text(raw_json + '\n', encoding='utf-8')
 template = (BASE / 'skrypty' / 'widok-szablon.txt').read_text(encoding='utf-8')
 views = BASE / 'przeglady'
 views.mkdir(exist_ok=True)
@@ -90,11 +90,11 @@ for i, repo in enumerate(data['repositories'], 1):
     (views / f'repo-{i:02}.html').write_text(template.replace('/*__DANE__*/', embedded), encoding='utf-8')
 notes = '''# Próbka GitSkills dla SkillOps
 
-Dane w dane-dla-rema.json pochodzą ze snapshotu GitSkills ebab17454a7c236f8f26b183567f1a126f42e3f8.
+Dane w dane-skilli.json pochodzą ze snapshotu GitSkills ebab17454a7c236f8f26b183567f1a126f42e3f8.
 repositories zawiera każde wylosowane repozytorium i wszystkie jego wystąpienia (repozytorium, path, file_sha).
 contents jest słownikiem file_sha -> oryginalny tekst i metadane.
 '''
-(rema / 'README.md').write_text(notes, encoding='utf-8')
+(eksport / 'README.md').write_text(notes, encoding='utf-8')
 print(json.dumps({'repositories':len(catalog), 'occurrences':sum(x['skille_wystapienia'] for x in catalog),
                   'unique_hashes_global':len(hashes), 'missing_hashes':[h for h in hashes if h not in contents],
                   'unverified_hashes':[h for h in hashes if h in contents and not data['contents'][h]['git_blob_verified']],
