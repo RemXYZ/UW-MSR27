@@ -187,7 +187,6 @@ ansible-community/ai-forge,tests.yml,2,4,ansible-collection-sdlc/module/skills/c
 ansible-community/ai-forge,tox.ini,3,18,ansible-collection-sdlc/module/skills/docs-generate/SKILL.md | ansible-collection-sdlc/module/skills/stable-release/SKILL.md | ansible-collection-sdlc/module/skills/tox-lint/SKILL.md
 cano721/ai-harness,CLAUDE.md,2,13,skills/harness-init/SKILL.md | skills/harness-team/SKILL.md
 cano721/ai-harness,MASTER.md,2,6,teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
-cano721/ai-harness,Next.js,3,3,skills/harness-init/SKILL.md | teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
 cano721/ai-harness,b.pdf,2,2,teams/planning/bundle-claude/skills/markitdown-converter/SKILL.md | teams/planning/bundle-codex/skills/markitdown-converter/SKILL.md
 cano721/ai-harness,checkout.md,2,2,teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md | teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md
 cano721/ai-harness,config.toml,2,2,teams/planning/bundle-codex/skills/figma-implement-design/SKILL.md | teams/planning/bundle-codex/skills/playwright-interactive/SKILL.md
@@ -236,7 +235,6 @@ dial9-rs/dial9,main.rs,2,3,dial9-viewer/skills/dial9-html-report/SKILL.md | dial
 dial9-rs/dial9,red_flag_scan.js,3,6,dial9-viewer/skills/dial9-diagnose-long-poll/SKILL.md | dial9-viewer/skills/dial9-red-flags/SKILL.md | dial9-viewer/skills/dial9-zoom-window/SKILL.md
 dial9-rs/dial9,trace_analysis.js,4,16,dial9-viewer/skills/dial9-html-report/SKILL.md | dial9-viewer/skills/dial9-toolkit/SKILL.md | dial9-viewer/skills/dial9-trace-analysis/SKILL.md | dial9-viewer/skills/dial9-trace-recipes/SKILL.md
 dial9-rs/dial9,trace_parser.js,5,18,dial9-viewer/skills/dial9-html-report/SKILL.md | dial9-viewer/skills/dial9-toolkit/SKILL.md | dial9-viewer/skills/dial9-trace-analysis/SKILL.md | dial9-viewer/skills/dial9-trace-loading/SKILL.md | dial9-viewer/skills/dial9-trace-recipes/SKILL.md
-frankxai/claude-code-oracle-skills,Mermaid.js,2,8,plugins/oracle-diagram-generator/skills/SKILL.md | skills/oracle-diagram-generator/SKILL.md
 frankxai/claude-code-oracle-skills,agent.yaml,2,2,plugins/oracle-agent-spec/skills/SKILL.md | skills/oracle-agent-spec/SKILL.md
 frankxai/claude-code-oracle-skills,my_agent.yaml,2,4,plugins/oracle-agent-spec/skills/SKILL.md | skills/oracle-agent-spec/SKILL.md
 frankxai/claude-code-oracle-skills,nim-setup.sh,2,2,plugins/oracle-ai-architect/skills/SKILL.md | skills/oracle-ai-architect/SKILL.md

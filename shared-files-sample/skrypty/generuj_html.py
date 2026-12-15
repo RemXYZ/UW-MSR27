@@ -95,6 +95,8 @@ for i, repo in enumerate(data['repositories'][:20], 1):
             if raw in aux_names:
                 badge += ' <span class="badge badge-match">w plikach pomocniczych</span>'
             same = [r for r in refs if r['nazwa'] == raw]
+            if any(r['rodzaj_kontekstu'] == 'import_w_przykladzie' for r in same):
+                badge += ' <span class="badge">także import w przykładzie</span>'
             if any(r['typ'] == 'szablon' for r in same):
                 badge += ' <span class="badge">szablon</span>'
             origins = sorted({r['zapis'] for r in same if r['rozwiniete'] == 'tak'})
@@ -132,22 +134,24 @@ for i, repo in enumerate(data['repositories'][:20], 1):
         path_body += f'<h3>{label}</h3><p>Skille z wyliczoną ścieżką: {pm["skille_z_wyliczona_sciezka"]}. Różne wyliczone ścieżki: {pm["wyliczone_sciezki"]}. Wspólne ścieżki: {pm["wspolne_sciezki"]}.</p><p>Skille ze wspólną ścieżką: {pct(pm["skille_wspolna_sciezka"], pm["skille_z_wyliczona_sciezka"])} · Wspólne wyliczone ścieżki: {pct(pm["wspolne_sciezki"], pm["wyliczone_sciezki"])} · Pary skilli ze wspólną ścieżką: {pct(pm["pary_wspolna_sciezka"], pm["pary_skilli_z_wyliczona_sciezka"])}</p>'+path_list
     no_path_names = sorted({r['nazwa'] for r in repo_path_refs if r['kategoria_sciezki'] == 'bez_sciezki'}, key=str.casefold)
     ambiguous_paths = sorted({r['zapis'] for r in repo_path_refs if r['kategoria_sciezki'] == 'sciezka_nierozstrzygnieta'}, key=str.casefold)
+    example_imports = [r for r in repo_path_refs if r['rodzaj_kontekstu'] == 'import_w_przykladzie']
     def details(label, items):
         return '<details><summary>'+label+' ('+str(len(items))+')</summary><ul>'+''.join('<li><code>'+esc(item)+'</code></li>' for item in items)+'</ul></details>'
-    path_panel = f'<section class="toolbar"><h2>Analiza ścieżek</h2><p>Wśród {path_summary["odwolania"]} wykrytych odwołań: {path_summary["bez_sciezki"]} podaje samą nazwę ({path_summary["bez_sciezki_rozne_nazwy"]} różnych nazw), {path_summary["wzgledna_wyliczona"]} ma wyliczoną ścieżkę względną, a {path_summary["sciezka_nierozstrzygnieta"]} zawiera ścieżkę nierozstrzygniętą.</p><p class="note">Odwołania liczymy dla wszystkich wystąpień, po rozwinięciu list. Same nazwy oraz ścieżki nierozstrzygnięte nie wchodzą do porównania ścieżek. Wyliczamy tylko jawne ścieżki ./ lub ../ względem katalogu skilla, bez sprawdzania istnienia pliku i rzeczywistej podstawy ścieżki. Identyczne treści mogą występować w różnych katalogach: w wariancie zredukowanych kopii jeden skill obejmuje ścieżki wyliczone dla wszystkich jego kopii. Procenty dotyczą tylko skilli z co najmniej jedną wyliczoną ścieżką.</p>'+details('Nazwy bez ścieżki', no_path_names)+details('Nierozstrzygnięte zapisy ze ścieżką', ambiguous_paths)+path_body+'</section>'
+    import_items = [r['zapis'] + ' — ' + r['skill'] + ':' + r['linia'] for r in example_imports]
+    path_panel = f'<section class="toolbar"><h2>Analiza ścieżek</h2><p>Wśród {path_summary["odwolania"]} wykrytych odwołań: {path_summary["bez_sciezki"]} podaje samą nazwę ({path_summary["bez_sciezki_rozne_nazwy"]} różnych nazw), {path_summary["wzgledna_wyliczona"]} ma wyliczoną ścieżkę względną, a {path_summary["sciezka_nierozstrzygnieta"]} zawiera ścieżkę nierozstrzygniętą. Osobno oznaczono {path_summary["import_w_przykladzie"]} importów w przykładach kodu; nakładają się one na te kategorie.</p><p class="note">Importy w przykładach nie są rozstrzygane względem skilla ani wliczane do miar ścieżek; liczby wspólnych nazw nadal je obejmują. Wykrywanie importów jest heurystyczne. Pozostałe jawne ścieżki ./ lub ../ wyliczamy względem katalogu skilla, bez sprawdzania istnienia pliku i rzeczywistej podstawy ścieżki. Identyczne treści w różnych katalogach mogą dać różne ścieżki. Procenty dotyczą tylko skilli z co najmniej jedną wyliczoną ścieżką.</p>'+details('Importy w przykładach (wystąpienia)', import_items)+details('Nazwy bez ścieżki', no_path_names)+details('Nierozstrzygnięte zapisy ze ścieżką', ambiguous_paths)+path_body+'</section>'
     body = f'<p><a href="../index.html">← Lista repozytoriów</a> · <a href="../../../pilot-gitskills/przeglady/repo-{i:02}.html">Poprzedni widok treści</a></p><div class="eyebrow">GitSkills · przegląd kandydatów</div><h1>{esc(name)}</h1><div class="overview">'+rank_panel+aux_html+'</div>'+path_panel+f'<div class="toolbar">Po lewej są znalezione nazwy i numery linii, po prawej treść skilla. Kliknij numer, aby przejść do linii. Etykieta „w innych skillach” oznacza, że nazwa występuje w co najmniej dwóch skillach o różnej treści; identyczne kopie liczą się jako jeden skill.</div>'+''.join(cards)
     (pages / f'repo-{i:02}.html').write_text(page(name, body), encoding='utf-8')
-body = '''<div class="eyebrow">GitSkills · 20 repozytoriów z próbki</div>
+body = '''<p><a href="weryfikacja.html">Otwórz uzgodnione oceny 100 wykryć</a></p><div class="eyebrow">GitSkills · 20 repozytoriów z próbki</div>
 <h1>Odwołania do plików w skillach</h1>
 <p class="muted">Otwórz analizę repozytorium, aby przejrzeć ranking nazw, pliki pomocnicze i treści skilli.</p>
 <div class="toolbar"><h2>Jak czytać tabelę?</h2>
 <p>Każde repozytorium ma dwa wiersze. W wariancie <strong>Wszystkie wystąpienia</strong> każdy skill pod osobną ścieżką liczymy osobno. W wariancie <strong>Zredukowane kopie</strong> identyczne treści skilli w tym samym repozytorium liczymy tylko raz.</p>
-<p><strong>Metryka A.</strong> Jaki odsetek skilli wymienia przynajmniej jedną nazwę występującą także w innym skillu?</p>
-<p><strong>Metryka B.</strong> Jaki odsetek różnych wykrytych nazw występuje w co najmniej dwóch skillach?</p>
-<p><strong>Metryka C.</strong> Jaki odsetek wszystkich możliwych par skilli ma przynajmniej jedną wspólną nazwę?</p>
+<p><strong>Miara A.</strong> Jaki odsetek skilli wymienia przynajmniej jedną nazwę występującą także w innym skillu?</p>
+<p><strong>Miara B.</strong> Jaki odsetek różnych wykrytych nazw występuje w co najmniej dwóch skillach?</p>
+<p><strong>Miara C.</strong> Jaki odsetek wszystkich możliwych par skilli ma przynajmniej jedną wspólną nazwę?</p>
 <p>Każdą nazwę liczymy najwyżej raz na skill. Uwzględniamy także szablony. Wspólna nazwa wskazuje kandydata na wspólny plik, ale nie potwierdza, że chodzi o ten sam plik.</p>
 <p>Przy każdej metryce podajemy procent oraz liczbę przypadków w liczniku i mianowniku. Kolumna „Bez ścieżki” pokazuje liczbę różnych nazw i odwołań, w których podano samą nazwę, dla wszystkich wystąpień skilli. „Wspólne ścieżki” to liczba wyliczonych ścieżek występujących w co najmniej dwóch skillach danego wariantu; szczegóły i ograniczenia są w analizie repozytorium.</p></div>
-<div class="tablewrap"><table><thead><tr><th scope="col">Repozytorium</th><th scope="col">Wariant</th><th scope="col">Analiza</th><th scope="col">Liczba skilli</th><th scope="col">Metryka A</th><th scope="col">Metryka B</th><th scope="col">Metryka C</th><th scope="col">Bez ścieżki</th><th scope="col">Wspólne ścieżki</th><th scope="col">Pliki pomocnicze (pokrycie skilli)</th></tr></thead><tbody>'''+''.join(index)+'''</tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Repozytorium</th><th scope="col">Wariant</th><th scope="col">Analiza</th><th scope="col">Liczba skilli</th><th scope="col">Miara A</th><th scope="col">Miara B</th><th scope="col">Miara C</th><th scope="col">Bez ścieżki</th><th scope="col">Wspólne ścieżki</th><th scope="col">Pliki pomocnicze (pokrycie skilli)</th></tr></thead><tbody>'''+''.join(index)+'''</tbody></table></div>
 <p class="note">Liczba plików pomocniczych i pokrycie danych artifact_siblings odnoszą się do wszystkich wystąpień skilli w repozytorium. Brak danych nie jest zerem. <a href="../RAPORT.md">Opis analizy</a></p>'''
 (out / 'index.html').write_text(page('Odwołania do plików', body), encoding='utf-8')
 print('Utworzono indeks i', len(data['repositories'][:20]), 'stron repozytoriów w', out)

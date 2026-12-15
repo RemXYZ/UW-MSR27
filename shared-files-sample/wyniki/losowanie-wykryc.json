@@ -1,0 +1,28 @@
+{
+  "dataset": "mvaccargiu/gitskills",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "repozytoria": "pilot-gitskills/dane/wylosowane.csv",
+  "losowanie_repozytoriow": "pilot-gitskills/dane/losowanie.json",
+  "populacja": "shared-files-sample/wyniki/populacja-losowania-wykryc.csv",
+  "populacja_sha256": "c1663460b79fe35c7b0cea7f541e485b898620656560cfa13863f7910c9cd4db",
+  "liczba_wykryc_populacja": 3753,
+  "jednostka": "wiersz odwolania po filtrowaniu; elementy list po rozwinieciu liczone osobno; mozliwe kopie skilli",
+  "liczba_wykryc_probka": 100,
+  "seed": "msr-shared-files-review-2026-12-14",
+  "algorytm": "random.Random(seed).sample(rows, 100), Python; kolejnosc wierszy z pliku populacji",
+  "python": "3.12.16",
+  "pola_tozsamosci": [
+    "repozytorium",
+    "skill",
+    "linia",
+    "poczatek",
+    "nazwa",
+    "typ",
+    "zapis",
+    "kontekst"
+  ],
+  "identyfikator_probki_sha256": "8f5f4048c44bbd85291dbac496d48728e9468ac67555b5022ad2655fe68223ed",
+  "identyfikator_sposob": "SHA-256 UTF-8 json.dumps(lista list wartosci pol tozsamosci w kolejnosci probki, ensure_ascii=False, separators=(comma, colon))",
+  "oceny": "AI widzialo oceny czlowieka przed klasyfikacja; oceny uzgodniono po doprecyzowaniu kategorii. To nie jest niezalezna ocena ani pomiar niezaleznej zgodnosci.",
+  "uwaga_o_wersji_populacji": "Probka i oceny pochodza z populacji przed dodaniem filtra Mermaid.js i klasyfikacji importow; obecne odwolania.csv odzwierciedla pozniejsze zmiany."
+}

@@ -1,4 +1,5 @@
 import csv
+import argparse
 import json
 import posixpath
 import re
@@ -10,6 +11,9 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 RESULTS = BASE / 'wyniki'
 RESULTS.mkdir(exist_ok=True)
+parser = argparse.ArgumentParser()
+parser.add_argument('--nowa-probka', action='store_true', help='Zastąp istniejącą próbkę nowym losowaniem, usuwając dotychczasowe oceny')
+args = parser.parse_args()
 data = json.loads((BASE.parent / 'pilot-gitskills/eksport/dane-skilli.json').read_text(encoding='utf-8'))
 repos = data['repositories'][:20]
 # Only agreed file extensions and common extensionless names; do not match a prefix of a longer suffix.
@@ -17,14 +21,34 @@ extensions = 'md mdx txt rst pdf html htm tex json jsonl yaml yml toml ini xml c
 suffix = '|'.join(sorted(extensions, key=len, reverse=True))
 special = r'Dockerfile|Makefile|README|Gemfile|\.gitignore|\.env'
 pattern = re.compile(r'(?<![\w/.:@-])(?:\.{0,2}/)?(?:[\w~${}<>+,.-]+/)*(?:(?:[^\W_]|\{)[\w${}+,.-]*\.(?:' + suffix + r')|(?:' + special + r'))(?![\w])(?:#[\w-]+)?', re.IGNORECASE)
+fence_pattern = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
+import_statement = re.compile(r'^\s*(?:import\b|export\b|from\b|(?:const|let|var)\b[^;]*\brequire\s*\(|require\s*\()')
+
+def example_import(line, start, end, in_fence):
+    """Oznacza dosłowną ścieżkę w cudzysłowie w instrukcji importu bloku kodu."""
+    if not in_fence or not import_statement.match(line):
+        return False
+    return bool(start > 0 and end < len(line) and line[start - 1] in "'\"`" and line[end] == line[start - 1])
+
 rows = []
+rejected_technologies = []
 skills = []
 for repo in repos:
     for occ in repo['occurrences']:
         name, skill = repo['repository'], occ['path']
         skills.append((name, skill))
         content = data['contents'][occ['file_sha']]['text']
+        fence = None
         for number, line in enumerate(content.splitlines(), 1):
+            marker = fence_pattern.match(line)
+            if marker:
+                token, rest = marker.groups()
+                if fence is None:
+                    fence = token
+                    continue
+                if token[0] == fence[0] and len(token) >= len(fence) and not rest.strip():
+                    fence = None
+                    continue
             for m in pattern.finditer(line):
                 raw = m.group()
                 # HTML closing tag marker is punctuation, not part of the filename.
@@ -40,11 +64,15 @@ for repo in repos:
                     continue
                 path = raw.split('#')[0]
                 basename = posixpath.basename(path.replace('\\', '/'))
-                # Standalone technology names are overwhelmingly prose; explicit paths remain candidates.
-                if path.lower() in {'node.js', 'next.js'}:
+                # Compare the complete spelling, not the basename of a path.
+                if path.casefold() in {'node.js', 'next.js', 'react/next.js', 'mermaid.js'}:
+                    rejected_technologies.append(dict(repozytorium=name, skill=skill, linia=number,
+                        poczatek=start, zapis=raw, powod='nazwa_technologii' if '/' not in path else 'polaczenie_technologii',
+                        kontekst=line.strip()[:500]))
                     continue
                 if basename.lower().split('.')[0] == 'license':
                     continue
+                context_type = 'import_w_przykladzie' if example_import(line, start, m.end(), fence is not None) else 'pozostale'
                 uncertain = bool(re.search(r'[${}<>*~]', path)) or path.startswith('/')
                 # Bare names and repository-root-looking paths are ambiguous without the repository tree.
                 if not path.startswith(('./', '../')):
@@ -52,6 +80,9 @@ for repo in repos:
                 resolved = posixpath.normpath(posixpath.join(posixpath.dirname(skill), path)) if not path.startswith('/') else ''
                 if resolved.startswith('../'):
                     uncertain = True
+                if context_type == 'import_w_przykladzie':
+                    uncertain = True
+                    resolved = ''
                 # Expand explicit comma lists in the basename; a single brace element is a placeholder.
                 names = [(basename, False)]
                 while True:
@@ -72,14 +103,15 @@ for repo in repos:
                 for candidate, derived in names:
                     kind = 'szablon' if re.search(r'\{[^{}]+\}', candidate) else 'nazwa'
                     rows.append(dict(repozytorium=name, skill=skill, linia=number, poczatek=start, koniec=m.end(), nazwa=candidate, typ=kind, rozwiniete='tak' if derived else 'nie', zapis=raw,
-                                     sciezka_wzgledem_skilla=resolved, pewnosc='wątpliwe' if uncertain else 'względne',
+                                     sciezka_wzgledem_skilla=resolved, pewnosc='wątpliwe' if uncertain else 'względne', rodzaj_kontekstu=context_type,
                                      kontekst=line.strip()[:500]))
 
 def write(name, fields, records):
     with (RESULTS / name).open('w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(records)
 
-write('odwolania.csv', ['repozytorium','skill','linia','poczatek','koniec','nazwa','typ','rozwiniete','zapis','sciezka_wzgledem_skilla','pewnosc','kontekst'], rows)
+write('odwolania.csv', ['repozytorium','skill','linia','poczatek','koniec','nazwa','typ','rozwiniete','zapis','sciezka_wzgledem_skilla','pewnosc','rodzaj_kontekstu','kontekst'], rows)
+write('odrzucone-technologie.csv', ['repozytorium','skill','linia','poczatek','zapis','powod','kontekst'], rejected_technologies)
 groups = defaultdict(list)
 for r in rows:
     if r['pewnosc'] == 'względne':
@@ -146,19 +178,22 @@ for repo in repos:
     identity_by_path = {o['path']: o['file_sha'] for o in repo['occurrences']}
     for r in refs:
         raw_path = r['zapis'].split('#')[0]
+        shape = ('bezwzgledna' if raw_path.startswith('/') else 'wzgledna_jawna' if raw_path.startswith(('./', '../')) else
+                 'bez_sciezki' if '/' not in raw_path and '\\' not in raw_path else 'inna_sciezka')
         if '/' not in raw_path and '\\' not in raw_path:
             category = 'bez_sciezki'
         elif r['pewnosc'] == 'względne':
             category = 'wzgledna_wyliczona'
         else:
             category = 'sciezka_nierozstrzygnieta'
-        path_records.append({**r, 'kategoria_sciezki': category,
+        path_records.append({**r, 'rodzaj_sciezki': shape, 'kategoria_sciezki': category,
                              'sciezka_do_porownania': r['sciezka_wzgledem_skilla'] if category == 'wzgledna_wyliczona' else ''})
     repo_records = [r for r in path_records if r['repozytorium'] == name]
     counts = Counter(r['kategoria_sciezki'] for r in repo_records)
     path_summary.append(dict(repozytorium=name, odwolania=len(repo_records),
         bez_sciezki=counts['bez_sciezki'], bez_sciezki_rozne_nazwy=len({r['nazwa'] for r in repo_records if r['kategoria_sciezki'] == 'bez_sciezki'}),
-        wzgledna_wyliczona=counts['wzgledna_wyliczona'], sciezka_nierozstrzygnieta=counts['sciezka_nierozstrzygnieta']))
+        wzgledna_wyliczona=counts['wzgledna_wyliczona'], sciezka_nierozstrzygnieta=counts['sciezka_nierozstrzygnieta'],
+        import_w_przykladzie=sum(r['rodzaj_kontekstu'] == 'import_w_przykladzie' for r in repo_records)))
     for variant in ('wystapienia', 'unikalne_tresci'):
         skill_paths = defaultdict(set)
         for r in repo_records:
@@ -181,12 +216,12 @@ for repo in repos:
             path_ranking.append(dict(repozytorium=name, wariant=variant, sciezka=path,
                 liczba_skilli=len(path_skills[path]), wystapienia_odwolan=len(matching_refs),
                 skille=' | '.join(sorted({r['skill'] for r in matching_refs}))))
-write('analiza-sciezek.csv', ['repozytorium','skill','linia','nazwa','zapis','kategoria_sciezki','sciezka_do_porownania','kontekst'],
-      [{k:r[k] for k in ('repozytorium','skill','linia','nazwa','zapis','kategoria_sciezki','sciezka_do_porownania','kontekst')} for r in path_records])
-write('podsumowanie-sciezek.csv', ['repozytorium','odwolania','bez_sciezki','bez_sciezki_rozne_nazwy','wzgledna_wyliczona','sciezka_nierozstrzygnieta'], path_summary)
+write('analiza-sciezek.csv', ['repozytorium','skill','linia','nazwa','zapis','rodzaj_sciezki','rodzaj_kontekstu','kategoria_sciezki','sciezka_do_porownania','kontekst'],
+      [{k:r[k] for k in ('repozytorium','skill','linia','nazwa','zapis','rodzaj_sciezki','rodzaj_kontekstu','kategoria_sciezki','sciezka_do_porownania','kontekst')} for r in path_records])
+write('podsumowanie-sciezek.csv', ['repozytorium','odwolania','bez_sciezki','bez_sciezki_rozne_nazwy','wzgledna_wyliczona','sciezka_nierozstrzygnieta','import_w_przykladzie'], path_summary)
 write('miary-sciezek.csv', ['repozytorium','wariant','skille_z_wyliczona_sciezka','skille_wspolna_sciezka','wyliczone_sciezki','wspolne_sciezki','pary_skilli_z_wyliczona_sciezka','pary_wspolna_sciezka'], path_metrics)
 write('wspolne-sciezki.csv', ['repozytorium','wariant','sciezka','liczba_skilli','wystapienia_odwolan','skille'], path_ranking)
 # A fixed random sample of candidate occurrences; expanded brace members are separate rows.
-sample = random.Random('msr-shared-files-review-2026-12-11').sample(rows, min(100, len(rows)))
-if not (RESULTS / 'probka-do-weryfikacji.csv').exists():
+sample = random.Random('msr-shared-files-review-2026-12-14').sample(rows, min(100, len(rows)))
+if args.nowa_probka or not (RESULTS / 'probka-do-weryfikacji.csv').exists():
     write('probka-do-weryfikacji.csv', ['repozytorium','skill','linia','poczatek','nazwa','typ','zapis','kontekst','ocena','uwagi'], [dict(**{k:r[k] for k in ('repozytorium','skill','linia','poczatek','nazwa','typ','zapis','kontekst')}, ocena='', uwagi='') for r in sample])

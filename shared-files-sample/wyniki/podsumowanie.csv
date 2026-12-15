@@ -5,10 +5,10 @@ SebastianWebdev/procwire-rust,5,5,77,0,0
 Cuncis/wedding-invitation,2,2,32,0,0
 pensarai/skills,3,3,63,1,0
 zhaoyan42/pets-shop,12,12,32,0,0
-PulsarMoney/pulsar-skills,6,4,62,15,0
+PulsarMoney/pulsar-skills,6,4,60,15,0
 chattocorp/chatto,12,10,115,3,0
-frankxai/claude-code-oracle-skills,15,8,33,2,0
-dial9-rs/dial9,10,9,117,39,0
+frankxai/claude-code-oracle-skills,15,8,25,2,0
+dial9-rs/dial9,10,9,117,8,0
 SuuTTT/autosota-lite,28,28,393,0,0
 nimbalyst/skills,26,16,110,5,0
 weisberg/dotclaude,23,21,61,16,1
@@ -16,6 +16,6 @@ pachca/openapi,27,9,35,0,0
 utexasscott/claude-assistant,17,15,136,0,0
 jaksa76/agentize,45,34,275,1,0
 ansible-community/ai-forge,33,28,473,9,0
-cano721/ai-harness,47,23,176,2,0
-Kaakati/rails-enterprise-dev,77,52,768,20,6
-lbouriez/Squad-Templates,92,65,663,4,0
+cano721/ai-harness,47,23,174,2,0
+Kaakati/rails-enterprise-dev,77,52,768,0,0
+lbouriez/Squad-Templates,92,65,663,0,0

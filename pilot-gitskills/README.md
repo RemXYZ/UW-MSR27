@@ -2,6 +2,8 @@
 
 **Seed i materiały do odtworzenia badania:** `WAZNE-LOSOWANIE-I-FIGSHARE.md`.
 
+Wstępne decyzje o kwalifikacji 20 kandydatów oraz przypadki do uzgodnienia opisano w `KWALIFIKACJA.md`; komplet uzasadnień znajduje się w `dane/kwalifikacja.csv`.
+
 Stan: wyodrębniono dane 20 wylosowanych kandydatów z pełnej tabeli GitSkills.
 
 - `index.html` — lista repozytoriów z odnośnikami do przeglądów w folderze `przeglady/`.

@@ -53,11 +53,9 @@ chattocorp/chatto,unikalne_tresci,realtime.go,2
 chattocorp/chatto,unikalne_tresci,server.go,2
 chattocorp/chatto,unikalne_tresci,subjects.go,2
 frankxai/claude-code-oracle-skills,wystapienia,agent.yaml,2
-frankxai/claude-code-oracle-skills,wystapienia,Mermaid.js,2
 frankxai/claude-code-oracle-skills,wystapienia,my_agent.yaml,2
 frankxai/claude-code-oracle-skills,wystapienia,nim-setup.sh,2
 frankxai/claude-code-oracle-skills,wystapienia,pyspark.sql,2
-frankxai/claude-code-oracle-skills,unikalne_tresci,Mermaid.js,2
 dial9-rs/dial9,wystapienia,analyze.js,6
 dial9-rs/dial9,wystapienia,trace_parser.js,5
 dial9-rs/dial9,wystapienia,trace_analysis.js,4
@@ -266,7 +264,6 @@ ansible-community/ai-forge,unikalne_tresci,tests.yml,2
 ansible-community/ai-forge,unikalne_tresci,VERSION.yml,2
 cano721/ai-harness,wystapienia,config.yaml,5
 cano721/ai-harness,wystapienia,credentials.md,4
-cano721/ai-harness,wystapienia,Next.js,3
 cano721/ai-harness,wystapienia,package.json,3
 cano721/ai-harness,wystapienia,settings.json,3
 cano721/ai-harness,wystapienia,b.pdf,2
@@ -304,7 +301,6 @@ cano721/ai-harness,unikalne_tresci,CLAUDE.md,2
 cano721/ai-harness,unikalne_tresci,config.toml,2
 cano721/ai-harness,unikalne_tresci,convention-{team}.md,2
 cano721/ai-harness,unikalne_tresci,main.js,2
-cano721/ai-harness,unikalne_tresci,Next.js,2
 cano721/ai-harness,unikalne_tresci,pending-decisions.yaml,2
 cano721/ai-harness,unikalne_tresci,register-hooks.mjs,2
 cano721/ai-harness,unikalne_tresci,workflow.md,2

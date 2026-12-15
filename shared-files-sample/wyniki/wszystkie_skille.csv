@@ -34,7 +34,7 @@ PulsarMoney/pulsar-skills,skills/design-motion-principles/SKILL.md,25
 PulsarMoney/pulsar-skills,skills/ethra-design/SKILL.md,0
 PulsarMoney/pulsar-skills,skills/product-positioning-editor/SKILL.md,2
 PulsarMoney/pulsar-skills,skills/pulsar-design/SKILL.md,0
-PulsarMoney/pulsar-skills,skills/react-best-practices/SKILL.md,5
+PulsarMoney/pulsar-skills,skills/react-best-practices/SKILL.md,3
 chattocorp/chatto,.agents/skills/adr/SKILL.md,12
 chattocorp/chatto,.agents/skills/chatto-architecture-inventory/SKILL.md,20
 chattocorp/chatto,.agents/skills/chatto-checkup/SKILL.md,2
@@ -52,12 +52,12 @@ frankxai/claude-code-oracle-skills,plugins/oci-services-expert/skills/SKILL.md,0
 frankxai/claude-code-oracle-skills,plugins/oracle-adk/skills/SKILL.md,0
 frankxai/claude-code-oracle-skills,plugins/oracle-agent-spec/skills/SKILL.md,3
 frankxai/claude-code-oracle-skills,plugins/oracle-ai-architect/skills/SKILL.md,2
-frankxai/claude-code-oracle-skills,plugins/oracle-diagram-generator/skills/SKILL.md,14
+frankxai/claude-code-oracle-skills,plugins/oracle-diagram-generator/skills/SKILL.md,9
 frankxai/claude-code-oracle-skills,plugins/oracle-infogenius/skills/SKILL.md,0
 frankxai/claude-code-oracle-skills,skills/oracle-adk/SKILL.md,0
 frankxai/claude-code-oracle-skills,skills/oracle-agent-spec/SKILL.md,3
 frankxai/claude-code-oracle-skills,skills/oracle-ai-architect/SKILL.md,2
-frankxai/claude-code-oracle-skills,skills/oracle-diagram-generator/SKILL.md,4
+frankxai/claude-code-oracle-skills,skills/oracle-diagram-generator/SKILL.md,1
 frankxai/claude-code-oracle-skills,skills/oracle-infogenius-flash/skill.md,0
 frankxai/claude-code-oracle-skills,skills/oracle-infogenius-premium/skill.md,0
 frankxai/claude-code-oracle-skills,skills/oracle-infogenius-pro/skill.md,0
@@ -296,7 +296,7 @@ cano721/ai-harness,teams/planning/bundle-claude/skills/refresh-planning-subagent
 cano721/ai-harness,teams/planning/bundle-claude/skills/slides/SKILL.md,14
 cano721/ai-harness,teams/planning/bundle-claude/skills/summarize-interview/SKILL.md,0
 cano721/ai-harness,teams/planning/bundle-claude/skills/summarize-meeting/SKILL.md,0
-cano721/ai-harness,teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md,19
+cano721/ai-harness,teams/planning/bundle-claude/skills/ui-ux-pro-max/SKILL.md,18
 cano721/ai-harness,teams/planning/bundle-claude/skills/user-personas/SKILL.md,0
 cano721/ai-harness,teams/planning/bundle-claude/skills/user-stories/SKILL.md,0
 cano721/ai-harness,teams/planning/bundle-codex/skills/analyze-feature-requests/SKILL.md,0
@@ -315,7 +315,7 @@ cano721/ai-harness,teams/planning/bundle-codex/skills/product-name/SKILL.md,0
 cano721/ai-harness,teams/planning/bundle-codex/skills/slides/SKILL.md,14
 cano721/ai-harness,teams/planning/bundle-codex/skills/summarize-interview/SKILL.md,0
 cano721/ai-harness,teams/planning/bundle-codex/skills/summarize-meeting/SKILL.md,0
-cano721/ai-harness,teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md,19
+cano721/ai-harness,teams/planning/bundle-codex/skills/ui-ux-pro-max/SKILL.md,18
 cano721/ai-harness,teams/planning/bundle-codex/skills/user-personas/SKILL.md,0
 cano721/ai-harness,teams/planning/bundle-codex/skills/user-stories/SKILL.md,0
 Kaakati/rails-enterprise-dev,plugins/rails-enterprise-dev/skills/activerecord-patterns/SKILL.md,9
