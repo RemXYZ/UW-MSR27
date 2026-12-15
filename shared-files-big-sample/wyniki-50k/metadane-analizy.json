@@ -1,0 +1,21 @@
+{
+  "source": "mvaccargiu/gitskills",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "status_repozytoriow": "wylosowani_kandydaci_bez_kwalifikacji",
+  "lista_sha256": "004e84601288755b2daf8a2c4c0b5d68e61223fb3dd724ab3ee1fb9578e19a7d",
+  "skrypt_partii_sha256": "d9ddd174284ff96097cc90c1fee140225e14056d57c8afc6f8638ddbaa35dc9f",
+  "skrypt_glowny_sha256": "e5ae6fd7c49a34bb201ff6bb8627640185b1d185cc5f181540d311b72528e666",
+  "liczba_repozytoriow": 50000,
+  "liczba_sciezek": 956835,
+  "liczba_hashy": 598225,
+  "liczba_wykryc": 8573489,
+  "liczba_tresci_z_niezgodnym_git_blob_sha": 12,
+  "liczba_partii": 446,
+  "seed_probki": "msr-big-review-2026-12-14",
+  "liczba_w_probce": 100,
+  "algorytm_probki": "random.Random(seed).sample(range(liczba_wykryc), min(100, liczba_wykryc)); kolejnosc odwolania.csv",
+  "odwolania_sha256": "c3b86572ef87e2a6cc3ae113a18995074360648065a5a32d7e0543158a2ea699",
+  "python": "3.12.16",
+  "pyarrow": "26.0.1",
+  "zakonczono_utc": "2026-12-14T17:04:22.035503+00:00"
+}

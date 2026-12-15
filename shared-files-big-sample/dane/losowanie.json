@@ -1,0 +1,109 @@
+{
+  "dataset": "mvaccargiu/gitskills",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "lista_zrodlowa": "gitskills-repos/results/skills_per_repository.csv",
+  "sha256_listy_zrodlowej": "bc143c4d895e3f8a37f90d737e9d5feeef49f1f37bbdae145c606b606de7d37e",
+  "repozytoriow_w_zrodle": 282200,
+  "repozytoriow_ponizej_2_sciezek": 121427,
+  "populacja_losowania": 160773,
+  "opis_liczby_sciezek": "Liczba roznych sciezek artefaktow z GitSkills; nie jest to liczba zweryfikowanych skilli ani roznych tresci.",
+  "seed": "155bf1778c79fedde3af4a2ce93fa5e2",
+  "algorytm": "W kazdej warstwie sortowanie po SHA-256 UTF-8(seed + NUL + repo_full_name), rozstrzyganie remisow po nazwie; wybor pierwszych n.",
+  "warstwy": [
+    {
+      "warstwa": "2-5",
+      "minimalna_liczba_sciezek": 2,
+      "maksymalna_liczba_sciezek": 5,
+      "populacja": 86086,
+      "wylosowane": 26000,
+      "prawdopodobienstwo_doboru": 0.30202355783751134
+    },
+    {
+      "warstwa": "6-15",
+      "minimalna_liczba_sciezek": 6,
+      "maksymalna_liczba_sciezek": 15,
+      "populacja": 46491,
+      "wylosowane": 14500,
+      "prawdopodobienstwo_doboru": 0.3118883224710159
+    },
+    {
+      "warstwa": "16-50",
+      "minimalna_liczba_sciezek": 16,
+      "maksymalna_liczba_sciezek": 50,
+      "populacja": 20866,
+      "wylosowane": 6500,
+      "prawdopodobienstwo_doboru": 0.3115115498897728
+    },
+    {
+      "warstwa": "51-100",
+      "minimalna_liczba_sciezek": 51,
+      "maksymalna_liczba_sciezek": 100,
+      "populacja": 3954,
+      "wylosowane": 1600,
+      "prawdopodobienstwo_doboru": 0.4046535154274153
+    },
+    {
+      "warstwa": "101-500",
+      "minimalna_liczba_sciezek": 101,
+      "maksymalna_liczba_sciezek": 500,
+      "populacja": 2719,
+      "wylosowane": 1300,
+      "prawdopodobienstwo_doboru": 0.47811695476278043
+    },
+    {
+      "warstwa": "501+",
+      "minimalna_liczba_sciezek": 501,
+      "maksymalna_liczba_sciezek": null,
+      "populacja": 657,
+      "wylosowane": 100,
+      "prawdopodobienstwo_doboru": 0.15220700152207
+    }
+  ],
+  "liczba_wylosowanych": 50000,
+  "sha256_wylosowanych": "004e84601288755b2daf8a2c4c0b5d68e61223fb3dd724ab3ee1fb9578e19a7d",
+  "sha256_skryptu": "ed3bf7522df4e947b9fd6eb20252e3df7848def03ca6764dc1cd56689ca1decb",
+  "python": "3.12.16",
+  "czas_utc": "2026-12-14T14:06:33.272410+00:00",
+  "nazwy_rozniace_sie_tylko_wielkoscia_liter": [
+    [
+      "dynamicdevs/specsmd-mvp",
+      "dynamicdevs/SpecsMd-MVP"
+    ],
+    [
+      "pkidwell22/Margot",
+      "pkidwell22/margot"
+    ],
+    [
+      "JubileeZ/alpha-zero-g",
+      "JubileeZ/Alpha-Zero-G"
+    ],
+    [
+      "danheean/jurepi-kr",
+      "danheean/Jurepi-kr"
+    ],
+    [
+      "ryanbaumann/portfolio",
+      "ryanbaumann/Portfolio"
+    ],
+    [
+      "sturlese/claude-squad",
+      "Sturlese/claude-squad"
+    ],
+    [
+      "MsterX-1/menacart",
+      "MsterX-1/MenaCart"
+    ],
+    [
+      "ariffazil/WELL",
+      "ariffazil/well"
+    ],
+    [
+      "lzzmm/GPUbk",
+      "lzzmm/gpubk"
+    ]
+  ],
+  "uwaga_o_nazwach": "Dokladne nazwy repo_full_name ze zbioru sa osobnymi rekordami. Warianty wielkosci liter moga odnosic sie do tego samego repozytorium i wymagaja sprawdzenia.",
+  "kwalifikacja": "Nie przeprowadzono; lista zawiera kandydatow, nie repozytoria zakwalifikowane.",
+  "pilotaz": "Populacja nie wyklucza 20 kandydatow z pilotazu. Nie jest to decyzja o ich kwalifikacji.",
+  "prawdopodobienstwa": "n_h / N_h dla pierwotnego losowania w warstwie; kwalifikacja i ewentualne zastepstwa wymagaja osobnego zapisu."
+}

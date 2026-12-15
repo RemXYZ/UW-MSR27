@@ -1,0 +1,9 @@
+{
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "status_repozytoriow": "wylosowani_kandydaci_bez_kwalifikacji",
+  "lista_sha256": "004e84601288755b2daf8a2c4c0b5d68e61223fb3dd724ab3ee1fb9578e19a7d",
+  "liczba_repozytoriow": 50000,
+  "liczba_sciezek_plikow_pomocniczych": 1329659,
+  "zasieg": "artifact_siblings tylko dla reprezentatywnych skilli; nie jest to pelne drzewo",
+  "zakonczono_utc": "2026-12-14T15:50:03.083941+00:00"
+}
