@@ -1,0 +1,8 @@
+{
+  "repozytoria": [
+    "firebitsbr/Writeups-claudeskills"
+  ],
+  "wewnetrzna_partia": 298,
+  "powod": "Pominieto podpartie po wykryciu przez Windows Defender sygnatury w pliku wejsciowym.",
+  "uwaga": "Pliki pomocnicze i kontrola hashy zostaly przygotowane dla calej listy, w tym pominietego repozytorium."
+}

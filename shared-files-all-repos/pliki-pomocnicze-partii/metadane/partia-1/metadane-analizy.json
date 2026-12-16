@@ -1,0 +1,28 @@
+{
+  "source": "mvaccargiu/gitskills",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "status_repozytoriow": "wylosowani_kandydaci_bez_kwalifikacji",
+  "lista_sha256": "27b1009697b463638bef26a7251d0e0ed2b1fb20e73fc53e3f871af98fec551e",
+  "skrypt_partii_sha256": "d9ddd174284ff96097cc90c1fee140225e14056d57c8afc6f8638ddbaa35dc9f",
+  "skrypt_glowny_sha256": "b41640e9b5f85fbf500eef45239173b6b6089dd2de01e6bb6fd48702ac63c9c1",
+  "liczba_repozytoriow": 36919,
+  "liczba_repozytoriow_pominietych": 3,
+  "pominiete_repozytoria": [
+    "YomMongkolphanna/SECURITY_BRAIN",
+    "egohygiene/sanctuary",
+    "nickgallick/perlantir-fleet"
+  ],
+  "zakres_plikow_pomocniczych_i_kontroli_hashy": "pelna lista, rowniez pominiete repozytoria",
+  "liczba_sciezek": 904242,
+  "liczba_hashy": 529415,
+  "liczba_wykryc": 8371547,
+  "liczba_tresci_z_niezgodnym_git_blob_sha": 2,
+  "liczba_partii": 342,
+  "seed_probki": "msr-remaining-review-2026-12-16-partia-1",
+  "liczba_w_probce": 100,
+  "algorytm_probki": "random.Random(seed).sample(range(liczba_wykryc), min(100, liczba_wykryc)); kolejnosc odwolania.csv",
+  "odwolania_sha256": "6e5d8b1cb9eb6ee7483c6c270d6a8b19c0e952b36bf16bf77da7afd0f9d588d8",
+  "python": "3.12.16",
+  "pyarrow": "26.0.1",
+  "zakonczono_utc": "2026-12-16T11:15:26.412014+00:00"
+}

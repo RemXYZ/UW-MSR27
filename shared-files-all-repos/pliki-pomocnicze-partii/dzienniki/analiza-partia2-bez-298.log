@@ -1,0 +1,25 @@
+13:25:09 Przygotowanie indeksu danych dla 36925 repozytoriow
+13:25:15 Wznowiono z indeksu 906285 sciezek
+13:25:23 Wczytywanie i weryfikacja 522849 roznych tresci
+13:25:23 Tresci bez zgodnego Git blob SHA: 1 - beda oznaczone w pliku jakosci
+13:25:24 Analiza w 346 partiach; procesy 2
+13:25:25 Zachowano gotowe partie 20/346
+13:25:27 Zachowano gotowe partie 40/346
+13:25:28 Zachowano gotowe partie 60/346
+13:25:29 Zachowano gotowe partie 80/346
+13:25:30 Zachowano gotowe partie 100/346
+13:25:32 Zachowano gotowe partie 120/346
+13:25:33 Zachowano gotowe partie 140/346
+13:25:34 Zachowano gotowe partie 160/346
+13:25:35 Zachowano gotowe partie 180/346
+13:25:37 Zachowano gotowe partie 200/346
+13:25:38 Zachowano gotowe partie 220/346
+13:25:40 Zachowano gotowe partie 240/346
+13:25:41 Zachowano gotowe partie 260/346
+13:25:42 Zachowano gotowe partie 280/346
+13:25:43 Pominieto podpartie 298: firebitsbr/Writeups-claudeskills
+13:25:56 Zakonczono partie 300/346
+13:28:04 Zakonczono partie 320/346
+14:18:47 Zakonczono partie 340/346
+14:34:37 Scalanie plikow CSV
+14:39:06 KONIEC: 36924 repozytoriow; 7870929 wykryc; C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\wyniki-partia2

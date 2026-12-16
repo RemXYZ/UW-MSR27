@@ -1,0 +1,3 @@
+33d74adbff761a14fb775a98aa102088ba97c3ccdbc91e206fd752b78f824af7  odwolania.zip
+16f3842bc0d8fc22d131f287a2b5cca2bddb6eb5ebffb1cde6bbaa878c5fc590  analiza-sciezek.zip
+a7c35dfdf3f5abba384d16493e86ad5668bc6c675c4708e850ae3052c78d9740  pozostale-wyniki.zip

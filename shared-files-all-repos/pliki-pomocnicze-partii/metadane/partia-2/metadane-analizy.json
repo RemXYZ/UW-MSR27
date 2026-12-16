@@ -1,0 +1,26 @@
+{
+  "source": "mvaccargiu/gitskills",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "status_repozytoriow": "wylosowani_kandydaci_bez_kwalifikacji",
+  "lista_sha256": "1937b98cb16ef6acf345ffe2833be84d7e38134b8aff26f0a63724797fe741e2",
+  "skrypt_partii_sha256": "d9ddd174284ff96097cc90c1fee140225e14056d57c8afc6f8638ddbaa35dc9f",
+  "skrypt_glowny_sha256": "32379560ff632e8c9658d482d3a61d47ccd95fd1bae642845018ab041deb163d",
+  "liczba_repozytoriow": 36924,
+  "liczba_repozytoriow_pominietych": 1,
+  "pominiete_repozytoria": [
+    "firebitsbr/Writeups-claudeskills"
+  ],
+  "zakres_plikow_pomocniczych_i_kontroli_hashy": "pelna lista, rowniez pominiete repozytoria",
+  "liczba_sciezek": 904678,
+  "liczba_hashy": 521246,
+  "liczba_wykryc": 7870929,
+  "liczba_tresci_z_niezgodnym_git_blob_sha": 1,
+  "liczba_partii": 345,
+  "seed_probki": "msr-remaining-review-2026-12-16-partia-2",
+  "liczba_w_probce": 100,
+  "algorytm_probki": "random.Random(seed).sample(range(liczba_wykryc), min(100, liczba_wykryc)); kolejnosc odwolania.csv",
+  "odwolania_sha256": "e2dd9d788dfd7043d2ba7de5550f762726031d87666379a7929c930ad9614e32",
+  "python": "3.12.16",
+  "pyarrow": "26.0.1",
+  "zakonczono_utc": "2026-12-16T13:39:01.958783+00:00"
+}

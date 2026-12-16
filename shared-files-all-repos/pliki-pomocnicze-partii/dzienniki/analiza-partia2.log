@@ -1,0 +1,80 @@
+12:41:34 Przygotowanie indeksu danych dla 36925 repozytoriow
+12:41:47 Indeks artifacts 1/31 sciezki 122436
+12:41:56 Indeks artifacts 2/31 sciezki 201722
+12:42:02 Indeks artifacts 3/31 sciezki 270468
+12:42:09 Indeks artifacts 4/31 sciezki 324129
+12:42:15 Indeks artifacts 5/31 sciezki 370911
+12:42:22 Indeks artifacts 6/31 sciezki 410452
+12:42:29 Indeks artifacts 7/31 sciezki 445790
+12:42:36 Indeks artifacts 8/31 sciezki 479029
+12:42:42 Indeks artifacts 9/31 sciezki 511581
+12:42:48 Indeks artifacts 10/31 sciezki 543975
+12:42:54 Indeks artifacts 11/31 sciezki 573330
+12:43:00 Indeks artifacts 12/31 sciezki 601796
+12:43:06 Indeks artifacts 13/31 sciezki 629929
+12:43:13 Indeks artifacts 14/31 sciezki 656026
+12:43:19 Indeks artifacts 15/31 sciezki 680821
+12:43:26 Indeks artifacts 16/31 sciezki 705036
+12:43:31 Indeks artifacts 17/31 sciezki 726687
+12:43:37 Indeks artifacts 18/31 sciezki 746152
+12:43:42 Indeks artifacts 19/31 sciezki 764021
+12:43:46 Indeks artifacts 20/31 sciezki 780698
+12:43:49 Indeks artifacts 21/31 sciezki 795379
+12:43:53 Indeks artifacts 22/31 sciezki 810082
+12:43:56 Indeks artifacts 23/31 sciezki 822340
+12:43:58 Indeks artifacts 24/31 sciezki 833573
+12:44:01 Indeks artifacts 25/31 sciezki 843135
+12:44:03 Indeks artifacts 26/31 sciezki 850763
+12:44:05 Indeks artifacts 27/31 sciezki 856722
+12:44:06 Indeks artifacts 28/31 sciezki 861501
+12:44:07 Indeks artifacts 29/31 sciezki 864887
+12:44:11 Indeks artifacts 30/31 sciezki 881141
+12:44:16 Indeks artifacts 31/31 sciezki 906285
+12:44:24 Wczytywanie i weryfikacja 522849 roznych tresci
+12:44:44 Tresci 1/31 brakuje 443321
+12:45:05 Tresci 2/31 brakuje 396084
+12:45:30 Tresci 3/31 brakuje 344737
+12:45:52 Tresci 4/31 brakuje 306593
+12:46:10 Tresci 5/31 brakuje 279184
+12:46:30 Tresci 6/31 brakuje 255996
+12:46:48 Tresci 7/31 brakuje 236011
+12:47:04 Tresci 8/31 brakuje 218051
+12:47:20 Tresci 9/31 brakuje 201142
+12:47:35 Tresci 10/31 brakuje 184783
+12:47:51 Tresci 11/31 brakuje 169000
+12:48:08 Tresci 12/31 brakuje 154728
+12:48:24 Tresci 13/31 brakuje 140862
+12:48:42 Tresci 14/31 brakuje 127972
+12:48:58 Tresci 15/31 brakuje 115947
+12:49:14 Tresci 16/31 brakuje 104915
+12:49:31 Tresci 17/31 brakuje 94605
+12:49:46 Tresci 18/31 brakuje 85103
+12:50:02 Tresci 19/31 brakuje 76231
+12:50:18 Tresci 20/31 brakuje 67943
+12:50:35 Tresci 21/31 brakuje 60225
+12:50:49 Tresci 22/31 brakuje 53250
+12:51:05 Tresci 23/31 brakuje 46830
+12:51:19 Tresci 24/31 brakuje 41016
+12:51:33 Tresci 25/31 brakuje 35742
+12:51:48 Tresci 26/31 brakuje 31187
+12:52:01 Tresci 27/31 brakuje 27464
+12:52:11 Tresci 28/31 brakuje 24554
+12:52:20 Tresci 29/31 brakuje 22321
+12:52:47 Tresci 30/31 brakuje 12708
+12:53:15 Tresci 31/31 brakuje 1
+12:53:15 Tresci bez zgodnego Git blob SHA: 1 - beda oznaczone w pliku jakosci
+12:53:15 Analiza w 346 partiach; procesy 2
+12:53:50 Zakonczono partie 20/346
+12:54:25 Zakonczono partie 40/346
+12:55:11 Zakonczono partie 60/346
+12:56:09 Zakonczono partie 80/346
+12:57:35 Zakonczono partie 100/346
+12:59:32 Zakonczono partie 120/346
+13:01:38 Zakonczono partie 140/346
+13:03:48 Zakonczono partie 160/346
+13:06:02 Zakonczono partie 180/346
+13:08:29 Zakonczono partie 200/346
+13:10:44 Zakonczono partie 220/346
+13:12:37 Zakonczono partie 240/346
+13:14:22 Zakonczono partie 260/346
+13:16:01 Zakonczono partie 280/346

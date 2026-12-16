@@ -1,0 +1,25 @@
+11:09:25 Przygotowanie indeksu danych dla 36922 repozytoriow
+11:09:27 Wznowiono z indeksu 906285 sciezek
+11:09:31 Wczytywanie i weryfikacja 530815 roznych tresci
+11:09:31 Tresci bez zgodnego Git blob SHA: 2 - beda oznaczone w pliku jakosci
+11:09:33 Analiza w 343 partiach; procesy 2
+11:09:33 Zachowano gotowe partie 20/343
+11:09:34 Zachowano gotowe partie 40/343
+11:09:35 Zachowano gotowe partie 60/343
+11:09:35 Zachowano gotowe partie 80/343
+11:09:36 Zachowano gotowe partie 100/343
+11:09:37 Zachowano gotowe partie 120/343
+11:09:38 Zachowano gotowe partie 140/343
+11:09:39 Zachowano gotowe partie 160/343
+11:09:40 Zachowano gotowe partie 180/343
+11:09:40 Zachowano gotowe partie 200/343
+11:09:41 Zachowano gotowe partie 220/343
+11:09:42 Zachowano gotowe partie 240/343
+11:09:42 Pominieto podpartie 251: YomMongkolphanna/SECURITY_BRAIN, egohygiene/sanctuary, nickgallick/perlantir-fleet
+11:10:43 Zakonczono partie 260/343
+11:12:50 Zakonczono partie 280/343
+11:14:18 Zakonczono partie 300/343
+11:16:50 Zakonczono partie 320/343
+11:22:53 Zakonczono partie 340/343
+12:09:29 Scalanie plikow CSV
+12:15:32 KONIEC: 36919 repozytoriow; 8371547 wykryc; C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\wyniki-partia1

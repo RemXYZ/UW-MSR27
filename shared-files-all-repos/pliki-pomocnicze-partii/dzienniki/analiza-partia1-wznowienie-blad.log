@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza_kandydatow.py", line 282, in <module>
+    main()
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza_kandydatow.py", line 217, in main
+    collect(True)
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza_kandydatow.py", line 181, in collect
+    raise RuntimeError(f'Blad partii {i}: ' + log_path.read_text(encoding='utf-8', errors='replace')[-5000:])
+RuntimeError: Blad partii 251: skills 2043 candidates 14317 relative 212 shared 1
+Traceback (most recent call last):
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza.py", line 284, in <module>
+    'populacja': 'odwolania.csv', 'populacja_sha256': digest(RESULTS / 'odwolania.csv'),
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza.py", line 279, in digest
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\justy\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\justy\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'C:\\Users\\justy\\Documents\\msr\\UW-MSR27\\shared-files-big-sample\\wyniki-partia1\\_robocze\\partie\\00251\\odwolania.csv'
+
+\n

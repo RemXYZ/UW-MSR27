@@ -1,0 +1,10 @@
+{
+  "repozytoria": [
+    "YomMongkolphanna/SECURITY_BRAIN",
+    "egohygiene/sanctuary",
+    "nickgallick/perlantir-fleet"
+  ],
+  "wewnetrzna_partia": 251,
+  "powod": "Pominieto trzy repozytoria po wykryciu przez Windows Defender sygnatury w CSV podpartii; nie ustalono, ktore repozytorium spowodowalo wykrycie.",
+  "uwaga": "Pliki pomocnicze i kontrola hashy zostaly przygotowane dla calej listy, w tym tych trzech repozytoriow."
+}

@@ -1,0 +1,41 @@
+{
+  "status": "OK",
+  "repozytoria_w_analizie": 36926,
+  "pominiete": [],
+  "sciezki_skilli": 906285,
+  "wykrycia_w_podsumowaniu": 7558500,
+  "kontrole": {
+    "podsumowanie.csv": {
+      "wiersze": 36926,
+      "repozytoria": 36926
+    },
+    "podsumowanie-sciezek.csv": {
+      "wiersze": 36926,
+      "repozytoria": 36926
+    },
+    "miary.csv": {
+      "wiersze": 73852,
+      "repozytoria": 36926
+    },
+    "miary-sciezek.csv": {
+      "wiersze": 73852,
+      "repozytoria": 36926
+    },
+    "pokrycie-plikow-pomocniczych.csv": {
+      "wiersze": 36926,
+      "repozytoria": 36926
+    },
+    "wszystkie_skille.csv": {
+      "wiersze": 906285,
+      "repozytoria": 36926
+    },
+    "odwolania.csv": {
+      "sha256": "f7f19b598f0366a342411293f6b5e129f367364d98130cd8b24c4257ca7a6218",
+      "zgodnosc_z_metadanymi": true
+    },
+    "probka-do-weryfikacji.csv": {
+      "wiersze": 100
+    }
+  },
+  "uwaga": "Pliki pomocnicze obejmuja cala liste, wlaczajac pominiete repozytoria. Kontrola spojnosci nie potwierdza poprawnosci merytorycznej wykryc."
+}

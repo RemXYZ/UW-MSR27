@@ -1,0 +1,25 @@
+{
+  "zrodlo_sha256": "bc143c4d895e3f8a37f90d737e9d5feeef49f1f37bbdae145c606b606de7d37e",
+  "proba_50k_sha256": "004e84601288755b2daf8a2c4c0b5d68e61223fb3dd724ab3ee1fb9578e19a7d",
+  "algorytm": "Malejąco według liczby ścieżek, remis po nazwie; każdorazowo do partii o najmniejszej sumie ścieżek, remis po liczbie repozytoriów i numerze. Kolejność w pliku rosnąca według liczby ścieżek i nazwy.",
+  "partie": [
+    {
+      "partia": 1,
+      "repozytoria": 36922,
+      "sciezki": 906285,
+      "sha256": "27b1009697b463638bef26a7251d0e0ed2b1fb20e73fc53e3f871af98fec551e"
+    },
+    {
+      "partia": 2,
+      "repozytoria": 36925,
+      "sciezki": 906285,
+      "sha256": "1937b98cb16ef6acf345ffe2833be84d7e38134b8aff26f0a63724797fe741e2"
+    },
+    {
+      "partia": 3,
+      "repozytoria": 36926,
+      "sciezki": 906285,
+      "sha256": "29f76bdbf7aabe8cb8e0968e5a9e59fc4b892bccb50597ccbce175826c64c922"
+    }
+  ]
+}

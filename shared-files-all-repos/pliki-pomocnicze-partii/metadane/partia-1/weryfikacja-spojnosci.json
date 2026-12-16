@@ -1,0 +1,45 @@
+{
+  "status": "OK",
+  "repozytoria_w_analizie": 36919,
+  "pominiete": [
+    "YomMongkolphanna/SECURITY_BRAIN",
+    "egohygiene/sanctuary",
+    "nickgallick/perlantir-fleet"
+  ],
+  "sciezki_skilli": 904242,
+  "wykrycia_w_podsumowaniu": 8371547,
+  "kontrole": {
+    "podsumowanie.csv": {
+      "wiersze": 36919,
+      "repozytoria": 36919
+    },
+    "podsumowanie-sciezek.csv": {
+      "wiersze": 36919,
+      "repozytoria": 36919
+    },
+    "miary.csv": {
+      "wiersze": 73838,
+      "repozytoria": 36919
+    },
+    "miary-sciezek.csv": {
+      "wiersze": 73838,
+      "repozytoria": 36919
+    },
+    "pokrycie-plikow-pomocniczych.csv": {
+      "wiersze": 36922,
+      "repozytoria": 36922
+    },
+    "wszystkie_skille.csv": {
+      "wiersze": 904242,
+      "repozytoria": 36919
+    },
+    "odwolania.csv": {
+      "sha256": "6e5d8b1cb9eb6ee7483c6c270d6a8b19c0e952b36bf16bf77da7afd0f9d588d8",
+      "zgodnosc_z_metadanymi": true
+    },
+    "probka-do-weryfikacji.csv": {
+      "wiersze": 100
+    }
+  },
+  "uwaga": "Pliki pomocnicze obejmuja cala liste, wlaczajac pominiete repozytoria. Kontrola spojnosci nie potwierdza poprawnosci merytorycznej wykryc."
+}

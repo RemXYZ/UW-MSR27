@@ -1,0 +1,86 @@
+14:50:58 Przygotowanie indeksu danych dla 36926 repozytoriow
+14:51:05 Indeks artifacts 1/31 sciezki 111015
+14:51:11 Indeks artifacts 2/31 sciezki 182983
+14:51:18 Indeks artifacts 3/31 sciezki 268615
+14:51:22 Indeks artifacts 4/31 sciezki 325850
+14:51:28 Indeks artifacts 5/31 sciezki 369211
+14:51:33 Indeks artifacts 6/31 sciezki 406248
+14:51:37 Indeks artifacts 7/31 sciezki 441188
+14:51:43 Indeks artifacts 8/31 sciezki 473569
+14:51:48 Indeks artifacts 9/31 sciezki 505459
+14:51:53 Indeks artifacts 10/31 sciezki 537244
+14:51:58 Indeks artifacts 11/31 sciezki 566184
+14:52:03 Indeks artifacts 12/31 sciezki 594195
+14:52:09 Indeks artifacts 13/31 sciezki 622322
+14:52:14 Indeks artifacts 14/31 sciezki 648540
+14:52:19 Indeks artifacts 15/31 sciezki 673907
+14:52:24 Indeks artifacts 16/31 sciezki 699506
+14:52:29 Indeks artifacts 17/31 sciezki 723001
+14:52:34 Indeks artifacts 18/31 sciezki 743513
+14:52:39 Indeks artifacts 19/31 sciezki 762391
+14:52:44 Indeks artifacts 20/31 sciezki 779568
+14:52:47 Indeks artifacts 21/31 sciezki 795160
+14:52:50 Indeks artifacts 22/31 sciezki 808922
+14:52:53 Indeks artifacts 23/31 sciezki 821335
+14:52:55 Indeks artifacts 24/31 sciezki 833048
+14:52:57 Indeks artifacts 25/31 sciezki 842893
+14:52:59 Indeks artifacts 26/31 sciezki 851093
+14:53:01 Indeks artifacts 27/31 sciezki 857026
+14:53:02 Indeks artifacts 28/31 sciezki 861671
+14:53:03 Indeks artifacts 29/31 sciezki 864699
+14:53:06 Indeks artifacts 30/31 sciezki 880751
+14:53:10 Indeks artifacts 31/31 sciezki 906285
+14:53:16 Wczytywanie i weryfikacja 525331 roznych tresci
+14:53:33 Tresci 1/31 brakuje 451673
+14:53:51 Tresci 2/31 brakuje 406460
+14:54:16 Tresci 3/31 brakuje 347858
+14:54:34 Tresci 4/31 brakuje 310670
+14:54:50 Tresci 5/31 brakuje 284416
+14:55:06 Tresci 6/31 brakuje 261740
+14:55:21 Tresci 7/31 brakuje 240794
+14:55:35 Tresci 8/31 brakuje 221848
+14:55:53 Tresci 9/31 brakuje 204206
+14:56:11 Tresci 10/31 brakuje 187821
+14:56:30 Tresci 11/31 brakuje 173010
+14:56:50 Tresci 12/31 brakuje 158645
+14:57:09 Tresci 13/31 brakuje 145096
+14:57:28 Tresci 14/31 brakuje 132354
+15:20:02 Tresci 15/31 brakuje 120274
+15:20:21 Tresci 16/31 brakuje 108596
+15:20:39 Tresci 17/31 brakuje 97685
+15:20:54 Tresci 18/31 brakuje 87399
+15:21:10 Tresci 19/31 brakuje 77763
+15:21:25 Tresci 20/31 brakuje 68944
+15:21:41 Tresci 21/31 brakuje 60872
+15:21:58 Tresci 22/31 brakuje 53578
+15:22:13 Tresci 23/31 brakuje 47073
+15:22:26 Tresci 24/31 brakuje 41051
+15:22:39 Tresci 25/31 brakuje 35603
+15:22:51 Tresci 26/31 brakuje 31051
+15:23:02 Tresci 27/31 brakuje 27488
+15:23:11 Tresci 28/31 brakuje 24759
+15:23:18 Tresci 29/31 brakuje 22851
+15:23:40 Tresci 30/31 brakuje 13374
+15:24:07 Tresci 31/31 brakuje 25
+15:24:07 Tresci bez zgodnego Git blob SHA: 25 - beda oznaczone w pliku jakosci
+15:24:07 Analiza w 347 partiach; procesy 2
+15:24:40 Zakonczono partie 20/347
+15:25:12 Zakonczono partie 40/347
+15:25:55 Zakonczono partie 60/347
+15:26:53 Zakonczono partie 80/347
+15:28:19 Zakonczono partie 100/347
+15:30:22 Zakonczono partie 120/347
+15:32:26 Zakonczono partie 140/347
+15:34:34 Zakonczono partie 160/347
+15:36:47 Zakonczono partie 180/347
+15:39:07 Zakonczono partie 200/347
+15:41:25 Zakonczono partie 220/347
+15:43:24 Zakonczono partie 240/347
+15:45:13 Zakonczono partie 260/347
+15:46:55 Zakonczono partie 280/347
+15:48:14 Zakonczono partie 300/347
+15:50:08 Zakonczono partie 320/347
+15:54:51 Zakonczono partie 340/347
+16:06:29 Zakonczono partie 347/347
+16:06:29 Scalanie plikow CSV
+16:11:34 KONIEC: 36926 repozytoriow; 7558500 wykryc; C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\wyniki-partia3

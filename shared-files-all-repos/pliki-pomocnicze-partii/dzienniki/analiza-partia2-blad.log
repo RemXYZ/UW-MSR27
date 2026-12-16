@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza_kandydatow.py", line 282, in <module>
+    main()
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza_kandydatow.py", line 217, in main
+    collect(True)
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza_kandydatow.py", line 181, in collect
+    raise RuntimeError(f'Blad partii {i}: ' + log_path.read_text(encoding='utf-8', errors='replace')[-5000:])
+RuntimeError: Blad partii 298: Traceback (most recent call last):
+  File "C:\Users\justy\Documents\msr\UW-MSR27\shared-files-big-sample\analiza.py", line 27, in <module>
+    with args.dane.open(encoding="utf-8") as source:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\justy\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'C:\\Users\\justy\\Documents\\msr\\UW-MSR27\\shared-files-big-sample\\wyniki-partia2\\_robocze\\wejscie-partii\\00298.json'
+
+\n

@@ -1,0 +1,43 @@
+{
+  "status": "OK",
+  "repozytoria_w_analizie": 36924,
+  "pominiete": [
+    "firebitsbr/Writeups-claudeskills"
+  ],
+  "sciezki_skilli": 904678,
+  "wykrycia_w_podsumowaniu": 7870929,
+  "kontrole": {
+    "podsumowanie.csv": {
+      "wiersze": 36924,
+      "repozytoria": 36924
+    },
+    "podsumowanie-sciezek.csv": {
+      "wiersze": 36924,
+      "repozytoria": 36924
+    },
+    "miary.csv": {
+      "wiersze": 73848,
+      "repozytoria": 36924
+    },
+    "miary-sciezek.csv": {
+      "wiersze": 73848,
+      "repozytoria": 36924
+    },
+    "pokrycie-plikow-pomocniczych.csv": {
+      "wiersze": 36925,
+      "repozytoria": 36925
+    },
+    "wszystkie_skille.csv": {
+      "wiersze": 904678,
+      "repozytoria": 36924
+    },
+    "odwolania.csv": {
+      "sha256": "e2dd9d788dfd7043d2ba7de5550f762726031d87666379a7929c930ad9614e32",
+      "zgodnosc_z_metadanymi": true
+    },
+    "probka-do-weryfikacji.csv": {
+      "wiersze": 100
+    }
+  },
+  "uwaga": "Pliki pomocnicze obejmuja cala liste, wlaczajac pominiete repozytoria. Kontrola spojnosci nie potwierdza poprawnosci merytorycznej wykryc."
+}

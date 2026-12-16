@@ -1,0 +1,31 @@
+{
+  "razem": {
+    "liczba_repozytoriow": 160769,
+    "liczba_sciezek": 3672040,
+    "liczba_wykryc": 32374465,
+    "liczba_tresci_z_niezgodnym_git_blob_sha": 40,
+    "odwolania": 32374465,
+    "bez_sciezki": 15836176,
+    "wzgledna_wyliczona": 1537989,
+    "sciezka_nierozstrzygnieta": 15000300,
+    "import_w_przykladzie": 83879
+  },
+  "miary": {
+    "wystapienia": {
+      "skille": 3672040,
+      "repozytoria_wspolna_nazwa": 106653,
+      "skille_wspolna_nazwa": 2120923,
+      "wspolne_nazwy": 2068195,
+      "repozytoria_wspolna_sciezka": 10369,
+      "wspolne_sciezki": 74730
+    },
+    "unikalne_tresci": {
+      "skille": 3002398,
+      "repozytoria_wspolna_nazwa": 101326,
+      "skille_wspolna_nazwa": 1600287,
+      "wspolne_nazwy": 1410116,
+      "repozytoria_wspolna_sciezka": 10156,
+      "wspolne_sciezki": 70456
+    }
+  }
+}
