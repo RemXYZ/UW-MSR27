@@ -65,6 +65,45 @@ Jeżeli skrypt główny zatrzymał się po zbudowaniu indeksu, opcja `--wznow` p
 
 Analiza używa tych samych reguł co aktualny pilotaż `shared-files-sample`: miar A/B/C dla wszystkich wystąpień i dla różnych treści, osobnych miar wyliczonych ścieżek, filtrów technologii i heurystycznego oznaczania importów w blokach przykładowego kodu. Szczegóły definicji i ograniczeń są w `../shared-files-sample/RAPORT.md`.
 
+## Klasyfikacja wyodrębnionych kandydatów
+
+[Benchmark 2500 repozytoriów](benchmark-2500/README.md) zawiera pomiary czasu, wyniki audytu jakości oraz miary przed scaleniem identycznych treści skilli i po nim.
+
+Z katalogu `shared-files-big-sample` uruchom na zapisanej próbce:
+
+```powershell
+python .\klasyfikuj_kandydatow.py --dane .\wyniki-50k\probka-do-weryfikacji.csv --odrzucone .\wyniki-50k\odrzucone-technologie.csv --limit 100 --wyjscie .\klasyfikacja-probki
+```
+
+`--limit` wybiera pierwsze N pasujących rekordów **z każdego** pliku. Pierwsze 100 odrzuceń jest próbką techniczną, a próbka do weryfikacji została wylosowana w poprzednim etapie. Do analizy powtórzeń wybierz `odwolania.csv` i ogranicz oba wejścia do wybranych repozytoriów przez powtarzalne `--repo właściciel/repozytorium`. Pomiń limit, aby uwzględnić wszystkie zapisane wzmianki w wybranych repozytoriach. Filtr skanuje pliki wejściowe w kolejności zapisu.
+
+- `klasyfikacja.csv` zawiera typ bytu, rolę, regułę decyzji i ewentualny cel w repozytorium dla każdego wiersza wejściowego. Wyniki są heurystyczne i korzystają z zapisanej linii. Braki w ekstrakcji i konteksty poza zapisaną linią wymagają sięgnięcia do treści skilla.
+- `wspolni-kandydaci.csv` pokazuje wartości znalezione w co najmniej dwóch ścieżkach skilli w repozytorium. Zgodność nazwy zachowuje wielkość liter. Zgodność ścieżki używa celów względnych linków Markdown lub jawnie wskazanej bazy operacji. Jest przesłanką syntaktyczną, a istnienie pliku w rewizji wymaga osobnego sprawdzenia. Liczniki odczytu i zapisu opisują instrukcje. Jeden skill może wejść do obu liczników.
+
+Klasyfikator przechowuje ograniczony cache ocen powtarzających się kontekstów. Zestawienie powtórzeń przechowuje indeks w pamięci, więc przebieg należy zacząć od próbki repozytoriów. Liczniki odnoszą się do ścieżek skilli, a scalanie identycznych treści wymaga dodatkowego kroku.
+
+### Ocena z OpenAI
+
+Zainstaluj pakiet przez `python -m pip install openai` i udostępnij klucz przez zmienną środowiskową `OPENAI_API_KEY`. Poniższe polecenie wysyła do API zapis kandydata, zapisaną linię i pozycję wzmianki dla przypadków oznaczonych przez reguły jako niejasne. Wstaw identyfikator dostępnego modelu z obsługą [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
+
+```powershell
+python .\klasyfikuj_kandydatow.py --dane .\wyniki-50k\probka-do-weryfikacji.csv --model-openai MODEL --wyjscie .\klasyfikacja-openai
+```
+
+Opcja `--openai-wszystkie` pozwala porównać obie metody na tych samych wierszach. CSV zachowuje oceny reguł, wynik klasyfikacji, model i stan odpowiedzi. Identyczne wejścia są buforowane w obrębie uruchomienia. Zestawienie powtórzeń korzysta z końcowej oceny typu i roli. Cel ścieżki nadal wynika z reguł składniowych.
+
+Niezależna sesja `review` wykonała testy przez `python -B -`, ładując CLI przez `runpy.run_path` z podstawionym modułem `openai`. Potwierdziła wybór przypadków do oceny, cache, zachowanie reguł przy niekompletnej odpowiedzi i możliwość ponowienia przebiegu w tym samym katalogu po błędzie API. Jakość odpowiedzi i dostęp do modelu wymagają próby z rzeczywistym API.
+
+### Weryfikacja przebiegu
+
+Powyższe polecenie przetworzyło 200 wierszy. Na pierwszych 3000 wykryciach poniższe polecenie dało 249 grup wspólnych nazw i jedną grupę wspólnej ścieżki.
+
+```powershell
+python .\klasyfikuj_kandydatow.py --dane .\wyniki-50k\odwolania.csv --limit 3000 --wyjscie .\klasyfikacja-pierwsze-3000
+```
+
+W niezależnej sesji `review` uruchomił klasyfikator na przygotowanym CSV i sprawdził deduplikację w obrębie skilla oraz izolację repozytoriów. Ponowna kontrola objęła pierwsze dwa rekordy z `odwolania.csv` (etykieta i cel linku `gallery.html`), zakaz edycji `Do not edit config.json.`, tytuł w linku `Read [data](data.csv "Sample data").` oraz oddzielne polecenia w `Run setup.mjs from the repository root, then edit ./config.json.`. Cel linku został wyliczony, zakaz rozpoznany, a katalog bazowy pierwszego polecenia nie został przypisany drugiemu. Po poprawkach przegląd nie wykazał usterek blokujących w zakresie próbki. Wydajność pełnego przebiegu pozostaje niezweryfikowana.
+
 ## Przygotowanie listy
 
 Skopiuj `kwalifikacja-szablon.csv` jako własny plik CSV w UTF-8 i wypełnij po jednym wierszu na kandydata. Obowiązkowe są kolumny:

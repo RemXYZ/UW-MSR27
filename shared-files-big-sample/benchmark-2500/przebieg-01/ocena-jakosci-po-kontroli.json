@@ -1,0 +1,507 @@
+{
+  "n": 80,
+  "tp": 59,
+  "fp": 3,
+  "fn": 3,
+  "tn": 13,
+  "niejasne_przewidziane_plik": 2,
+  "niejasne_przewidziane_inne": 0,
+  "precyzja": 0.9516129032258065,
+  "precyzja_ci95_wilson": [
+    0.8671196198147727,
+    0.9834083142785631
+  ],
+  "precyzja_z_niejasnymi_granice": [
+    0.921875,
+    0.953125
+  ],
+  "czulosc": 0.9516129032258065,
+  "czulosc_ci95_wilson": [
+    0.8671196198147727,
+    0.9834083142785631
+  ],
+  "ekstraktor_precyzja": 0.8051948051948052,
+  "ekstraktor_czulosc": 1.0,
+  "wiersze": [
+    {
+      "id": 13007,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 21475,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 32057,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 33404,
+      "ocena": "inne",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 50745,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 52344,
+      "ocena": "plik",
+      "przewidywanie": "niejasne",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 54635,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 56398,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 59023,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 62725,
+      "ocena": "niejasne",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 65851,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 73298,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 80664,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 81498,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 82245,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 85578,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 87981,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 89556,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 95292,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 96020,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 100513,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 113828,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 115428,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 115935,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 119833,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 119977,
+      "ocena": "inne",
+      "przewidywanie": "wzorzec_pliku",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 123219,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 123721,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 124413,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 125589,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 127153,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 133288,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 134438,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 139474,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 142675,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 144259,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 152523,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 161071,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 167313,
+      "ocena": "inne",
+      "przewidywanie": "wzorzec_pliku",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 169926,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 170266,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 180171,
+      "ocena": "niejasne",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 181702,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 191371,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 202609,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 234120,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 235296,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 240524,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 242063,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 243483,
+      "ocena": "inne",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 249069,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 250014,
+      "ocena": "inne",
+      "przewidywanie": "wzorzec_pliku",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 250538,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 255522,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 260530,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 262400,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 268740,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 268771,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 271819,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 277201,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 277763,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 289786,
+      "ocena": "plik",
+      "przewidywanie": "wzorzec_pliku",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 293679,
+      "ocena": "inne",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 294526,
+      "ocena": "inne",
+      "przewidywanie": "niejasne",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 302665,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 314952,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 316704,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 325111,
+      "ocena": "plik",
+      "przewidywanie": "wzorzec_pliku",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 329015,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 335315,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 337839,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 343527,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 352485,
+      "ocena": "inne",
+      "przewidywanie": "wzorzec_pliku",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 355093,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 368896,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 387545,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 396493,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 404445,
+      "ocena": "plik",
+      "przewidywanie": "plik",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 405806,
+      "ocena": "inne",
+      "przewidywanie": "inny",
+      "ekstraktor_przyjal": true
+    },
+    {
+      "id": 406293,
+      "ocena": "inne",
+      "przewidywanie": "technologia",
+      "ekstraktor_przyjal": false
+    }
+  ]
+}

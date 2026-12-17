@@ -1,0 +1,21 @@
+id,ocena,uwagi
+1,zgodne,Cel linku lokalnego i linku z sąsiedniego katalogu
+2,zgodne,Dwa identyczne cele linków z katalogów na tej samej głębokości
+3,zgodne,Dwa cele linków do jednego szablonu HTML
+4,zgodne,Dwa cele linków do tej samej instrukcji
+5,zgodne,Dwa cele linków do tej samej specyfikacji
+6,zgodne,Oba polecenia jawnie używają katalogu głównego repozytorium
+7,zgodne,Link z katalogu głównego i link do sąsiedniego skilla
+8,zgodne,Dwa cele linków do tego samego pliku w katalogu sąsiednim
+9,zgodne,Dwa cele linków do tego samego pliku w katalogu sąsiednim
+10,zgodne,Dwa cele linków do tego samego pliku w katalogu sąsiednim
+11,zgodne,Dwa cele linków do tego samego pliku db.py
+12,zgodne,Link lokalny z katalogu głównego i link z podkatalogu
+13,zgodne,Dwa cele linków do tych samych konwencji projektu
+14,zgodne,Link do katalogu sąsiedniego i link lokalny
+15,zgodne,Oba polecenia jawnie używają katalogu głównego repozytorium
+16,zgodne,Dwa cele linków do tego samego skilla
+17,zgodne,Dwa cele linków z różnych katalogów pakietów do tej samej ścieżki
+18,zgodne,Dwa zgodne linki z katalogów równorzędnych
+19,zgodne,Dwa zgodne linki z katalogów równorzędnych
+20,zgodne,Dwa zgodne linki z katalogów równorzędnych

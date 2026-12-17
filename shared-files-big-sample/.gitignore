@@ -1,4 +1,7 @@
 /archiwa/*.zip
+/archiwa/analiza-sciezek/
+/archiwa/odwolania/
+/archiwa/pozostale-wyniki/
 /wyniki-50k/odwolania.csv
 /wyniki-50k/analiza-sciezek.csv
 /wyniki-50k/pliki-pomocnicze.csv

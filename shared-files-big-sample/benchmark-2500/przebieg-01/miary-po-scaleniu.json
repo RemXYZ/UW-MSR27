@@ -1,0 +1,16 @@
+{
+  "rewizja": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "repozytoria": 2500,
+  "sciezki": 58637,
+  "sciezki_zgodne_z_archiwum": true,
+  "miary": {
+    "nazwy": 107426,
+    "wspolne_nazwy": 17783,
+    "skille_ze_wspolna_nazwa": 21232,
+    "pary_skilli_ze_wspolna_nazwa": 1032601,
+    "pary_skilli": 113345897,
+    "skille": 53715,
+    "wspolne_sciezki": 840
+  },
+  "czas_s": 44.14411680000012
+}

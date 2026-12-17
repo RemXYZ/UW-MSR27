@@ -1,0 +1,82 @@
+{
+  "seed": "uw-msr27-benchmark-2500-2026-12-17",
+  "repozytoria": 2500,
+  "lista_sha256": "004e84601288755b2daf8a2c4c0b5d68e61223fb3dd724ab3ee1fb9578e19a7d",
+  "klasyfikator_sha256": "0597bbc924787bae47703482a437cc486597f0fa480b4515019f29f9eb279f80",
+  "warstwy": {
+    "101-500": 65,
+    "16-50": 325,
+    "2-5": 1300,
+    "501+": 5,
+    "51-100": 80,
+    "6-15": 725
+  },
+  "liczba_wierszy_wejscia": {
+    "odwolania.csv": 406090,
+    "odrzucone-technologie.csv": 6710
+  },
+  "filtracja_s": 185.2980323,
+  "przebiegi": [
+    {
+      "cache": true,
+      "wall_s": 78.66676569999993,
+      "cpu_s": 76.40625,
+      "hits": 126960,
+      "misses": 285840,
+      "maxsize": 16384,
+      "currsize": 16384
+    },
+    {
+      "cache": false,
+      "wall_s": 265.8916325,
+      "cpu_s": 167.359375,
+      "hits": 0,
+      "misses": 0,
+      "maxsize": 16384,
+      "currsize": 0
+    },
+    {
+      "cache": false,
+      "wall_s": 193.66750480000007,
+      "cpu_s": 170.171875,
+      "hits": 0,
+      "misses": 0,
+      "maxsize": 16384,
+      "currsize": 0
+    },
+    {
+      "cache": true,
+      "wall_s": 150.48136720000002,
+      "cpu_s": 138.703125,
+      "hits": 126960,
+      "misses": 285840,
+      "maxsize": 16384,
+      "currsize": 16384
+    }
+  ],
+  "pierwszy_wynik_s": 265.23831879999994,
+  "wyniki_sha256": {
+    "klasyfikacja.csv": "372e14399ca3b233439ede37e39c6e2b6c2110441230b762c065efdf3013e509",
+    "wspolni-kandydaci.csv": "735c08af309e88f6a440c59b855b47ec821275e5776f3ff326d59b1cba22cc7c"
+  },
+  "klasy": {
+    "plik": 352792,
+    "niejasne": 9841,
+    "wzorzec_pliku": 26252,
+    "inny": 17595,
+    "symbol_kodu": 3574,
+    "technologia": 2746
+  },
+  "bez_wzmianek": 121,
+  "grupy_wspolne": {
+    "nazwa": 24650,
+    "sciezka": 854
+  },
+  "repo_z_grupami": {
+    "nazwa": 1645,
+    "sciezka": 151
+  },
+  "benchmark_lacznie_s": 898.8453345999999,
+  "wywolania_api": 0,
+  "koszt_api_usd": 0
+}

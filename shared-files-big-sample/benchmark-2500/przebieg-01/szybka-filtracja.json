@@ -1,0 +1,14 @@
+{
+  "odwolania.csv": {
+    "seconds": 45.013398900000084,
+    "rows": 406090,
+    "byte_equal": true,
+    "csv_equal": true
+  },
+  "odrzucone-technologie.csv": {
+    "seconds": 0.8006434000001263,
+    "rows": 6710,
+    "byte_equal": true,
+    "csv_equal": true
+  }
+}

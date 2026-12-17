@@ -1,0 +1,11 @@
+{
+  "n": 20,
+  "oceny": {
+    "zgodne": 20
+  },
+  "precyzja_tekstu": 1.0,
+  "precyzja_ci95_wilson": [
+    0.8388748398148705,
+    1
+  ]
+}
